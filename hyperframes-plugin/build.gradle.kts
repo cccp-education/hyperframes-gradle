@@ -17,6 +17,11 @@ version =
     ws.versions.hyperframes.plugin
         .get()
 
+// GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
+// `dependencyManagement` (not a valid platform) so the platform coordinate is
+// channel-projected (same pattern as bakery-gradle).
+val centralChannel = providers.gradleProperty("channel").getOrElse("jitpack") == "central"
+
 repositories {
     mavenCentral()
     gradlePluginPortal()
@@ -33,13 +38,18 @@ repositories {
 // The literal below is the drift guard's contract (the injected value must equal it).
 
 dependencies {
-    implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
+    if (centralChannel) {
+        implementation(platform("education.cccp:workspace-bom:0.0.136"))
+    } else {
+        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    }
 
     implementation(kotlin("stdlib-jdk8"))
     // N1 shared engine-neutral video kernel (spike — 2nd engine adapter).
     // CNV-16 — resolved from the JitPack tag `v0.9.1` (the kernel ships the
     // speaker-note grammar `video.kernel.notes.SpeakerNoteBlockParser`).
-    implementation(libs.video.kernel)
+    implementation(ws.video.kernel)
     implementation(libs.asciidoctorj)
     implementation(libs.jackson.databind)
     implementation(libs.jackson.module.kotlin)
