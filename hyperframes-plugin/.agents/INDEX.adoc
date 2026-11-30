@@ -436,3 +436,7 @@ Publication JitPack de hyperframes-plugin 0.0.14. JitPack : 0.0.14 — POM HTTP 
 Alignement EAGER (AGENT/PROMPT_REPRISE) : JitPack canal unique ;
 Central/Portal retirés. Zéro code. Rapport
 `.agents/sessions/062-eager-publication-jitpack-only.adoc`.
+
+== Session 065 (2026-11-30) — canal dual (Central + Portal)
+
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.

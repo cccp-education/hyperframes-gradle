@@ -79,3 +79,5 @@
   `ktlintCheck` VERTS ; CI `Test` verte `44221128987`.
 * Adoption non servie (artefact `0.0.16`) → release `0.0.17` au DAG.
 * Rapport `.agents/sessions/064-video-kernel-adoption.adoc`.
+
+[2026-11-30] Session 065 — canal dual (Central + Portal), JitPack desactive, defaut `central` ; publication Central/Portal, migration central, conventions 0.0.20, BOM 0.0.140.
