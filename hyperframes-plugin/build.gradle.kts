@@ -5,10 +5,10 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.plugin.publish)
     alias(libs.plugins.youtube.auth)
-    id("education.cccp.build.gradle-plugin") version "0.0.20"
-    id("education.cccp.build.publishing") version "0.0.20"
-    id("education.cccp.build.functional-test") version "0.0.20"
-    id("education.cccp.build.lint") version "0.0.20"
+    id("education.cccp.build.gradle-plugin") version "0.0.21"
+    id("education.cccp.build.publishing") version "0.0.21"
+    id("education.cccp.build.functional-test") version "0.0.21"
+    id("education.cccp.build.lint") version "0.0.21"
 }
 
 group = "education.cccp"
