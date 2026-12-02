@@ -932,3 +932,5 @@ zéro bump, zéro publication, zéro secret. Rapport
 [2026-11-30] Session 065 — canal dual + hyperframes 0.0.17. Migration central (catalogue `ws`, BOM channel-projeté, `ws.video.kernel`) ; publication `hyperframes-plugin 0.0.17` (Central + Portal) ; défaut `central` ; conventions 0.0.20.
 
 [2026-11-30] Session 065 — canal dual + hyperframes 0.0.17. Migration central (catalogue ws, BOM channel-projete, ws.video.kernel) ; publication hyperframes-plugin 0.0.17 (Central + Portal) ; defaut central ; conventions 0.0.20.
+
+[2026-12-01] Session 066 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `hyperframes-gradle/hyperframes-plugin/.agents/sessions/066-conventions-adoption.adoc`.
