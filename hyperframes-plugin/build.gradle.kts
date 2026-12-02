@@ -21,14 +21,6 @@ version =
 // channel-projected (same pattern as bakery-gradle).
 val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
 
-repositories {
-    mavenCentral()
-    gradlePluginPortal()
-    // CNV-16 — JitPack channel (Central suspended until 2026-12-01): the N1
-    // video kernel is consumed from `video-kernel-gradle:v0.9.1`.
-    maven("https://jitpack.io")
-}
-
 // CNV-16 — the BOM is **not** deployable as a *platform* on JitPack: the POM
 // rewrite drops `dependencyManagement` (it lists the constraints as plain
 // dependencies) and no Gradle module metadata is served. The platform therefore
