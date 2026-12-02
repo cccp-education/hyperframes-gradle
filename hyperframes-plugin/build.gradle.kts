@@ -184,18 +184,14 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    pomName = "HyperFrames Gradle Plugin"
+    pomDescription = "Plugin Gradle N2 transformant un document AsciiDoc annote en video MP4 via le moteur HyperFrames (HeyGen, Apache 2.0)."
 }
 
 // RELOCATION : garde comme echappatoire future.
 // Activable avec -Prem relocationGroup="<futur-namespace>"
 
 publishing {
-    publications.withType<MavenPublication> {
-        pom {
-            name.set("HyperFrames Gradle Plugin")
-            description.set("Plugin Gradle N2 transformant un document AsciiDoc annote en video MP4 via le moteur HyperFrames (HeyGen, Apache 2.0).")
-        }
-    }
     repositories {
         mavenCentral()
     }
