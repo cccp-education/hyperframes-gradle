@@ -8,7 +8,7 @@ _Version_ : **0.0.16 (JitPack)** — tag `v0.0.16` ; catalogue ws lu depuis JitP
 Central/Portal bloqués (reset Sonatype 2026-12-01).
 
 '''
-== 🟡 EPIC HF-ASCIIDOC-KERNEL — reader neutre (bascule d'engine)
+== ✅ EPIC HF-ASCIIDOC-KERNEL — reader neutre (bascule d'engine) — TERMINÉ (HF-AK-1→4, releases 0.0.18/0.0.19)
 
 *Contexte* : le contrat N1 `asciidoc-kernel` (modèle neutre + `AsciiDocEngine` +
 resolver) est livré (US-0→US-4, S-000). HyperFrames est le premier consommateur :
@@ -82,6 +82,15 @@ la référence. `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-li
 * Central bundle `23cdf9f4` + Portal `publishPlugins`, tag `v0.0.19`.
 * Rapport `.agents/sessions/070-release-0.0.19-kmp-guard.adoc`.
 
+== ✅ Session 071 — HF-SPEAKER-NOTES : complément deck FPA (dogfooding)
+
+* Chaîne complète rejouée sur un deck du corpus FPA (`office/metiers/FPA/...`)
+  avec espeak + ffmpeg réels : HTML 50 s (marqueur masqué à 10 s), 1 prise WAV
+  (3,21 s, non muette), MP4 final **50 s h264+aac**, voix à **10,0 s**,
+  `speakerNotes` exposé en N3.
+* Aucun code modifié. Rapport
+  `.agents/sessions/071-hf-speaker-notes-fpa-dogfooding.adoc`.
+
 '''
 == ✅ Session 060 — CNV-17 (JitPack canal unique)
 
@@ -142,7 +151,7 @@ est lu par TTS par scène puis **muxé** dans le MP4.
 | US-4 | hyperframes — TTS par scène (`generateHyperframesNarration` sur les notes, ordre scène = index WAV) | ✅ S-059
 | US-5 | hyperframes — **muxage** `muxHyperframesNarration` (ffmpeg `adelay`/`amix`/`apad`, offsets de scène, opt-in, dégradé, `strict`) | ✅ S-059
 | US-6 | traçabilité N3 (`speakerNotes` dans `metadata.json`) | ✅ S-059
-| US-7 | BDD `@speaker-notes` + FT TestKit du graphe + dogfooding réel (espeak + ffmpeg) | ✅ S-059 · complément deck FPA à faire
+| US-7 | BDD `@speaker-notes` + FT TestKit du graphe + dogfooding réel (espeak + ffmpeg) | ✅ S-059 · complément deck FPA ✅ S-071 (MP4 50 s h264+aac, voix à 10 s, `speakerNotes` N3)
 | US-8 | docs (`doc/PILOTAGE_HYPERFRAMES.adoc` + README) | ✅ S-059
 |===
 

@@ -980,4 +980,11 @@ normalisés ; `PlainTitles` supprimé), catalogue/BOM `0.0.178`. Central bundle
 `23cdf9f4` + Plugin Portal, tag `v0.0.19`. Rapport
 `.agents/sessions/070-release-0.0.19-kmp-guard.adoc`.
 
+== Session 071 — HF-SPEAKER-NOTES : complément deck FPA (2026-12-11)
+
+Dogfooding réel sur un deck du corpus FPA (espeak + ffmpeg) : HTML 50 s avec
+marqueur masqué à 10 s, 1 prise WAV non muette (3,21 s), MP4 final **50 s
+h264+aac** (voix à 10,0 s), `speakerNotes` exposé en N3. Aucun code modifié ;
+US-7 clos. Rapport `.agents/sessions/071-hf-speaker-notes-fpa-dogfooding.adoc`.
+
 '''

@@ -1,0 +1,61 @@
+= Session 071 — HF-SPEAKER-NOTES : complément deck FPA (dogfooding réel)
+
+:date: 2026-12-11
+:borough: Watts
+:epic: HF-SPEAKER-NOTES (US-7 — complément)
+:statut: ✅ complément fait — US-7 clos
+
+== Mission
+
+Solder le complément US-7 : le dogfooding S-059 portait sur un document de
+démonstration, **pas** sur un deck FPA réel. Rejouer la chaîne complète
+(extraction → narration TTS → mux) sur un deck **sous le corpus FPA**, avec
+espeak + ffmpeg réels.
+
+== Deck
+
+`office/metiers/FPA/cours/27_ECF_1_&_2/slider-a2sp/src/docs/asciidoc/example-deck.adoc`
+(copié en `index.adoc` dans un consommateur `/tmp`, `sourcedir` préservé) :
+9 sections `==`, 1 note `[NOTE.speaker]` sur « Speaker Notes », un listing
+inclus `include::{sourcedir}/example/StringUtils.kt[tags=contains,indent=0]`.
+
+Consommateur : plugin `education.cccp.hyperframes:0.0.19` (mavenLocal), wrapper
+Gradle 9.9.3, `ttsExecutable=/usr/bin/espeak`, `ffmpegExecutable=/usr/bin/ffmpeg`.
+
+== Résultats mesurés
+
+[cols="2,4", options="header"]
+|===
+| Étape | Résultat
+
+| `generateHyperframesHtml`
+| HTML 1920×1080, durée racine **50 s** ; 1 marqueur
+  `hyperframes-narration` (`data-narration-title="Speaker Notes"`,
+  `data-narration-start="10"`) ; le bloc `[NOTE.speaker]` n'apparaît plus comme
+  admonition visible (texte conservé uniquement dans le marqueur masqué
+  `display:none`).
+
+| `generateHyperframesNarration`
+| 1 prise `narration-1.wav`, **3,21 s, 0 muette** (espeak `fr`).
+
+| `muxHyperframesNarration`
+| MP4 final **50,000 s**, **h264 + aac**, muxé sur un MP4 testsrc 50 s.
+
+| `ffmpeg silencedetect`
+| silence `0 → 10,00`, voix `10,00 → 12,90`, silence `12,90 → 49,97`
+  (la prise est calée sur le début de la scène, `apad` borne à la vidéo).
+
+| `collectHyperframesRetrieve`
+| `composite-context.json` expose
+  `speakerNotes: [{sceneId:"_speaker_notes", title:"Speaker Notes"}]`.
+|===
+
+== Conclusion
+
+La chaîne HF-SPEAKER-NOTES est **validée sur le corpus FPA** : extraction,
+narration, muxage aligné sur la timeline, traçabilité N3. Aucun code modifié —
+le dogfooding n'a révélé aucun défaut sur ce deck.
+
+Note : les decks `office/slides/misc` (reveal.js) utilisent `[NOTES.speaker]`
+(pluriel, convention asciidoctor-reveal.js), hors du DSL hyperframes
+(`[NOTE.speaker]`) ; ce n'est pas un cas d'usage hyperframes.

@@ -1,9 +1,9 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 070 TERMINÉE → 071)
-:session: 70
+= PROMPT_REPRISE — HyperFrames Gradle (Session 071 TERMINÉE → 072)
+:session: 71
 :date: 2026-12-11
 :borough: Watts
-:session_precedente: 069 — release `0.0.18` ✅
-:etat: **`hyperframes-plugin 0.0.19` publié** (Central bundle `23cdf9f4` + Plugin Portal, tag `v0.0.19`) — garde KMP (fallback `leveloffset`/tags/conditionnels) + `asciidoc-kernel 0.1.1` (BOM import + titres normalisés). DAG MEMPHIS catalogue `0.0.178`.
+:session_precedente: 070 — release `0.0.19` ✅
+:etat: `0.0.19` publié ; **HF-SPEAKER-NOTES US-7 clos** — complément deck FPA ✅ (MP4 50 s h264+aac, voix à 10 s, `speakerNotes` N3). Plus aucune dette release/adoption.
 :epic_suivant: `GBL-002` (distribution) et `HF-YOUTUBE-PUBLISH` (upload réel).
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
@@ -41,7 +41,21 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
   `v0.0.18`. `HyperframesPluginPublicationTest` 3/3. Rapport
   `.agents/sessions/069-release-0.0.18.adoc`.
 
-== Mission Session 070
+== Session 070 (TERMINÉE) — release `0.0.19`
+
+* Garde `AsciiDocReaders.select` (KMP → `asciidoctorj` sur `leveloffset`/tags/
+  conditionnels) + `asciidoc-kernel 0.1.1` (BOM import, titres normalisés).
+* Central bundle `23cdf9f4` + Portal, tag `v0.0.19`. Rapport
+  `.agents/sessions/070-release-0.0.19-kmp-guard.adoc`.
+
+== Session 071 (TERMINÉE) — HF-SPEAKER-NOTES complément deck FPA
+
+* Dogfooding réel sur un deck du corpus FPA (espeak + ffmpeg) : HTML 50 s,
+  1 prise WAV non muette, MP4 **50 s h264+aac**, voix à **10 s**,
+  `speakerNotes` exposé en N3. Rapport
+  `.agents/sessions/071-hf-speaker-notes-fpa-dogfooding.adoc`.
+
+== Mission Session 072
 
 . `GBL-002` (distribution) : TikTok (adaptateur N2 sur `HttpTransport`),
    calendrier, analytics.

@@ -1,6 +1,7 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-11 — Session 071 — **HF-SPEAKER-NOTES US-7 clos** ✅ : complément deck FPA (dogfooding réel espeak+ffmpeg) — HTML 50 s, 1 prise non muette, MP4 **50 s h264+aac**, voix à **10 s**, `speakerNotes` N3. Aucun code modifié. Rapport `.agents/sessions/071-hf-speaker-notes-fpa-dogfooding.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 070 — **release `0.0.19`** ✅ : garde KMP (`AsciiDocReaders.select` → fallback `asciidoctorj` sur `leveloffset`/tags/conditionnels) + `asciidoc-kernel 0.1.1` (POM importe le BOM, titres normalisés, `PlainTitles` supprimé). Central bundle `23cdf9f4` + Portal, tag `v0.0.19`. Rapport `.agents/sessions/070-release-0.0.19-kmp-guard.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 069 — **release `0.0.18`** ✅ : adoption `asciidoc-kernel` servie (Central bundle `ebb70075` + Plugin Portal, tag `v0.0.18`) ; DAG MEMPHIS catalogue `0.0.177` (`asciidoc-kernel 0.1.0` + `hyperframes 0.0.18`). Rapport `.agents/sessions/069-release-0.0.18.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 068 — **HF-ASCIIDOC-KERNEL TERMINÉ 4/4 (8 pts)** : `HyperframesSource` extrait du modèle neutre (scènes/notes/sound/background), `withSource` byte-identique (parité), `PlainTitles` (entités AsciidoctorJ), **5 decks réels × 2 moteurs** égaux, TestKit `-Pasciidoc.engine=kmp` vert, `doc/ASCIIDOC_ENGINE.adoc`. Reste release `0.0.18`. Rapport `.agents/sessions/068-hf-ak-2-4-full-adoption.adoc`.
@@ -29,8 +30,8 @@ _DAG_ : N2 — Plugin Gradle de transformation documentaire AsciiDoc → vidéo 
 _Dépendance N2_ : codex-gradle (compileOnly, AsciidoctorJ partagé)
 _Bridge externe_ : HyperFrames CLI via le noyau `VideoEngine` (`node <cliScript> render <dir> --output <mp4>`)
 
-_Dernière session terminée_ : 070 — release `hyperframes-plugin 0.0.19` (Central + Portal, tag `v0.0.19`) : garde KMP + `asciidoc-kernel 0.1.1`.
-_Prochaine session_ : 071 — `GBL-002` (distribution TikTok/calendrier/analytics) et `HF-YOUTUBE-PUBLISH` (upload réel).
+_Dernière session terminée_ : 071 — HF-SPEAKER-NOTES US-7 clos (dogfooding deck FPA réel).
+_Prochaine session_ : 072 — `GBL-002` (distribution TikTok/calendrier/analytics) et `HF-YOUTUBE-PUBLISH` (upload réel).
 _Version publiée_ : **0.0.19** (Central + Plugin Portal, tag `v0.0.19`). Catalogue `ws` `0.0.178` (Central) ; plateforme BOM **`0.0.178`** ; noyau **`asciidoc-kernel 0.1.1`** + `video-kernel 0.9.2`.
 
 '''
