@@ -1,0 +1,108 @@
+= Cadrage — EPIC HF-MEDIA-VIDEO : fond vidéo par scène (+ poster)
+:session: 072
+:date: 2026-12-11
+:borough: Watts (hyperframes-gradle)
+:statut: 🟡 CADRÉ — à exécuter
+
+== Contexte
+
+`HF-DEMO-QUALITY` a porté au DSL les images de fond (`[.hyperframes-background]`,
+`hyperframes.media.BackgroundImage`) et la parallaxe **image** (US-7). Le
+`demo-video/README.adoc` (§ « Écart avec le DSL Gradle ») documente le reste :
+
+* les **fonds vidéo** (`<video>` autoplay) ne sont pas exprimables ;
+* pas de `poster` explicite pour un fond vidéo ;
+* la parallaxe vidéo n'existe pas.
+
+Le runtime HyperFrames possède déjà le cycle de vie des médias temporels ;
+le plugin doit seulement **déclarer** l'élément et **copier** les assets
+(patron `ReferencedAssets` des images/audio). Aucun code JS custom.
+
+== Décisions
+
+. **Fond vidéo = enfant de scène** `<video autoplay muted loop playsinline>`
+   (`aria-hidden="true"`, sans contrôles natifs), `z-index: 0`, le `.scene-inner`
+   garde `z-index: 2` (patron `BackgroundImage`).
+. **DSL** : le bloc `[.hyperframes-background]` accepte deux familles mutuellement
+   exclusives — `file:` (image, historique) ou `video:` (+ `poster:`, `loop:`,
+   `muted:`). Une clé `video` présente prime ; `file` reste la voie image.
+. **Domaine pur** : `hyperframes.media.SceneBackground` sealed (`Image`/`Video`),
+   `BackgroundVideo(file, poster, loop, muted, opacity, scrim, grid, grain,
+   parallax)` ; `BackgroundImage` inchangé (backward compat), `SceneBackground`
+   agrège les deux. `BackgroundImageParser` devient `SceneBackgroundParser`
+   (l'API image reste un delegating wrapper pour ne pas casser les tests).
+. **Rendu HTML** : `BackgroundVideoHtml` émet `<video>` + `<source>` et, si
+   présent, `poster="…"` ; `hf-bg` conserve le scrim/grille/grain.
+. **Copie d'asset** : `ReferencedAssets` étendu au scan `<video src>` et
+   `poster="…"` relatif (mêmes règles : `http(s)`/`data`/absolu ignorés, hors
+   `inputDir` ignoré, fichier manquant = fond annulé, jamais d'échec).
+. **Parallaxe vidéo** : même sémantique que l'image (`0.0..0.25`, `yPercent`
+   `-50p → +50p` sur la timeline racine, `ease: none`) ; sur-échelonnement
+   `1 + 2p`.
+. **Backward compat** : sans `video`/`poster`, la composition est
+   **byte-identique** au rendu image actuel.
+. **Fail-soft** : une vidéo absente/vide annule le fond (warning) ; `strict`
+   promeut en échec.
+. **Cycle de vie** : le plugin ne pilote **pas** la lecture (pas de
+   `play()/pause()`, pas de seek) — c'est le contrat runtime HyperFrames.
+
+== DSL
+
+[source,asciidoc]
+----
+[.hyperframes-composition#hook]
+== Hook
+
+[.hyperframes-background]
+----
+video: assets/video/fiber.mp4
+poster: assets/img/fiber.jpg
+loop: true
+muted: true
+opacity: 0.6
+scrim: true
+parallax: 0.1
+----
+
+Le document devient signal.
+----
+
+== Tests (baby-step DDD/TDD/BDD)
+
+[cols="1,3,2", options="header"]
+|===
+| Niveau | Preuve | Fichier
+
+| Unit domaine
+| `SceneBackgroundParser` image/vidéo, mutuelle exclusion, défauts, bornes parallaxe
+| `hyperframes/media/SceneBackgroundTest.kt`
+
+| Unit processeur
+| `<video>` + `poster`, copie `<video src>`/poster, absence = chemin image inchangé
+| `HyperframesHtmlProcessorBackgroundTest.kt`
+
+| Functional TestKit
+| `generateHyperframesHtml` copie vidéo + poster et produit la couche `hf-bg`
+| `HyperframesBackgroundFunctionalTest.kt`
+
+| Cucumber BDD
+| 4 scénarios `@quality-background` (vidéo, poster, parallaxe, backward compat)
+| `hf_demo_quality_background.feature` + steps existants
+|===
+
+== US (~6 pts)
+
+[cols="1,4,1", options="header"]
+|===
+| US | Livrable | Pts
+| US-0 | Cadrage (ce document) | 1
+| US-1 | Modèle sealed `SceneBackground` + parser + tests unit | 2
+| US-2 | Rendu `<video>`/`poster` + copie d'assets + FT | 2
+| US-3 | Parallaxe vidéo + BDD/TestKit | 1
+|===
+
+== Hors scope
+
+* Génération de vidéo de fond (seulement consommation d'un fichier fourni).
+* Streaming live, édition vidéo interactive (out-of-scope MVP0, `PILOTAGE`).
+* Publication : suit la règle de release du borough (version bumpée, tag).

@@ -2,10 +2,71 @@
 :toc:
 
 _Date création_ : 2026-05-31
-_Version_ : **0.0.16 (JitPack)** — tag `v0.0.16` ; catalogue ws lu depuis JitPack
-`workspace-catalog:0.0.136` ; plateforme BOM
-`com.github.cccp-education.workspace-bom:workspace-bom:0.0.136` (JitPack).
-Central/Portal bloqués (reset Sonatype 2026-12-01).
+_Dernière mise à jour_ : 2026-12-11 (S-071)
+_Version_ : **0.0.19** (Maven Central + Gradle Plugin Portal, tag `v0.0.19`) ;
+catalogue ws `workspace-catalog:0.0.180` (Central) ; plateforme BOM
+`education.cccp:workspace-bom:0.0.180`. Canal `jitpack` conservé mais désactivé
+(`-Pchannel=jitpack` explicite : catalogue/BOM `0.0.136`).
+
+'''
+== 🟡 EPICs cadrés non démarrés — audit vision S-072 (2026-12-11)
+
+L'audit de la vision (tous les documents du borough) a révélé des capacités
+décrites mais non couvertes par un EPIC. Trois EPICs sont cadrés, à exécuter.
+
+=== 🟡 EPIC HF-MEDIA-VIDEO — fond vidéo par scène (+ poster)
+
+_Cadrage_ : `.agents/CADRAGE_EPIC_HF_MEDIA_VIDEO.adoc`.
+Le DSL n'exprime que l'image de fond ; la vidéo de fond (`<video>` autoplay),
+le `poster` et la parallaxe vidéo sont explicitement « ne sait pas encore »
+(`demo-video/README.adoc`). ~6 pts (US-0→US-3).
+
+[cols="1,4,1", options="header"]
+|===
+| US | Livrable | Statut
+| US-0 | Cadrage | ✅ S-072 (doc)
+| US-1 | Modèle sealed `SceneBackground` + parser + unit | 🟡 À FAIRE
+| US-2 | Rendu `<video>`/`poster` + copie d'assets + FT | 🟡 À FAIRE
+| US-3 | Parallaxe vidéo + BDD/TestKit | 🟡 À FAIRE
+|===
+
+=== 🟡 EPIC HF-DOC-ALIGN — tâches documentées vs tâches réelles
+
+_Cadrage_ : `.agents/CADRAGE_EPIC_HF_DOC_ALIGN.adoc`.
+`AGENT.adoc`, `HYPERFRAMES_ARCHITECTURE.adoc` et `PILOTAGE_HYPERFRAMES.adoc`
+citent `transformHyperframesContent` / `deployHyperframes`, **non enregistrées**
+(9 tâches réelles). Capacités déjà couvertes par `collectHyperframesRetrieve` /
+`renderHyperframes` → **purge doc + gate**, pas d'implémentation. ~1,5 pt.
+
+[cols="1,4,1", options="header"]
+|===
+| US | Livrable | Statut
+| US-0 | Cadrage | ✅ S-072 (doc)
+| US-1 | Purge doc (9 tâches réelles) | 🟡 À FAIRE
+| US-2 | Gate `HyperframesDocumentedTasksTest` | 🟡 À FAIRE
+|===
+
+=== 🟡 EPIC HF-TEMPLATES-GOLDEN — exemples + golden des templates
+
+_Cadrage_ : `.agents/CADRAGE_EPIC_HF_TEMPLATES_GOLDEN.adoc`.
+Le critère US-HF-05 (« chaque template a un `.adoc` exemple et un `.mp4` golden »)
+n'est pas matérialisé (aucun `templates/`, aucun golden). Golden = descripteur
+`golden.json` + artefact CI (pas de binaire commité). ~4 pts.
+
+[cols="1,4,1", options="header"]
+|===
+| US | Livrable | Statut
+| US-0 | Cadrage | ✅ S-072 (doc)
+| US-1 | 4 exemples `.adoc` + `examples/README.adoc` | 🟡 À FAIRE
+| US-2 | 4 `golden.json` + FT TestKit | 🟡 À FAIRE
+| US-3 | Workflow réel + artefact `golden-<template>.mp4` | 🟡 À FAIRE
+|===
+
+=== ✅ RENAME-12 (Vague 3 — hyperframes) — CADUQUE
+
+_Cadrage_ : `.agents/CADRAGE_EPIC_RENAME_V3.adoc`. Audit S-072 :
+`grep -rnw "AFNOR|REAC|SPG|SPD"` sur `BACKLOG.adoc`, `doc/`, `README.adoc`,
+`AGENT.adoc` = **0 match** → périmètre hyperframes déjà propre, aucune action.
 
 '''
 == ✅ EPIC HF-ASCIIDOC-KERNEL — reader neutre (bascule d'engine) — TERMINÉ (HF-AK-1→4, releases 0.0.18/0.0.19)
@@ -91,6 +152,37 @@ la référence. `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-li
 * Aucun code modifié. Rapport
   `.agents/sessions/071-hf-speaker-notes-fpa-dogfooding.adoc`.
 
+== ✅ Sessions 061→066 + Kotlin 2.5.0 — rattrapage d'historique (synchronisé S-071)
+
+Ces sessions existaient dans `SESSIONS_HISTORY` et `INDEX` mais pas dans ce
+BACKLOG ; reprises ici pour que le backlog canonique porte l'état complet.
+
+* **S-061 (2026-11-14) — GBL-013 vague 2** : `ci/run.sh` (`fast`/`test` = `check`),
+  `test-hyperframes.yml` épinglé sur l'image `cccp-ci-base`,
+  `real-render` reste sur l'hôte. Run `43507444973` VERT. Aucune publication.
+  Rapport `061-gbl-013-wave2.adoc`.
+* **S-062 (2026-11-14) — EAGER publication JitPack canal unique** : gouvernance
+  pure, `AGENT.adoc`/`PROMPT_REPRISE.adoc` alignés (décision pilote 2026-11-13/14).
+  Zéro code. Rapport `062-eager-publication-jitpack-only.adoc`. *(Décision
+  depuis remplacée par le canal dual Central+Portal, 2026-11-30.)*
+* **S-063 (2026-11-15) — GBL-014-5 / GBL-014-4 / GBL-013-10** : settings
+  channel-conditionnels (`-Pchannel`), hygiène du DRM JitPack, shim conventions
+  `0.0.19`, actions `node24`-natives + Node 26, image CI re-pinée. 5 commits,
+  5 runs CI VERT. Zéro code métier, zéro bump. Rapport `063-gbl-014-5-channel-rollout.adoc`.
+* **S-064 (2026-11-18) — adoption `video-kernel 0.9.2`** : `hyperframes.sound.MusicModel.kt`
+  (copie verbatim N2) supprimé, imports `video.kernel.music.*` (10 prod + 8 test) ;
+  noyau `0.9.1 → 0.9.2`. CI `44221128987` VERTE. Rapport `064-video-kernel-adoption.adoc`.
+* **S-065 (2026-11-30) — canal dual + release `0.0.17`** : migration central
+  (catalogue `ws`, BOM channel-projeté, `ws.video.kernel`), publication
+  `hyperframes-plugin 0.0.17` (Central + Portal), défaut `central`,
+  conventions `0.0.20`. Rapport `065-canal-dual-publication-0.0.17.adoc`.
+* **S-066 (2026-12-01) — adoption convention CNV-19** : pins
+  `education.cccp.build.*` → `0.0.25`, suppression de la configuration manuelle
+  redondante (repositories, POM, compatibilité). `help` + ktlint VERTS.
+  Rapport `066-conventions-adoption.adoc`.
+* **Kotlin 2.5.0 (2026-12-11)** : `2.4.10 → 2.5.0`, conventions `0.0.27 → 0.0.28`,
+  catalogue MEMPHIS `0.0.176`. Rapport `KOTLIN_2_5_0_ALIGNMENT.adoc`.
+
 '''
 == ✅ Session 060 — CNV-17 (JitPack canal unique)
 
@@ -175,8 +267,8 @@ _Cadrage_ : `.agents/CADRAGE_EPIC_HF_MUSIC_LIBRARY.adoc` (9 US ~21 pts).
 
 _Dette N2 résorbée_ : `hyperframes.sound.MusicModel.kt` (copie verbatim de
 `video.kernel.music`, fallback de canal S-053) a été **supprimé en S-064** ;
-l'adoption réelle du noyau (`video-kernel 0.9.2`) est faite. Servie au prochain
-tag (`0.0.17`).
+l'adoption réelle du noyau (`video-kernel 0.9.2`) est faite. Servie depuis
+`0.0.17` (puis `0.0.18`/`0.0.19`).
 
 _Statut EPIC (2026-11-12)_ : **✅ TERMINÉ 9/9 US** — US-1→US-9 livrées (US-6
 adoption capsule pilotée ici : code capsule).
@@ -360,7 +452,7 @@ lecture publique. Guide de génération : cadrage §2.2.
   port N1 tolérée). | capsule | ✅ S-206
 | US-4 | **BDD `@publish` sur les deux moteurs** : hyperframes (4 scénarios + TestKit
   hermétique) + capsule (5 scénarios + TestKit hermétique, S-207). | hyperframes + capsule | ✅ S-035/S-036/S-207
-| US-4b | **Dogfooding réel** (upload `@cccp.education` — accord pilote explicite). | hyperframes + capsule | ⏸️ GELÉ (S-037 : YouTube hors scope)
+| US-4b | **Dogfooding réel** (upload `@cccp.education` — accord pilote explicite). | hyperframes + capsule | ⏸️ GELÉ (S-037 : YouTube hors scope) — **mock offline** disponible : `publish.platform = "mock"` → `MockVideoPublisher` (aucun réseau, `Published` déterministe) pour exercer le pipeline sans upload
 | US-5 | Release `hyperframes-plugin 0.0.9` (DAG MEMPHIS `0.0.99`). | — | ✅ S-035
 |===
 

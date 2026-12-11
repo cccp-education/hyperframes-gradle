@@ -1,0 +1,60 @@
+= Cadrage — EPIC HF-DOC-ALIGN : tâches documentées vs tâches réelles
+:session: 072
+:date: 2026-12-11
+:borough: Watts (hyperframes-gradle)
+:statut: 🟡 CADRÉ — à exécuter (doc + gate)
+
+== Contexte
+
+Trois documents décrivent des tâches qui **n'existent pas** dans le plugin :
+
+* `AGENT.adoc:48-49` — `transformHyperframesContent` (« parse metadata + enrichir
+  contexte ») et `deployHyperframes` (« copier MP4 vers output/ ») ;
+* `doc/HYPERFRAMES_ARCHITECTURE.adoc:113-114` — composants
+  `TransformHyperframesContentTask` et `DeployHyperframesTask` ;
+* `doc/PILOTAGE_HYPERFRAMES.adoc:581-582` — mêmes composants dans le zoning.
+
+Or `HyperframesPlugin.kt` n'enregistre que 9 tâches :
+`generateHyperframesHtml`, `resolveHyperframesBgm`, `renderHyperframes`,
+`collectHyperframesRetrieve`, `generateHyperframesNarration`,
+`muxHyperframesNarration`, `postProcessHyperframes`, `hyperframesPipeline`,
+`publishHyperframesToYouTube`.
+
+== Constat de couverture
+
+Les deux capacités sont **déjà couvertes** par l'existant :
+
+|===
+| Tâche fantôme | Capacité | Couverte par
+| `transformHyperframesContent` | produire/enrichir le contexte N3 | `collectHyperframesRetrieve` (`metadata.json`) + `generateHyperframesHtml` (enrichissement AsciiDoc)
+| `deployHyperframes` | obtenir le MP4 dans `outputDir` | `renderHyperframes` écrit déjà dans `outputDir`
+|===
+
+== Décisions
+
+. **Ne pas implémenter** `transformHyperframesContent` / `deployHyperframes` :
+   ce seraient des doublons de `collectHyperframesRetrieve` / `renderHyperframes`
+   (règle d'économie d'encre, pas de tâche fantôme).
+. **Purger la doc** : `AGENT.adoc`, `HYPERFRAMES_ARCHITECTURE.adoc`,
+   `PILOTAGE_HYPERFRAMES.adoc` sont alignés sur les 9 tâches réelles.
+. **Ajouter une gate** (test unitaire, source set `test`) qui vérifie que tout nom
+   de tâche cité dans `AGENT.adoc` correspond à une tâche enregistrée
+   (`ProjectBuilder` + `tasks.names`) — la classe de drift est tuée, pas juste
+   corrigée.
+. **Aucun changement de comportement** : zéro tâche ajoutée/supprimée.
+
+== US (~1,5 pt)
+
+[cols="1,4,1", options="header"]
+|===
+| US | Livrable | Pts
+| US-0 | Cadrage (ce document) | 0,5
+| US-1 | Purge `AGENT.adoc` + architecture + pilotage (9 tâches réelles) | 0,5
+| US-2 | Gate `HyperframesDocumentedTasksTest` (AGENT ⊆ tâches enregistrées) | 0,5
+|===
+
+== Hors scope
+
+* Toute nouvelle tâche de transformation/déploiement (cadrée séparément si un
+  besoin réel apparaît).
+* Publication (règle de release du borough).

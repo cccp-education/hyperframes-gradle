@@ -1,0 +1,65 @@
+= Session 072 — audit vision + cadrage des EPICs manquants (+ mock YouTube)
+:session: 072
+:date: 2026-12-11
+:type: gouvernance + code (mock)
+:statut: TERMINÉE
+
+== Mission
+
+Reprise du borough à la demande du pilote : (1) vérifier la synchronisation du
+backlog avec le code, (2) corriger les drifts, (3) auditer la vision décrite dans
+l'ensemble des documents pour repérer les capacités **non cadrées**.
+
+== Livré
+
+=== A. Synchronisation du backlog (corrigée)
+
+* `BACKLOG.adoc` — en-tête réaligné : `0.0.19` Central+Portal, catalogue/BOM
+  `0.0.180`, JitPack désactivé ; note `0.0.17` corrigée ; rattrapage
+  d'historique S-061→066 + Kotlin 2.5.0.
+* `.agents/INDEX.adoc` — pins `0.0.178 → 0.0.180`.
+* `PROMPT_REPRISE.adoc` — réécrit sur l'état réel.
+
+=== B. Mock YouTube (US-4b)
+
+* `hyperframes.publish.MockVideoPublisher` : `Published` déterministe
+  (`https://youtu.be/mock-video`), **zéro réseau, zéro credentials**.
+* `HyperframesPublisherResolver` : nouveau canal `platform = "mock"` (activé
+  seulement si `publish.enabled = true`).
+* `HyperframesExtension` : doc `publishPlatform` mise à jour.
+* Tests : `MockVideoPublisherTest` (2) + 2 cas resolver.
+* L'upload réel US-4b reste **gelé** (décision pilote S-037) ; le pipeline est
+  désormais dogfoodable offline.
+
+=== C. Audit vision → 3 EPICs cadrés
+
+Capacités décrites dans les documents mais sans EPIC, désormais cadrées :
+
+. **`HF-MEDIA-VIDEO`** — fond vidéo par scène (`<video>` autoplay), `poster`,
+   parallaxe vidéo. Cadrage `.agents/CADRAGE_EPIC_HF_MEDIA_VIDEO.adoc` (~6 pts).
+. **`HF-DOC-ALIGN`** — `transformHyperframesContent` / `deployHyperframes`
+   documentées mais non enregistrées (9 tâches réelles) ; capacités déjà
+   couvertes → purge doc + gate. Cadrage
+   `.agents/CADRAGE_EPIC_HF_DOC_ALIGN.adoc` (~1,5 pt).
+. **`HF-TEMPLATES-GOLDEN`** — critère US-HF-05 (exemples `.adoc` + golden MP4)
+   non matérialisé ; golden = descripteur + artefact CI. Cadrage
+   `.agents/CADRAGE_EPIC_HF_TEMPLATES_GOLDEN.adoc` (~4 pts).
+
+=== D. Dette traitée
+
+* `RENAME-12` (Vague 3 — hyperframes) → ✅ **CADUQUE** (grep AFNOR/REAC/SPG/SPD
+  = 0) ; annotation dans `CADRAGE_EPIC_RENAME_V3.adoc`.
+* `doc/MUSIQUE_ET_SON.adoc` — note obsolète « MusicModel copié / 0.8.0 non
+  publié » corrigée (S-064 a supprimé la copie, `video-kernel 0.9.2`).
+
+== Gates
+
+* Local = Build : `compileKotlin` + `compileTestKotlin` + `ktlintCheck` **VERTS**.
+* Tests non exécutés en local (règle EAGER, preuve = CI).
+* Zéro secret, zéro Python.
+
+== Suivant
+
+Session 073 : exécuter `HF-DOC-ALIGN` (purge doc + gate, le plus petit et sans
+risque), puis `HF-MEDIA-VIDEO` (US-1), puis `HF-TEMPLATES-GOLDEN`.
+`HF-YOUTUBE-PUBLISH` reste gelé.

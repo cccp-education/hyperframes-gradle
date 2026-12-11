@@ -1,57 +1,54 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 060 TERMINÉE → 061)
-:session: 061
-:date: 2026-11-13
-:status: PRET — CNV-17 JitPack canal unique ; maintenance
+= PROMPT_REPRISE — HyperFrames Gradle (Session 072 TERMINÉE → 073)
+:session: 073
+:date: 2026-12-11
+:status: PRET — 3 EPICs cadrés à exécuter
 :borough: Watts
 
 '''
 
-== Session 060 (TERMINÉE) — CNV-17 : JitPack canal unique
+== Sessions 067→072 (TERMINÉES) — noyau AsciiDoc, releases, audit
 
-La consommation est alignée sur le canal **JitPack unique** (décision pilote) :
+* **S-067→068** — HF-ASCIIDOC-KERNEL : port `AsciiDocReader`, `HyperframesSource`,
+  5 decks réels × 2 moteurs, `withSource` byte-identique. **EPIC 4/4.**
+* **S-069** — release `0.0.18` (adoption `asciidoc-kernel`, Central + Portal).
+* **S-070** — release `0.0.19` (garde KMP + `asciidoc-kernel 0.1.1`).
+* **S-071** — HF-SPEAKER-NOTES US-7 (dogfooding FPA : MP4 50 s h264+aac).
+* **S-072** — audit vision + 3 EPICs cadrés (`HF-MEDIA-VIDEO`, `HF-DOC-ALIGN`,
+  `HF-TEMPLATES-GOLDEN`) ; `RENAME-12` CADUQUE ; mock YouTube
+  `publish.platform="mock"` (`MockVideoPublisher`) ; backlog resynchronisé.
 
-* catalogue `ws` ← `com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136`
-  (sans préfixe `v`, D2) ;
-* plateforme
-  `com.github.cccp-education.workspace-bom:workspace-bom:0.0.136` (coordonnée
-  JitPack) ;
-* shim `education.cccp.build.*` → `conventions-plugin:0.0.17` (sans `v`) ;
-* dépôt `https://jitpack.io` ajouté à `dependencyResolutionManagement`
-  (racine + sous-build) ;
-* version BOM injectée à la garde **dérivée du catalogue**
-  (`ws.versions.workspace.bom`) — plus de littéral ;
-* `HyperframesPluginPublicationTest` attend la coordonnée JitPack ;
-* correctif ktlint `chain-method-continuation`.
+== État réel (2026-12-11)
 
-**Preuve CI** : `Test` `43474996321` ✅ (commit `8afd39b`).
-Rapport `.agents/sessions/060-cnv-17-jitpack-channel.adoc`.
+* **Version** : `0.0.19`, publiée Central + Gradle Plugin Portal (tag `v0.0.19`).
+* **Catalogue `ws`** : `workspace-catalog:0.0.180` (Central).
+  **Plateforme BOM** : `education.cccp:workspace-bom:0.0.180`.
+* **Conventions** : `education.cccp.build.*` `0.0.28` (Kotlin 2.5.0).
+* **Noyaux N1** : `asciidoc-kernel 0.1.1`, `video-kernel 0.9.2`.
+* **Canal** : défaut `central` (Central + Portal) ; `-Pchannel=jitpack` conservé
+  mais désactivé. Un artefact = un commit = un tag ; ne jamais republier.
+* **Backlog** : EPICs historiques clos ; 3 EPICs **cadrés** (voir mission) ;
+  `HF-YOUTUBE-PUBLISH` **gelé** (US-4b mockée, upload réel hors scope S-037).
+* HEAD : suite S-072 (mock + gouvernance), working tree à committer.
 
-== État réel (2026-11-13)
+== Mission Session 073 (à la demande du pilote)
 
-* **Publication = JitPack uniquement** (Central/Portal suspendus). Central
-  `0.0.16` n'est pas publié ; la version publiée reste **JitPack `v0.0.16`**.
-* `workspace-bom`/catalogue : **0.0.136** (JitPack) — N0 amont.
-* `conventions-plugin` : **0.0.17** (JitPack).
-* Noyau N1 : `video-kernel-gradle:v0.9.1` (JitPack).
-* Un artefact = un canal = un nom = une version ; ne jamais republier un tag.
-* EPICs : `HF-SPEAKER-NOTES` ✅ 9/9 ; `HF-MUSIC-LIBRARY` ✅ 9/9 ;
-  `HF-YOUTUBE-PUBLISH` ⏸️ **gelé**.
+Exécuter les EPICs cadrés, du plus petit au plus gros :
 
-== Mission Session 061
-
-Maintenance, à la demande du pilote :
-
-. Vérifier qu'aucun pin résiduel `education.cccp:*` ne subsiste dans les
-   dépendances de consommation (grep + gardes).
-. Tenir les versions de build **égales** aux artefacts JitPack.
-. `HF-YOUTUBE-PUBLISH` **gelé** — ne pas rouvrir sans décision pilote.
+. **`HF-DOC-ALIGN`** (~1,5 pt) — purger `AGENT.adoc` /
+   `HYPERFRAMES_ARCHITECTURE.adoc` / `PILOTAGE_HYPERFRAMES.adoc` des tâches
+   fantômes `transformHyperframesContent`/`deployHyperframes` (9 tâches réelles) ;
+   ajouter la gate `HyperframesDocumentedTasksTest`. Cadrage
+   `.agents/CADRAGE_EPIC_HF_DOC_ALIGN.adoc`.
+. **`HF-MEDIA-VIDEO`** (~6 pts) — fond vidéo `<video>` + `poster` + parallaxe
+   vidéo (US-1→US-3). Cadrage `.agents/CADRAGE_EPIC_HF_MEDIA_VIDEO.adoc`.
+. **`HF-TEMPLATES-GOLDEN`** (~4 pts) — 4 exemples `.adoc` + `golden.json` +
+   artefact CI. Cadrage `.agents/CADRAGE_EPIC_HF_TEMPLATES_GOLDEN.adoc`.
 
 == Points d'attention
 
 * **Local = Build, Tests = CI** : jamais `test`/`functionalTest`/`cucumberTest`/
   `check` en local ; la preuve est le run CI du commit poussé.
-* Publication JitPack : tag `vX.Y.Z`, ordre DAG N0 → N1 → N2, propagation
-  vérifiée (POM/jar HTTP 200).
+* Publication : ordre DAG N0 → N1 → N2, propagation vérifiée (POM/jar HTTP 200).
 * Une note d'orateur **ne s'affiche jamais** (`display:none`) ; le mux **borne
   sur la vidéo** (`apad` + `-shortest`). `narrationFiles` est un **fileTree
   `*.wav`**, pas le répertoire.
@@ -62,9 +59,11 @@ Maintenance, à la demande du pilote :
 |===
 | Document | Chemin
 
-| Rapport S-060 | `.agents/sessions/060-cnv-17-jitpack-channel.adoc`
-| Cadrage CNV-17 | `conventions-gradle/conventions-plugin/.agents/CADRAGE_EPIC_CNV_17_JITPACK_PRIMARY.adoc`
 | Backlog / roadmap | `BACKLOG.adoc` · `.agents/INDEX.adoc`
+| Historique | `.agents/SESSIONS_HISTORY.adoc`
+| Rapports S-067→072 | `.agents/sessions/067…072-*.adoc`
+| Cadrages 073 | `.agents/CADRAGE_EPIC_HF_{DOC_ALIGN,MEDIA_VIDEO,TEMPLATES_GOLDEN}.adoc`
 | Docs utilisateur | `doc/PILOTAGE_HYPERFRAMES.adoc` · `README.adoc`
-| Noyau N1 | `../video-kernel-gradle/video-kernel-plugin/src/main/kotlin/video/kernel/`
+| Noyau N1 AsciiDoc | `../asciidoc-kernel-gradle/`
+| Noyau N1 vidéo | `../video-kernel-gradle/video-kernel-plugin/src/main/kotlin/video/kernel/`
 |===

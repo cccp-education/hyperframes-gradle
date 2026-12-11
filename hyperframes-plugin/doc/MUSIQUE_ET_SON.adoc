@@ -204,9 +204,10 @@ AsciiDoc ──▶ generateHyperframesHtml ──▶ resolveHyperframesBgm ─�
   un chemin déjà présent dans `assets/audio/`.
 * Le crossfade **temporel** est disponible (US-8, `crossfade:` opt-in) ; seules
   les courbes **linéaires** sont supportées (pas de courbe exponentielle).
-* Le contrat noyau `video.kernel.music` (N1) est pour l'instant **copié** en N2
-  (`hyperframes.sound.MusicModel.kt`) : `video-kernel 0.8.0` n'est pas encore
-  publié sur Maven Central ; le ré-alignement est planifié au reset du canal.
+* Le contrat noyau `video.kernel.music` (N1) est consommé **directement** depuis
+  `video-kernel 0.9.2` (Maven Central) : la copie N2
+  `hyperframes.sound.MusicModel.kt` a été **supprimée en S-064**, plus aucune
+  duplication du modèle.
 
 '''
 == Exemple complet

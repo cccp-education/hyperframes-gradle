@@ -1,0 +1,84 @@
+= Cadrage — EPIC HF-TEMPLATES-GOLDEN : exemples + golden des templates
+:session: 072
+:date: 2026-12-11
+:borough: Watts (hyperframes-gradle)
+:statut: 🟡 CADRÉ — à exécuter
+
+== Contexte
+
+`HF-5` (Templates) est marqué ✅ (title-card, code-diff, data-chart,
+kinetic-captions) et les templates existent en **code** (`DataChartTemplate`,
+`KineticCaptionsTemplate`, …). Mais le critère d'acceptation de `US-HF-05`
+(`BACKLOG.adoc`) exige que « **chaque template a un fichier `.adoc` exemple et
+un `.mp4` golden de référence** ».
+
+Constat : **aucun** répertoire `templates/`, **aucun** `.mp4` golden versionné
+(hors `build/`/`out/`). La démo `demo-video/` est la cible qualité de
+`HF-DEMO-QUALITY`, pas le golden par template. Le critère n'est donc **pas
+matérialisé**.
+
+== Décisions
+
+. **Exemples `.adoc` versionnés** : `examples/<template>/example.adoc` (4), courts
+   et autonomes, rendus par `generateHyperframesHtml`.
+. **Golden = descripteur, pas un binaire lourd** (économie d'encre) :
+   `examples/<template>/golden.json` = marqueurs de composition attendus
+   (`data-composition-id`, rôles, `data-*` clés, `hf-kinetic-caption`/barres de
+   `data-chart`), nombre de scènes et `durationSeconds` attendu.
+. **Le MP4 n'est pas commité** : il est produit par le workflow
+   `real-render-hyperframes.yml` et téléversé comme artefact CI (nom
+   `golden-<template>.mp4`), pour éviter de gonfler le dépôt.
+. **Validation** :
+   * TestKit hermétique (`generate` + `render` CLI stub) vérifie les marqueurs du
+     golden JSON sur le HTML produit ; aucun binaire comparé octet à octet.
+   * le workflow réel rend chaque exemple et sonde la durée (> 0) — preuve
+     « vidéo de référence » sans fragilité de hash vidéo.
+. **Backward compat** : aucun template retiré ; les exemples sont de la
+   documentation exécutable, pas une nouvelle API.
+. **Pas de duplication du code template** : les exemples déclenchent les
+   templates existants via le DSL.
+
+== Arborescence cible
+
+----
+examples/
+  title-card/      example.adoc + golden.json
+  code-diff/       example.adoc + golden.json
+  data-chart/      example.adoc + golden.json
+  kinetic-captions/example.adoc + golden.json
+----
+
+== Tests / preuves
+
+[cols="1,3,2", options="header"]
+|===
+| Niveau | Preuve | Fichier
+
+| Functional TestKit
+| `example.adoc` de chaque template → HTML conforme au `golden.json`
+| `HyperframesTemplatesGoldenFunctionalTest.kt`
+
+| Workflow réel
+| Rend chaque exemple, sonde `ffprobe` (durée > 0), artefact `golden-<template>.mp4`
+| `real-render-hyperframes.yml`
+
+| Doc
+| `examples/README.adoc` (mode d'emploi) + lien depuis `README.adoc`
+| —
+|===
+
+== US (~4 pts)
+
+[cols="1,4,1", options="header"]
+|===
+| US | Livrable | Pts
+| US-0 | Cadrage (ce document) | 1
+| US-1 | 4 exemples `.adoc` + `examples/README.adoc` | 1
+| US-2 | 4 `golden.json` + FT TestKit de conformité | 1
+| US-3 | Workflow réel : rendu + artefact `golden-<template>.mp4` | 1
+|===
+
+== Hors scope
+
+* Golden image/vidéo par template (remplacé par descripteurs + artefact CI).
+* Nouveaux templates (EPIC séparé si besoin).

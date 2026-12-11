@@ -987,4 +987,13 @@ marqueur masqué à 10 s, 1 prise WAV non muette (3,21 s), MP4 final **50 s
 h264+aac** (voix à 10,0 s), `speakerNotes` exposé en N3. Aucun code modifié ;
 US-7 clos. Rapport `.agents/sessions/071-hf-speaker-notes-fpa-dogfooding.adoc`.
 
+== Session 072 — audit vision + cadrage EPICs manquants + mock YouTube (2026-12-11)
+
+Synchronisation du backlog (en-tête `0.0.19`, catalogue/BOM `0.0.180`, rattrapage
+S-061→066 + Kotlin 2.5.0) ; mock offline `publish.platform="mock"`
+(`MockVideoPublisher`) ; audit vision → 3 EPICs cadrés (`HF-MEDIA-VIDEO`,
+`HF-DOC-ALIGN`, `HF-TEMPLATES-GOLDEN`) ; `RENAME-12` **CADUQUE** ; drift
+`doc/MUSIQUE_ET_SON.adoc` corrigé. Compiles + ktlint VERTS. Rapport
+`.agents/sessions/072-vision-audit-cadrage-epics.adoc`.
+
 '''

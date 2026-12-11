@@ -5,6 +5,14 @@
 :decision: Même grille que Vague 1/2 — FPA→content, CDA→coding, et désormais REAC/AFNOR/SPG/SPD→termes génériques. EXÉCUTION EN SESSION DÉDIÉE (baby-step TDD par borough).
 :etat: Sessions concurrentes S-135 (capsule) / S-216 (plantuml RENAME-5) / S-213 (codebase bump) / S-250+ (document 0.0.17) ont DÉJÀ purgé FPA/CDA du code prod. Cette vague 3 traite les résidus REAC/AFNOR/SPG/SPD.
 
+[NOTE]
+====
+*RENAME-12 (hyperframes) — ✅ CADUQUE (2026-12-11, S-072).* Audit `grep -rnw
+"AFNOR|REAC|SPG|SPD"` sur `BACKLOG.adoc`, `doc/`, `README.adoc`, `AGENT.adoc`
+= **0 match**. Le périmètre hyperframes de la Vague 3 est déjà propre ; aucune
+action d'exécution. Les autres boroughs (RENAME-7→11) restent hors de ce dépôt.
+====
+
 == Constats (audit word-boundary 2026-09-07, post sessions concurrentes)
 
 === Code prod restant (src/main) — 5 boroughs
