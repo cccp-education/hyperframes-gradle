@@ -5,6 +5,8 @@ youtube-auth = "0.0.2"
 # while Maven Central is suspended (pilot decision, reset 2026-12-01). 0.9.1 is
 # a superset of 0.7.0 (adds `video.kernel.music` + `video.kernel.notes`).
 video-kernel = "0.9.2"
+# N1 engine-neutral AsciiDoc reader (HF-ASCIIDOC-KERNEL, US-5).
+asciidoc-kernel = "0.1.0"
 kotlin = "2.5.0"
 asciidoctorj = "3.0.1"
 plugin-publish = "2.2.1"
@@ -12,6 +14,7 @@ plugin-publish = "2.2.1"
 [libraries]
 asciidoctorj = { module = "org.asciidoctor:asciidoctorj", version.ref = "asciidoctorj" }
 video-kernel = { module = "com.github.cccp-education:video-kernel-gradle", version.ref = "video-kernel" }
+asciidoc-kernel = { module = "education.cccp:asciidoc-kernel", version.ref = "asciidoc-kernel" }
 kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib" }
 kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }

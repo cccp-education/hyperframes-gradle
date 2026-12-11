@@ -1,0 +1,63 @@
+= Session 067 — HF-AK-1 : reader AsciiDoc derrière un port (N1 `asciidoc-kernel`)
+
+:date: 2026-12-11
+:borough: Watts
+:epic: HF-ASCIIDOC-KERNEL (US-5 du noyau — adoption hyperframes)
+:statut: HF-AK-1 ✅ (HF-AK-2→4 restants)
+
+== Mission
+
+Demande pilote : « US-5 adoption hyperframes (reader derrière un port, défaut
+asciidoctorj, opt-in asciidoc-kmp) ». Découpage acté dans `BACKLOG.adoc`
+(HF-AK-1→4). Cette session livre **HF-AK-1** : le seam de lecture
+engine-neutral, sans toucher au renderer ni aux parseurs source restants.
+
+== Livré
+
+. **Port `hyperframes.reader.AsciiDocReader`** — `fun interface` sur le contrat
+   N1 `asciidoc.kernel.AsciiDocEngine` (aucun type moteur ne fuit).
+   `KernelAsciiDocReader` adapte un `AsciiDocEngine` ; `AsciiDocReaders`
+   enregistre les deux adapters (`AsciidoctorJEngine`, `AsciidocKmpEngine`) et
+   sélectionne explicitement. Un id inconnu est **refusé** par le resolver N1
+   (jamais dégradé au défaut).
+. **Sélection Gradle** — `HyperframesExtension.asciidocEngine` (`@Input`,
+   défaut `asciidoctorj`), convention `-Pasciidoc.engine=kmp` /
+   `-Phyperframes.asciidocEngine`, surcharge DSL possible. La tâche
+   `generateHyperframesHtml` reçoit la valeur en `@Input asciidocEngine`.
+3. **Modèle neutre pour les scènes** — `SpeakerNotesExtractor.extract(document,
+   source, …)` énumère les scènes (sections de niveau `headingLevel`) depuis
+   `AsciiDocDocument` au lieu du scan texte ; repli défensif sur le scan source
+   quand le modèle est vide. La grammaire des notes reste le contrat N1
+   `video.kernel.notes.SpeakerNoteBlockParser`. Le renderer HTML reste
+   AsciidoctorJ (inchangé).
+. **Dépendance N1** — `education.cccp:asciidoc-kernel:0.1.0` (entrée catalogue
+   locale `libs.asciidoc.kernel`).
+
+== Publication N1 (prérequis de résolution CI)
+
+`asciidoc-kernel 0.1.0` publié **Maven Central** (nmcp `AUTOMATIC`, bundle
+`faacb4ce-a9e5-4cd4-937c-d4187f6a224f`). Garde Sonatype 130791 respectée : POM
+`url`/`scm` = dépôt exact (ajout `website`/`vcsUrl` au `publishingConventions`,
+le build refusait l'org racine). Le catalogue MEMPHIS (MEM-AK-1, `0.0.177`) et
+la déclaration BOM restent un suivi (l'adoption hyperframes pinne l'artefact
+localement pour cette session).
+
+== Preuves locaux (Local = Build, exception seam cross-borough)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin` VERT.
+* `test --tests hyperframes.reader.AsciiDocReaderTest` : **7/7 PASSED**, dont
+  la parité de mapping des scènes sur **les deux moteurs** (`asciidoctorj` et
+  `asciidoc-kmp`) et le rejet explicite d'un id inconnu.
+* La preuve CI (suite complète) reste l'unique validité de session.
+
+== Reste (HF-AK-2→4)
+
+* HF-AK-2 : localiser `[.hyperframes-music]`/`[.hyperframes-sfx]`/
+  `[.hyperframes-background]` via `BlockMetadata` du modèle neutre, remplacer
+  les parseurs source restants, HTML inchangé.
+* HF-AK-3 : parité sur les 5 decks réels + BDD/TestKit, contrat N1 branché.
+* HF-AK-4 : retirer les parseurs morts + documenter la sélection d'engine.
+
+== Zéro secret
+
+Aucun token, clé ou credential commité. Zéro Python.

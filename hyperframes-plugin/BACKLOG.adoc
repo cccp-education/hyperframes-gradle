@@ -21,7 +21,7 @@ chapitrage) puis le HTML Asciidoctor est post-traité.
 [cols="1,4,1,2", options="header"]
 |===
 | US | Description | Pts | Statut
-| HF-AK-1 | Introduire `AsciiDocReader` derrière un port ; défaut `asciidoctorj`, opt-in `asciidoc-kmp` (`-Pasciidoc.engine=kmp`) | 2 | 🟡 À FAIRE
+| HF-AK-1 | Introduire `AsciiDocReader` derrière un port ; défaut `asciidoctorj`, opt-in `asciidoc-kmp` (`-Pasciidoc.engine=kmp`) | 2 | ✅ S-067
 | HF-AK-2 | Remplacer les parseurs source (speaker notes, son, fond, scènes) par le modèle neutre ; HTML/renderer inchangés | 3 | 🟡 À FAIRE
 | HF-AK-3 | Parité : contrat N1 + fixtures hyperframes + BDD/TestKit sur les 5 decks réels | 2 | 🟡 À FAIRE
 | HF-AK-4 | Retirer les parseurs dupliqués devenus morts ; documenter la sélection d'engine | 1 | 🟡 À FAIRE
@@ -31,6 +31,21 @@ chapitrage) puis le HTML Asciidoctor est post-traité.
 *Garde* : aucune régression du HTML/composition ; le renderer AsciidoctorJ reste
 la référence. `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-ligne
 (US-8 du noyau), donc l'opt-in KMP ne doit pas être le défaut.
+
+== ✅ Session 067 — HF-AK-1 : reader derrière un port (N1 `asciidoc-kernel`)
+
+* Port `hyperframes.reader.AsciiDocReader` + adaptateur `KernelAsciiDocReader`
+  sur le contrat N1 `AsciiDocEngine` ; `AsciiDocReaders` sélectionne
+  `asciidoctorj` (défaut) ou `asciidoc-kmp` (`-Pasciidoc.engine=kmp`,
+  `hyperframes { asciidocEngine.set(…) }`). Un id inconnu est **refusé**
+  (jamais dégradé).
+* `SpeakerNotesExtractor` énumère les scènes depuis le **modèle neutre**
+  (repli sur le scan source si le modèle est vide) ; le renderer reste
+  AsciidoctorJ.
+* N1 `education.cccp:asciidoc-kernel:0.1.0` publié Maven Central (bundle
+  `faacb4ce`) pour rendre l'adoption résoluble en CI.
+* Reste : HF-AK-2 (remplacer son/fond), HF-AK-3 (parité 5 decks), HF-AK-4
+  (retrait des parseurs morts). Rapport `.agents/sessions/067-hf-ak-1-asciidoc-reader.adoc`.
 
 '''
 == ✅ Session 060 — CNV-17 (JitPack canal unique)

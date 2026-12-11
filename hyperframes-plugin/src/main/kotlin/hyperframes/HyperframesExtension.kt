@@ -62,6 +62,16 @@ abstract class HyperframesExtension {
     @get:Input
     abstract val outputName: Property<String>
 
+    /**
+     * HF-ASCIIDOC-KERNEL (HF-AK-1) — engine that reads the source document.
+     *
+     * `asciidoctorj` (default, reference engine) or `asciidoc-kmp` (opt-in;
+     * `-Pasciidoc.engine=kmp`). The renderer stays AsciidoctorJ: only the
+     * neutral model used by the source readers changes.
+     */
+    @get:Input
+    abstract val asciidocEngine: Property<String>
+
     /** Timeout du rendu vidéo en millisecondes (défaut : 300000 = 5 min) */
     @get:Input
     abstract val renderTimeoutMs: Property<Long>
@@ -298,6 +308,7 @@ abstract class HyperframesExtension {
         height.convention(1080)
         fps.convention(30)
         outputName.convention("output")
+        asciidocEngine.convention(hyperframes.reader.AsciiDocReaders.DEFAULT_ENGINE_ID)
         renderTimeoutMs.convention(300_000L)
         strict.convention(false)
         audioPostEnabled.convention(false)

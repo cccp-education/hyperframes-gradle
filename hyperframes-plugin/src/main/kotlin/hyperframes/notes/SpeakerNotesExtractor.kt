@@ -1,5 +1,9 @@
 package hyperframes.notes
 
+import asciidoc.kernel.AsciiDocBlock
+import asciidoc.kernel.AsciiDocDocument
+import asciidoc.kernel.AsciiDocSection
+import asciidoc.kernel.plainText
 import video.kernel.notes.SpeakerNoteBlockParser
 
 /**
@@ -31,8 +35,44 @@ object SpeakerNotesExtractor {
         source: String,
         headingLevel: Int = SpeakerNoteBlockParser.DEFAULT_HEADING_LEVEL,
         noteMarker: String = SpeakerNoteBlockParser.DEFAULT_NOTE_MARKER,
+    ): SpeakerNotesDocument =
+        extractWithHeadings(
+            headings = sectionTitles(source, headingLevel),
+            source = source,
+            headingLevel = headingLevel,
+            noteMarker = noteMarker,
+        )
+
+    /**
+     * HF-AK-1 — extracts the notes using the **neutral model** to enumerate
+     * the scenes, keeping the shared N1 grammar (`SpeakerNoteBlockParser`) for
+     * the note bodies. The model's level-`headingLevel` sections are the
+     * engine-neutral equivalent of the raw heading scan; when the model yields
+     * no scene title (e.g. a synthetic in-memory document) the raw scan is the
+     * fallback so behaviour stays byte-compatible.
+     *
+     * @param document the neutral document read by the selected engine.
+     * @param source   the source that produced [document] (note bodies).
+     */
+    fun extract(
+        document: AsciiDocDocument,
+        source: String,
+        headingLevel: Int = SpeakerNoteBlockParser.DEFAULT_HEADING_LEVEL,
+        noteMarker: String = SpeakerNoteBlockParser.DEFAULT_NOTE_MARKER,
+    ): SpeakerNotesDocument =
+        extractWithHeadings(
+            headings = sectionTitles(document, headingLevel).ifEmpty { sectionTitles(source, headingLevel) },
+            source = source,
+            headingLevel = headingLevel,
+            noteMarker = noteMarker,
+        )
+
+    private fun extractWithHeadings(
+        headings: List<String>,
+        source: String,
+        headingLevel: Int,
+        noteMarker: String,
     ): SpeakerNotesDocument {
-        val headings = sectionTitles(source, headingLevel)
         val blocks = SpeakerNoteBlockParser.parse(source, headingLevel, noteMarker)
 
         var cursor = 0
@@ -53,6 +93,31 @@ object SpeakerNotesExtractor {
             cursor++
         }
         return SpeakerNotesDocument(notes)
+    }
+
+    /**
+     * Titles of the level-based sections from the neutral model, in document
+     * order. The model counts the document title as level 0 (Asciidoctor
+     * convention), so the source `=`-count maps to `headingLevel - 1`.
+     */
+    private fun sectionTitles(
+        document: AsciiDocDocument,
+        headingLevel: Int,
+    ): List<String> {
+        require(headingLevel >= 1) { "headingLevel must be >= 1 (was $headingLevel)" }
+        val modelLevel = headingLevel - 1
+        val titles = mutableListOf<String>()
+
+        fun visit(blocks: List<AsciiDocBlock>) {
+            blocks.forEach { block ->
+                if (block is AsciiDocSection) {
+                    if (block.level == modelLevel) titles += block.title.plainText().trim()
+                    visit(block.blocks)
+                }
+            }
+        }
+        visit(document.blocks)
+        return titles
     }
 
     /** Titles of the level-[headingLevel] sections, in document order. */

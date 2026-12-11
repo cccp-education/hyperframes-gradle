@@ -1,9 +1,12 @@
 package hyperframes
 
+import asciidoc.kernel.AsciiDocReadOptions
+import asciidoc.kernel.AsciiDocSource
 import hyperframes.chrome.ChromeConfig
 import hyperframes.chrome.TypographyConfig
 import hyperframes.entrance.EntranceConfig
 import hyperframes.notes.SpeakerNotesExtractor
+import hyperframes.reader.AsciiDocReaders
 import hyperframes.pronunciation.PronunciationDomainLoader
 import hyperframes.sound.MusicDeclaration
 import hyperframes.sound.MusicLibraryManifestLoader
@@ -62,6 +65,14 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
 
     @get:Input
     abstract val outputName: Property<String>
+
+    /**
+     * HF-ASCIIDOC-KERNEL (HF-AK-1) — engine that reads the source (`asciidoctorj`
+     * by default, `asciidoc-kmp` opt-in). Only the neutral reader swaps; the
+     * renderer stays AsciidoctorJ.
+     */
+    @get:Input
+    abstract val asciidocEngine: Property<String>
 
     /**
      * HF-7 evolution — optional pre-built pronunciation domain name
@@ -169,7 +180,19 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
             // HF-SPEAKER-NOTES US-2 — the shared N1 grammar extracts the authored
             // notes from the *source*; the processor removes them from the visible
             // composition and emits one narration marker per scene (US-3).
-            val speakerNotes = SpeakerNotesExtractor.extract(sourceFile.readText())
+            //
+            // HF-AK-1 — the scenes are enumerated from the engine-neutral model
+            // (`asciidoc-kernel`) instead of a raw heading scan. The selected
+            // engine is `asciidoctorj` (reference) unless `-Pasciidoc.engine=kmp`
+            // opts in; the renderer above stays AsciidoctorJ either way.
+            val sourceText = sourceFile.readText()
+            val neutralDocument =
+                AsciiDocReaders.create(asciidocEngine.get())
+                    .read(
+                        AsciiDocSource(text = sourceText, path = sourceFile.path, baseDir = inputFile),
+                        AsciiDocReadOptions(baseDir = inputFile),
+                    ).document
+            val speakerNotes = SpeakerNotesExtractor.extract(neutralDocument, sourceText)
             val processor =
                 HyperframesHtmlProcessor(
                     width = width.get(),

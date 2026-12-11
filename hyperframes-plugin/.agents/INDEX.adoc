@@ -1,6 +1,7 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-11 — Session 067 — **HF-AK-1 ✅** : port `hyperframes.reader.AsciiDocReader` sur le N1 `asciidoc-kernel`, défaut `asciidoctorj`, opt-in `asciidoc-kmp` (`-Pasciidoc.engine=kmp`) ; scènes de speaker notes lues depuis le modèle neutre ; N1 `0.1.0` publié Central (bundle `faacb4ce`) ; compiles 3 source sets VERT + test ciblé 7/7. Reste HF-AK-2→4. Rapport `.agents/sessions/067-hf-ak-1-asciidoc-reader.adoc`.
  _Derniere mise a jour_ : 2026-11-18 — Session 064 — **adoption `video-kernel 0.9.2`** ✅ (dette N1 `video.kernel.music`) : `hyperframes.sound.MusicModel.kt` supprimé, imports `video.kernel.music.*` dans 10 fichiers prod + 8 fichiers de test ; `MusicLibraryManifestLoader` (Jackson) et `MusicAssetPlanner` restent N2. `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin` + `ktlintCheck` VERTS ; CI `Test` verte `44221128987`. Adoption non servie (artefact `0.0.16`) → release `0.0.17`. Rapport `.agents/sessions/064-video-kernel-adoption.adoc`.
 _Derniere mise a jour_ : 2026-11-15 — Session 063 — **GBL-014-5 rollout du canal + GBL-014-4 + GBL-013-10** ✅ : settings channel-conditionnels (`-Pchannel`, défaut `jitpack`), hygiène du DRM (`dae63eb`), shim conventions `0.0.19`, actions `node24`-natives + `node-version: '26'`, image `cccp-ci-base` re-pinée `sha256:03ead378…` (Node 26.13.1). CI `Test` verte sur les 5 commits + `Real Render` `43687486524`. Zéro code métier, zéro bump, zéro secret. Rapport `.agents/sessions/063-gbl-014-5-channel-rollout.adoc`.
 _Derniere mise a jour_ : 2026-11-14 (Session 061 — **GBL-013 vague 2** ✅ — `ci/run.sh` (`fast`/`test` = `check`) ; `test-hyperframes.yml` épinglé sur `cccpeducation/cccp-ci-base@sha256:4722c1bc…` ; `setup-java` supprimé ; `real-render` reste hôte. Run `43507444973` VERT. Rapport `.agents/sessions/061-gbl-013-wave2.adoc`.)
@@ -25,8 +26,8 @@ _DAG_ : N2 — Plugin Gradle de transformation documentaire AsciiDoc → vidéo 
 _Dépendance N2_ : codex-gradle (compileOnly, AsciidoctorJ partagé)
 _Bridge externe_ : HyperFrames CLI via le noyau `VideoEngine` (`node <cliScript> render <dir> --output <mp4>`)
 
-_Dernière session terminée_ : 064 — adoption `video-kernel 0.9.2` (copie `MusicModel` supprimée).
-_Prochaine session_ : 065 — servir l'adoption : DAG MEMPHIS (catalogue `hyperframes-plugin 0.0.17`) puis tag JitPack ; puis `GBL-002` (distribution). `HF-YOUTUBE-PUBLISH` reste gelé.
+_Dernière session terminée_ : 067 — HF-AK-1 : port `AsciiDocReader` (N1 `asciidoc-kernel`), défaut `asciidoctorj`, opt-in `asciidoc-kmp`.
+_Prochaine session_ : 068 — HF-AK-2 (son/fond via le modèle neutre), HF-AK-3 (parité 5 decks), HF-AK-4 (retrait parseurs morts), puis release `0.0.18`. `HF-YOUTUBE-PUBLISH` reste gelé.
 _Version publiée_ : **0.0.16** (JitPack, tag `v0.0.16`). Catalogue `ws` ← JitPack `workspace-catalog:0.0.136` ; plateforme BOM **`0.0.136`** (JitPack) ; noyau **`video-kernel-gradle:v0.9.1`** (JitPack).
 
 '''

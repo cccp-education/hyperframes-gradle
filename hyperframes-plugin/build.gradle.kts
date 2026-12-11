@@ -41,6 +41,10 @@ dependencies {
     // CNV-16 — resolved from the JitPack tag `v0.9.1` (the kernel ships the
     // speaker-note grammar `video.kernel.notes.SpeakerNoteBlockParser`).
     implementation(ws.video.kernel)
+    // N1 engine-neutral AsciiDoc reader (HF-ASCIIDOC-KERNEL, US-5): the neutral
+    // model is the source of truth for the source readers; AsciidoctorJ remains
+    // both the default reader engine and the renderer.
+    implementation(libs.asciidoc.kernel)
     implementation(libs.asciidoctorj)
     implementation(libs.jackson.databind)
     implementation(libs.jackson.module.kotlin)

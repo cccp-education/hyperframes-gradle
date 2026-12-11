@@ -28,6 +28,16 @@ class HyperframesPlugin : Plugin<Project> {
         // HF-MUSIC-LIBRARY US-4 — nested `music { }` DSL.
         extension.music = target.objects.newInstance(MusicExtension::class.java)
 
+        // HF-ASCIIDOC-KERNEL (HF-AK-1) — engine selection. The CLI property
+        // `-Pasciidoc.engine=kmp` is a convention (an explicit DSL value still
+        // wins); `asciidoctorj` is the default reference engine.
+        extension.asciidocEngine.convention(
+            target.providers
+                .gradleProperty("asciidoc.engine")
+                .orElse(target.providers.gradleProperty("hyperframes.asciidocEngine"))
+                .orElse(hyperframes.reader.AsciiDocReaders.DEFAULT_ENGINE_ID),
+        )
+
         // Tâche : génération HTML HyperFrames depuis AsciiDoc
         target.tasks.register("generateHyperframesHtml", GenerateHyperframesHtmlTask::class.java) { task ->
             task.description = "Generate HyperFrames HTML from AsciiDoc source"
@@ -38,6 +48,7 @@ class HyperframesPlugin : Plugin<Project> {
             task.height.set(extension.height)
             task.fps.set(extension.fps)
             task.outputName.set(extension.outputName)
+            task.asciidocEngine.set(extension.asciidocEngine)
             task.pronunciationDomain.set(extension.pronunciationDomain)
             task.chromeEnabled.set(extension.chromeEnabled)
             task.chromeTimecode.set(extension.chromeTimecode)

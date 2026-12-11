@@ -1,11 +1,37 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 064 TERMINÉE → 065)
-:session: 66
+= PROMPT_REPRISE — HyperFrames Gradle (Session 067 TERMINÉE → 068)
+:session: 67
 :date: 2026-12-11
 :borough: Watts
-:session_precedente: 063 — GBL-014-5 rollout + Node 26 ✅
-:etat: Kotlin 2.5.0 aligné. S-064 — **adoption `video-kernel 0.9.2`** ✅ — `hyperframes.sound.MusicModel.kt` supprimé (dette N1 `video.kernel.music`), imports du noyau ; CI `Test` verte
-:epic_suivant: HF-ASCIIDOC-KERNEL (reader N1) — contrat + adoption (BACKLOG).
+:session_precedente: 066 — adoption conventions (clôture) ✅
+:etat: Kotlin 2.5.0 aligné. **S-067 — HF-AK-1 ✅** : port `AsciiDocReader` (N1 `asciidoc-kernel`), défaut `asciidoctorj`, opt-in `asciidoc-kmp` (`-Pasciidoc.engine=kmp`) ; scènes de speaker notes lues depuis le modèle neutre ; N1 `0.1.0` publié Central.
+:epic_suivant: HF-ASCIIDOC-KERNEL — HF-AK-2 (son/fond) → HF-AK-3 (parité 5 decks) → HF-AK-4 (retrait parseurs morts).
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
+
+== Session 067 (TERMINÉE) — HF-AK-1 : reader derrière un port
+
+* `hyperframes.reader` : `AsciiDocReader` (port), `KernelAsciiDocReader`
+  (adaptateur N1), `AsciiDocReaders` (sélection `asciidoctorj`/`asciidoc-kmp`,
+  rejet explicite d'un id inconnu).
+* `HyperframesExtension.asciidocEngine` + `-Pasciidoc.engine=kmp` ;
+  `GenerateHyperframesHtmlTask.asciidocEngine` (`@Input`).
+* `SpeakerNotesExtractor.extract(document, source, …)` énumère les scènes depuis
+  le modèle neutre (repli scan source) ; le renderer reste AsciidoctorJ.
+* N1 `education.cccp:asciidoc-kernel:0.1.0` publié Central (bundle
+  `faacb4ce`), POM exact repo (Sonatype 130791).
+* Gates locaux : compiles 3 source sets VERT ; test ciblé
+  `hyperframes.reader.AsciiDocReaderTest` 7/7 (les deux moteurs). Rapport
+  `.agents/sessions/067-hf-ak-1-asciidoc-reader.adoc`.
+
+== Mission Session 068
+
+. **HF-AK-2** : remplacer `SoundBlockParser`/`BackgroundImageParser` (et le
+   chapitrage) par une lecture du **modèle neutre** — localiser les blocs par
+   `BlockMetadata.roles`/`options`/`named` au lieu de regex HTML ; renderer et
+   sortie HTML inchangés.
+. **HF-AK-3** : parité sur les 5 decks réels + BDD/TestKit, contrat N1 branché.
+3. **HF-AK-4** : retirer les parseurs devenus morts, documenter la sélection.
+. Puis release `hyperframes-plugin 0.0.18` (catalogue MEMPHIS déclare
+   `asciidoc-kernel 0.1.0` + `hyperframes 0.0.18`).
 
 == Session 064 (TERMINÉE) — dette N1 musique résorbée
 
