@@ -45,7 +45,8 @@ Exécuter les trois EPICs cadrés en S-072, du plus petit au plus gros.
   exemple rend les marqueurs de son golden.
 * **US-3** : `.github/workflows/real-render-hyperframes.yml` rend chaque exemple
   via un consommateur composite et téléverse `golden-<template>.mp4`
-  (artefact, jamais commité). Preuve = dispatch du workflow `Real Render`.
+  (artefact, jamais commité). Preuve = dispatch `48895942939` (workflow
+  `Real Render`, vert, étapes « Render template examples » + « Upload golden »).
 
 == Gates
 
