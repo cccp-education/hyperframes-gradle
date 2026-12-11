@@ -163,4 +163,70 @@ class BackgroundImageTest {
         assertContains(html, """src="a&amp;b&quot;c.jpg"""")
         assertFalse(html.contains("""a&b"c.jpg"""))
     }
+
+    // ──────────────────────────────────────────────
+    // HF-MEDIA-VIDEO — video background + poster
+    // ──────────────────────────────────────────────
+
+    @Test
+    fun `parses a video background with its poster and defaults`() {
+        val background =
+            BackgroundImageParser.parse(
+                """
+                video: assets/video/fiber.mp4
+                poster: assets/img/fiber.jpg
+                opacity: 0.6
+                """.trimIndent(),
+            )
+
+        assertEquals("", background?.file)
+        assertEquals("assets/video/fiber.mp4", background?.video)
+        assertEquals("assets/img/fiber.jpg", background?.poster)
+        assertEquals(true, background?.loop)
+        assertEquals(true, background?.muted)
+        assertEquals(true, background?.isVideo)
+    }
+
+    @Test
+    fun `parses explicit loop and muted flags`() {
+        val background =
+            BackgroundImageParser.parse("video: a.mp4\nloop: false\nmuted: false")
+
+        assertEquals(false, background?.loop)
+        assertEquals(false, background?.muted)
+    }
+
+    @Test
+    fun `video wins over file when both are declared`() {
+        val background = BackgroundImageParser.parse("file: a.jpg\nvideo: b.mp4")
+
+        assertEquals("", background?.file)
+        assertEquals("b.mp4", background?.video)
+    }
+
+    @Test
+    fun `rejects a background with both an image and a video`() {
+        assertFailsWith<IllegalArgumentException> {
+            BackgroundImage(file = "a.jpg", video = "b.mp4")
+        }
+    }
+
+    @Test
+    fun `renders a full-bleed video layer with the poster`() {
+        val html =
+            BackgroundImageHtml.render(
+                BackgroundImage(
+                    video = "assets/video/fiber.mp4",
+                    poster = "assets/img/fiber.jpg",
+                    opacity = 0.6,
+                ),
+            )
+
+        assertContains(html, """<div class="hf-bg" aria-hidden="true">""")
+        assertContains(
+            html,
+            """<video class="hf-bg-media" src="assets/video/fiber.mp4" poster="assets/img/fiber.jpg" autoplay loop muted playsinline style="opacity:0.6"></video>""",
+        )
+        assertFalse(html.contains("<img"))
+    }
 }

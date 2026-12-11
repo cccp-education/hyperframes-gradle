@@ -7,17 +7,19 @@ package hyperframes.media
  * DSL — one `key: value` per line:
  *
  * ```
- * file: assets/img/fiber.jpg
+ * file: assets/img/fiber.jpg   # or: video: assets/video/fiber.mp4
+ * poster: assets/img/fiber.jpg # video only, optional
  * opacity: 0.55
  * scrim: true
  * grid: false
  * grain: false
  * ```
  *
- * Tolerant by design (a typo never breaks the build): blank lines and `#`
- * comments are ignored, unknown keys are skipped, an invalid/out-of-range
- * opacity/parallax falls back to its default. A missing or blank `file` cancels
- * the background (`null`).
+ * `file` (image) and `video` are mutually exclusive and `video` wins when both
+ * are present. Tolerant by design (a typo never breaks the build): blank lines
+ * and `#` comments are ignored, unknown keys are skipped, an invalid/out-of-range
+ * opacity/parallax falls back to its default. A missing/blank `file` and
+ * `video` cancels the background (`null`).
  *
  * Pure — no I/O, no Gradle.
  */
@@ -35,9 +37,15 @@ object BackgroundImageParser {
             if (key.isNotEmpty()) values[key] = value
         }
 
-        val file = values["file"]?.takeIf { it.isNotBlank() } ?: return null
+        val video = values["video"]?.takeIf { it.isNotBlank() }
+        val imageFile = values["file"]?.takeIf { it.isNotBlank() }
+        if (video == null && imageFile == null) return null
         return BackgroundImage(
-            file = file,
+            file = if (video != null) "" else imageFile!!,
+            video = video,
+            poster = values["poster"]?.takeIf { it.isNotBlank() },
+            loop = values["loop"]?.let(::boolean) ?: true,
+            muted = values["muted"]?.let(::boolean) ?: true,
             opacity =
                 values["opacity"]
                     ?.toDoubleOrNull()

@@ -19,13 +19,13 @@ import java.io.File
  *   skipped — the build never fails because of an asset.
  */
 object ReferencedAssets {
-    private val SRC = Regex("""<(?:img|audio)\b[^>]*\bsrc="([^"]+)"""", RegexOption.IGNORE_CASE)
+    private val SRC = Regex("""<(?:img|audio|video)\b[^>]*\bsrc="([^"]+)"""", RegexOption.IGNORE_CASE)
+    private val POSTER = Regex("""\bposter="([^"]+)"""", RegexOption.IGNORE_CASE)
 
     /** Distinct relative asset paths referenced by the composition. */
     fun extract(html: String): List<String> =
-        SRC
-            .findAll(html)
-            .map { it.groupValues[1].trim() }
+        (SRC.findAll(html).map { it.groupValues[1] } + POSTER.findAll(html).map { it.groupValues[1] })
+            .map { it.trim() }
             .filter { it.isNotEmpty() && isRelative(it) }
             .distinct()
             .toList()

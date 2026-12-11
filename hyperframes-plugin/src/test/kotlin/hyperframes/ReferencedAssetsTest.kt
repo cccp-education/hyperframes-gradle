@@ -46,6 +46,35 @@ class ReferencedAssetsTest {
     }
 
     @Test
+    fun `extract collects video sources and posters`() {
+        val html =
+            """
+            <video src="assets/video/fiber.mp4" poster="images/fiber.jpg" autoplay></video>
+            <video src="https://example.com/remote.mp4"></video>
+            """.trimIndent()
+
+        assertThat(ReferencedAssets.extract(html))
+            .containsExactly("assets/video/fiber.mp4", "images/fiber.jpg")
+    }
+
+    @Test
+    fun `copy copies a video and its poster`() {
+        val input = File(tempDir, "in").apply { mkdirs() }
+        val output = File(tempDir, "out").apply { mkdirs() }
+        File(input, "assets/video").mkdirs()
+        File(input, "assets/video/fiber.mp4").writeText("MP4-BYTES")
+        File(input, "images").mkdirs()
+        File(input, "images/fiber.jpg").writeText("JPG-BYTES")
+
+        val html = """<video src="assets/video/fiber.mp4" poster="images/fiber.jpg"></video>"""
+        val copied = ReferencedAssets.copy(html, input, output)
+
+        assertThat(copied).hasSize(2)
+        assertThat(File(output, "assets/video/fiber.mp4").readText()).isEqualTo("MP4-BYTES")
+        assertThat(File(output, "images/fiber.jpg").readText()).isEqualTo("JPG-BYTES")
+    }
+
+    @Test
     fun `copy skips a missing file and a path traversal`() {
         val input = File(tempDir, "in").apply { mkdirs() }
         val output = File(tempDir, "out").apply { mkdirs() }
