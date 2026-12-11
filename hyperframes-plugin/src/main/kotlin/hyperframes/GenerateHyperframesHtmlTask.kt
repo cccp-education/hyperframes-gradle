@@ -6,8 +6,8 @@ import hyperframes.chrome.ChromeConfig
 import hyperframes.chrome.TypographyConfig
 import hyperframes.entrance.EntranceConfig
 import hyperframes.notes.SpeakerNotesExtractor
-import hyperframes.reader.AsciiDocReaders
 import hyperframes.pronunciation.PronunciationDomainLoader
+import hyperframes.reader.AsciiDocReaders
 import hyperframes.sound.MusicDeclaration
 import hyperframes.sound.MusicLibraryManifestLoader
 import hyperframes.vendor.GsapLibrary
@@ -186,13 +186,13 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
             // engine is `asciidoctorj` (reference) unless `-Pasciidoc.engine=kmp`
             // opts in; the renderer above stays AsciidoctorJ either way.
             val sourceText = sourceFile.readText()
-            val neutralDocument =
-                AsciiDocReaders.create(asciidocEngine.get())
-                    .read(
-                        AsciiDocSource(text = sourceText, path = sourceFile.path, baseDir = inputFile),
-                        AsciiDocReadOptions(baseDir = inputFile),
-                    ).document
-            val speakerNotes = SpeakerNotesExtractor.extract(neutralDocument, sourceText)
+            val reader = AsciiDocReaders.create(asciidocEngine.get())
+            val readResult =
+                reader.read(
+                    AsciiDocSource(text = sourceText, path = sourceFile.path, baseDir = inputFile),
+                    AsciiDocReadOptions(baseDir = inputFile),
+                )
+            val speakerNotes = SpeakerNotesExtractor.extract(readResult.document, sourceText)
             val processor =
                 HyperframesHtmlProcessor(
                     width = width.get(),

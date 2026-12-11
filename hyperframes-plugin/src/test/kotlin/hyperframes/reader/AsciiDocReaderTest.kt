@@ -70,23 +70,19 @@ class AsciiDocReaderTest {
 
     @Test
     fun `reads the neutral document with the reference engine`() {
-        val document =
-            AsciiDocReaders.create(null)
-                .read(AsciiDocSource(text = source, path = "demo.adoc"), AsciiDocReadOptions())
-                .document
+        val reader = AsciiDocReaders.create(null)
+        val result = reader.read(AsciiDocSource(text = source, path = "demo.adoc"), AsciiDocReadOptions())
 
-        val sections = document.blocks.filterIsInstance<AsciiDocSection>()
+        val sections = result.document.blocks.filterIsInstance<AsciiDocSection>()
         assertThat(sections.map { it.title.plainText() }).containsExactly("First scene", "Second scene")
     }
 
     @Test
     fun `reads the same document with the kmp engine`() {
-        val document =
-            AsciiDocReaders.create("kmp")
-                .read(AsciiDocSource(text = source, path = "demo.adoc"), AsciiDocReadOptions())
-                .document
+        val reader = AsciiDocReaders.create("kmp")
+        val result = reader.read(AsciiDocSource(text = source, path = "demo.adoc"), AsciiDocReadOptions())
 
-        val sections = document.blocks.filterIsInstance<AsciiDocSection>()
+        val sections = result.document.blocks.filterIsInstance<AsciiDocSection>()
         assertThat(sections.map { it.title.plainText() }).containsExactly("First scene", "Second scene")
     }
 
@@ -96,10 +92,8 @@ class AsciiDocReaderTest {
         val engines = listOf(AsciiDocReaders.create(null), AsciiDocReaders.create("kmp"))
 
         engines.forEach { reader ->
-            val document =
-                reader
-                    .read(AsciiDocSource(text = source, path = "demo.adoc"), AsciiDocReadOptions())
-                    .document
+            val result = reader.read(AsciiDocSource(text = source, path = "demo.adoc"), AsciiDocReadOptions())
+            val document = result.document
             val notes = SpeakerNotesExtractor.extract(document, source).notes
             assertThat(notes)
                 .containsExactly(
