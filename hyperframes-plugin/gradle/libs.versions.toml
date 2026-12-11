@@ -1,12 +1,12 @@
 [versions]
-hyperframes = "0.0.18"
+hyperframes = "0.0.19"
 youtube-auth = "0.0.2"
 # CNV-16 / JitPack channel — the N1 kernel is consumed from its JitPack tag
 # while Maven Central is suspended (pilot decision, reset 2026-12-01). 0.9.1 is
 # a superset of 0.7.0 (adds `video.kernel.music` + `video.kernel.notes`).
 video-kernel = "0.9.2"
 # N1 engine-neutral AsciiDoc reader (HF-ASCIIDOC-KERNEL, US-5).
-asciidoc-kernel = "0.1.0"
+asciidoc-kernel = "0.1.1"
 kotlin = "2.5.0"
 asciidoctorj = "3.0.1"
 plugin-publish = "2.2.1"

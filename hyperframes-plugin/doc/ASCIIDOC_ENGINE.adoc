@@ -22,6 +22,14 @@ semantics are unchanged).
 An unknown engine id is **rejected explicitly** by the N1 resolver — never
 silently degraded.
 
+== KMP preprocessor guard
+
+`asciidoc-kmp 0.1.5` does not publish the line-based preprocessor. If a source
+relies on `include::[…leveloffset/tags/lines…]` or on conditional directives
+(`ifdef`/`ifndef`/`ifeval`/`endif`), the reader **falls back to
+`asciidoctorj`** for that build (a warning is logged) so the neutral model can
+never drift from the rendered HTML. A plain `include::path[]` stays on KMP.
+
 [source,shell]
 ----
 ./gradlew generateHyperframesHtml -Pasciidoc.engine=kmp

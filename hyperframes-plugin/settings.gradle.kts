@@ -64,7 +64,7 @@ dependencyResolutionManagement {
     versionCatalogs {
         create("ws") {
             if (publicationChannel == "central") {
-                from("education.cccp:workspace-catalog:0.0.177")
+                from("education.cccp:workspace-catalog:0.0.178")
             } else {
                 from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136")
             }

@@ -65,6 +65,47 @@ object AsciiDocReaders {
     /** Engine ids accepted by [create], in canonical form. */
     fun availableEngineIds(): Set<String> = setOf(DEFAULT_ENGINE_ID, KMP_ENGINE_ID)
 
+    /**
+     * The effective engine for [source], after the opt-in KMP preprocessor guard.
+     *
+     * @property requestedId the caller/CLI selection, canonicalised.
+     * @property engineId    the engine actually used.
+     * @property fallbackReason non-null when the request was degraded.
+     */
+    data class EngineSelection(
+        val requestedId: String,
+        val engineId: String,
+        val fallbackReason: String? = null,
+    ) {
+        val isFallback: Boolean get() = fallbackReason != null
+    }
+
+    /**
+     * Resolves the effective reader engine for [source].
+     *
+     * `asciidoc-kmp` is only used when the source does not rely on the
+     * line-based preprocessor (`leveloffset`, tag selection, conditionals):
+     * otherwise the reader falls back to the AsciidoctorJ reference so the
+     * neutral model cannot silently drift from the rendered HTML.
+     */
+    fun select(
+        source: String,
+        requestedEngineId: String?,
+    ): EngineSelection {
+        val requested = canonical(requestedEngineId)
+        if (requested == KMP_ENGINE_ID) {
+            val reasons = KmpPreprocessorGuard.unsupportedConstructs(source)
+            if (reasons.isNotEmpty()) {
+                return EngineSelection(
+                    requestedId = requested,
+                    engineId = DEFAULT_ENGINE_ID,
+                    fallbackReason = "asciidoc-kmp 0.1.5 lacks the preprocessor (${reasons.joinToString("; ")})",
+                )
+            }
+        }
+        return EngineSelection(requestedId = requested, engineId = requested)
+    }
+
     /** A resolver wired with both adapters, defaulting to the reference engine. */
     fun resolver(defaultId: String = DEFAULT_ENGINE_ID): AsciiDocEngineResolver =
         AsciiDocEngineResolver(

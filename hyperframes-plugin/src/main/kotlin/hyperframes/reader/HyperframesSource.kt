@@ -71,7 +71,7 @@ object HyperframesSourceExtractor {
             sceneSections(document, headingLevel).mapIndexed { index, section ->
                 val blocks = flatten(section.blocks)
                 SourceScene(
-                    title = PlainTitles.normalize(section.title.plainText()),
+                    title = section.title.plainText().trim(),
                     notes = notes.notes.filter { it.sceneIndex == index + 1 },
                     music =
                         blocks.firstNotNullOfOrNull { block ->
