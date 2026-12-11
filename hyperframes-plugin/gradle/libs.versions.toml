@@ -1,5 +1,5 @@
 [versions]
-hyperframes = "0.0.19"
+hyperframes = "0.0.20"
 youtube-auth = "0.0.2"
 # CNV-16 / JitPack channel — the N1 kernel is consumed from its JitPack tag
 # while Maven Central is suspended (pilot decision, reset 2026-12-01). 0.9.1 is
