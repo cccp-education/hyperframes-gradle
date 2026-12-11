@@ -186,7 +186,9 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
             // engine is `asciidoctorj` (reference) unless `-Pasciidoc.engine=kmp`
             // opts in; the renderer above stays AsciidoctorJ either way.
             val sourceText = sourceFile.readText()
-            val reader = AsciiDocReaders.create(asciidocEngine.get())
+            // Reuse the renderer's AsciidoctorJ instance for the reference
+            // reader: a second JRuby runtime doubles the TestKit daemon memory.
+            val reader = AsciiDocReaders.create(asciidocEngine.get(), asciidoctor)
             val readResult =
                 reader.read(
                     AsciiDocSource(text = sourceText, path = sourceFile.path, baseDir = inputFile),

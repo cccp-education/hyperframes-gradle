@@ -2,12 +2,14 @@ package hyperframes.reader
 
 import asciidoc.kernel.AsciiDocCapability
 import asciidoc.kernel.AsciiDocEngine
+import asciidoc.kernel.AsciiDocEngineException
 import asciidoc.kernel.AsciiDocEngineResolver
 import asciidoc.kernel.AsciiDocReadOptions
 import asciidoc.kernel.AsciiDocResult
 import asciidoc.kernel.AsciiDocSource
 import asciidoc.kernel.engine.AsciidocKmpEngine
 import asciidoc.kernel.engine.AsciidoctorJEngine
+import org.asciidoctor.Asciidoctor
 
 /**
  * HF-ASCIIDOC-KERNEL (HF-AK-1) — engine-neutral reader port.
@@ -73,11 +75,30 @@ object AsciiDocReaders {
     /**
      * Creates a reader for [engineId].
      *
+     * Only the selected engine is instantiated: the reference engine can reuse
+     * the caller's [asciidoctor] instance (a second JRuby runtime would double
+     * the process memory — the renderer already owns one).
+     *
      * @throws asciidoc.kernel.AsciiDocEngineException when the id is unknown.
      */
-    fun create(engineId: String?): AsciiDocReader {
+    fun create(
+        engineId: String?,
+        asciidoctor: Asciidoctor? = null,
+    ): AsciiDocReader {
         val selected = canonical(engineId)
-        val engine = resolver().require(AsciiDocCapability.READER, selected)
+        val engine: AsciiDocEngine =
+            when (selected) {
+                DEFAULT_ENGINE_ID -> AsciidoctorJEngine(asciidoctor ?: Asciidoctor.Factory.create())
+                KMP_ENGINE_ID -> AsciidocKmpEngine()
+                else ->
+                    throw AsciiDocEngineException(
+                        "unknown AsciiDoc engine '$selected' " +
+                            "(available: ${availableEngineIds().sorted()})",
+                    )
+            }
+        if (!engine.supports(AsciiDocCapability.READER)) {
+            throw AsciiDocEngineException("engine '${engine.id}' does not support READER")
+        }
         return KernelAsciiDocReader(engine)
     }
 
