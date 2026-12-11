@@ -110,8 +110,8 @@ package "hyperframes-gradle (nouveau)" #LightCoral {
   component "HyperframesExtension\n(DSL config)" as extension
   component "GenerateHyperframesHtmlTask" as genHtmlTask
   component "RenderHyperframesTask\n(ProcessBuilder)" as renderTask
-  component "TransformHyperframesContentTask" as transformTask
-  component "DeployHyperframesTask" as deployTask
+  component "PostProcessHyperframesTask\n(N1 ports)" as postTask
+  component "CollectHyperframesRetrieveTask\n(N3 metadata.json)" as collectTask
 }
 
 package "Externes" #LightGrey {
@@ -135,8 +135,8 @@ renderTask --> output : copie vers output/
 extension --> plugin : DSL
 plugin --> genHtmlTask
 plugin --> renderTask
-plugin --> transformTask
-plugin --> deployTask
+plugin --> postTask
+plugin --> collectTask
 @enduml
 ----
 

@@ -578,8 +578,8 @@ package "hyperframes-gradle" #LightCoral {
   [HyperframesExtension] as ext
   [GenerateHyperframesHtmlTask] as genHtml
   [RenderHyperframesTask] as render
-  [TransformHyperframesContentTask] as transform
-  [DeployHyperframesTask] as deploy
+  [PostProcessHyperframesTask] as post
+  [CollectHyperframesRetrieveTask] as retrieve
   [HyperframesAsciidoctorConverter] as converter
   [HyperframesMetadataWriter] as metadata
 }
@@ -603,8 +603,8 @@ package "N3 runner-gradle" #LightYellow {
 plugin --> ext : crée
 plugin --> genHtml : enregistre
 plugin --> render : enregistre
-plugin --> transform : enregistre (HF-3+)
-plugin --> deploy : enregistre (HF-4+)
+plugin --> post : enregistre
+plugin --> retrieve : enregistre
 
 genHtml --> asciidoctorj : compileOnly
 genHtml --> converter : utilise

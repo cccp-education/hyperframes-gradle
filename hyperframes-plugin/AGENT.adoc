@@ -43,11 +43,16 @@ https://github.com/heygen-com/hyperframes (Apache 2.0, 22.7k ⭐)
 
 == Tâches Principales
 
-  ./gradlew generateHyperframesHtml     → AsciiDoc → HTML HyperFrames (AsciidoctorJ)
-  ./gradlew renderHyperframes           → HTML → MP4 (CLI HyperFrames Node.js : `render <dir> --output <mp4>`)
-  ./gradlew transformHyperframesContent → parse metadata + enrichir contexte
-  ./gradlew deployHyperframes           → copier MP4 vers output/
-  ./gradlew check                       → tous les tests (unitaire + fonctionnel + Cucumber)
+  ./gradlew generateHyperframesHtml      → AsciiDoc → HTML HyperFrames (composition conforme)
+  ./gradlew resolveHyperframesBgm        → copie les pistes musicales référencées (`assets/audio/`)
+  ./gradlew renderHyperframes            → HTML → MP4 (CLI HyperFrames Node.js : `render <dir> --output <mp4>`)
+  ./gradlew generateHyperframesNarration → notes d'orateur → une prise TTS par scène
+  ./gradlew muxHyperframesNarration      → mux des prises sur le MP4 (opt-in)
+  ./gradlew postProcessHyperframes       → sous-titres + post-production audio (ports N1)
+  ./gradlew collectHyperframesRetrieve   → export du contrat N3 `metadata.json`
+  ./gradlew publishHyperframesToYouTube  → upload OAuth 2.0 (opt-in ; `platform=mock` offline)
+  ./gradlew hyperframesPipeline          → chaîne complète HTML → assets → MP4
+  ./gradlew check                        → tous les tests (unitaire + fonctionnel + Cucumber)
 
 == Tests
 
