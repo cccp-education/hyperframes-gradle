@@ -225,7 +225,7 @@ class BackgroundImageTest {
         assertContains(html, """<div class="hf-bg" aria-hidden="true">""")
         assertContains(
             html,
-            """<video class="hf-bg-media" src="assets/video/fiber.mp4" poster="assets/img/fiber.jpg" autoplay loop muted playsinline style="opacity:0.6"></video>""",
+            """<video class="hf-bg-media" src="assets/video/fiber.mp4" poster="assets/img/fiber.jpg" autoplay loop muted playsinline style="opacity:0.60"></video>""",
         )
         assertFalse(html.contains("<img"))
     }
