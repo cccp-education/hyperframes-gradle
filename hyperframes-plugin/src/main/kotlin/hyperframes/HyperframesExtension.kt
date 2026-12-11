@@ -219,7 +219,13 @@ abstract class HyperframesExtension {
     @get:Input
     abstract val publishEnabled: Property<Boolean>
 
-    /** Target platform (default `youtube`). */
+    /**
+     * Target platform (default `youtube`).
+     *
+     * `mock` selects an offline publisher (no network, deterministic published
+     * outcome) for dogfooding the publish pipeline while the real upload is
+     * frozen (HF-YOUTUBE-PUBLISH US-4b stand-in).
+     */
     @get:Input
     @get:Optional
     abstract val publishPlatform: Property<String>

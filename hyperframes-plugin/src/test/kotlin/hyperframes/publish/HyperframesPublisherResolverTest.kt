@@ -40,6 +40,20 @@ class HyperframesPublisherResolverTest {
     }
 
     @Test
+    fun `the mock platform yields the offline mock publisher`() {
+        val publisher = HyperframesPublisherResolver.resolve(true, "mock", File(tempDir, "absent.yaml"))
+
+        assertThat(publisher).isInstanceOf(MockVideoPublisher::class.java)
+    }
+
+    @Test
+    fun `the mock platform is disabled with publishing off`() {
+        val publisher = HyperframesPublisherResolver.resolve(false, "mock", File(tempDir, "absent.yaml"))
+
+        assertThat(publisher).isInstanceOf(DisabledVideoPublisher::class.java)
+    }
+
+    @Test
     fun `a missing credentials file yields the disabled publisher`() {
         val publisher = HyperframesPublisherResolver.resolve(true, "youtube", File(tempDir, "absent.yaml"))
 

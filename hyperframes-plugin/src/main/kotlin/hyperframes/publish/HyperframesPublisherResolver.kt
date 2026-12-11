@@ -16,13 +16,15 @@ import java.io.File
  * error, so a build never fails because publishing is not set up.
  *
  * 1. `enabled == false`                     → [DisabledVideoPublisher]
- * 2. `platform` not `youtube`               → [DisabledVideoPublisher]
- * 3. credentials file absent                → [DisabledVideoPublisher]
- * 4. credentials incomplete for upload      → [DisabledVideoPublisher]
- * 5. otherwise                              → [YouTubeDataApiPublisher]
+ * 2. `platform == "mock"`                   → [MockVideoPublisher] (offline, US-4b stand-in)
+ * 3. `platform` not `youtube`               → [DisabledVideoPublisher]
+ * 4. credentials file absent                → [DisabledVideoPublisher]
+ * 5. credentials incomplete for upload      → [DisabledVideoPublisher]
+ * 6. otherwise                              → [YouTubeDataApiPublisher]
  */
 object HyperframesPublisherResolver {
     const val YOUTUBE_PLATFORM: String = "youtube"
+    const val MOCK_PLATFORM: String = "mock"
 
     fun resolve(
         enabled: Boolean,
@@ -33,6 +35,10 @@ object HyperframesPublisherResolver {
     ): VideoPublisher {
         if (!enabled) {
             return DisabledVideoPublisher("YouTube publication disabled (publish.enabled=false)")
+        }
+        if (platform.equals(MOCK_PLATFORM, ignoreCase = true)) {
+            onLog("publish platform 'mock': offline publisher (no network, US-4b stand-in)")
+            return MockVideoPublisher()
         }
         if (!platform.equals(YOUTUBE_PLATFORM, ignoreCase = true)) {
             return DisabledVideoPublisher("unsupported publish platform '$platform' (only '$YOUTUBE_PLATFORM')")
