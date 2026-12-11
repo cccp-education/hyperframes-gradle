@@ -166,7 +166,7 @@ gradlePlugin {
             id = "education.cccp.hyperframes"
             implementationClass = "hyperframes.HyperframesPlugin"
             displayName = "HyperFrames Plugin"
-            description = "Plugin Gradle N2 transformant un document AsciiDoc annote en video MP4 via le moteur HyperFrames (HeyGen, Apache 2.0)."
+            description = "Gradle N2 plugin transforming an annotated AsciiDoc document into an MP4 video through the HyperFrames engine (HeyGen, Apache 2.0)."
             tags.set(listOf("asciidoc", "hyperframes", "video", "mp4", "kotlin"))
         }
     }
@@ -177,7 +177,7 @@ gradlePlugin {
 publishingConventions {
     publicationType = "PLUGIN"
     pomName = "HyperFrames Gradle Plugin"
-    pomDescription = "Plugin Gradle N2 transformant un document AsciiDoc annote en video MP4 via le moteur HyperFrames (HeyGen, Apache 2.0)."
+    pomDescription = "Gradle N2 plugin transforming an annotated AsciiDoc document into an MP4 video through the HyperFrames engine (HeyGen, Apache 2.0)."
 }
 
 // RELOCATION : garde comme echappatoire future.
