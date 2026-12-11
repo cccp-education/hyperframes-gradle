@@ -5,7 +5,7 @@ youtube-auth = "0.0.2"
 # while Maven Central is suspended (pilot decision, reset 2026-12-01). 0.9.1 is
 # a superset of 0.7.0 (adds `video.kernel.music` + `video.kernel.notes`).
 video-kernel = "0.9.2"
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 asciidoctorj = "3.0.1"
 plugin-publish = "2.2.1"
 
