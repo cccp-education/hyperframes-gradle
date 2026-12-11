@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — HyperFrames Gradle (Session 064 TERMINÉE → 065)
-:session: 065
+:session: 66
 :date: 2026-12-11
 :borough: Watts
 :session_precedente: 063 — GBL-014-5 rollout + Node 26 ✅
