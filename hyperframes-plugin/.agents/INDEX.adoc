@@ -1,6 +1,7 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-11 — Session 074 — **release `0.0.20`** ✅ (Central bundle `a550c5fc` + Portal, tag `v0.0.20`) : DAG MEMPHIS catalogue/BOM `0.0.181` (`e3346aa7`), propagation POM/JAR/marker 200. Contenu S-073 (`HF-DOC-ALIGN`, `HF-MEDIA-VIDEO`, `HF-TEMPLATES-GOLDEN`) + mock YouTube. Rapport `.agents/sessions/074-release-0.0.20.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 073 — **exécution des EPICs cadrés** : `HF-DOC-ALIGN` ✅ (gate `HyperframesDocumentedTasksTest`), `HF-MEDIA-VIDEO` ✅ (fond vidéo `<video>` + `poster` + parallaxe), `HF-TEMPLATES-GOLDEN` ✅ (4 exemples + `golden.json` + FT + artefact CI). Compiles ×3 + ktlint VERTS. Rapport `.agents/sessions/073-execute-cadres-epics.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 072 — **audit vision + 3 EPICs cadrés** ✅ (`HF-MEDIA-VIDEO`, `HF-DOC-ALIGN`, `HF-TEMPLATES-GOLDEN`) + **RENAME-12 CADUQUE** + drift `MUSIQUE_ET_SON` corrigé ; mock YouTube `platform=mock` (`MockVideoPublisher`). Rapport `.agents/sessions/072-vision-audit-cadrage-epics.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Alignement build post-release (aucune session) — pins catalogue/BOM `0.0.180` (commit `2a434ce`) ; version publiée inchangée `0.0.19`.
@@ -33,9 +34,9 @@ _DAG_ : N2 — Plugin Gradle de transformation documentaire AsciiDoc → vidéo 
 _Dépendance N2_ : codex-gradle (compileOnly, AsciidoctorJ partagé)
 _Bridge externe_ : HyperFrames CLI via le noyau `VideoEngine` (`node <cliScript> render <dir> --output <mp4>`)
 
-_Dernière session terminée_ : 073 — exécution EPICs (`HF-DOC-ALIGN` ✅, `HF-MEDIA-VIDEO` ✅, `HF-TEMPLATES-GOLDEN` ✅).
-_Prochaine session_ : 074 — release `0.0.20` si demandée (contenu S-073) ; `HF-YOUTUBE-PUBLISH` gelé ; `GBL-002` sur demande pilote.
-_Version publiée_ : **0.0.19** (Central + Plugin Portal, tag `v0.0.19`). Catalogue `ws` `0.0.180` (Central) ; plateforme BOM **`0.0.180`** ; noyau **`asciidoc-kernel 0.1.1`** + `video-kernel 0.9.2`.
+_Dernière session terminée_ : 074 — release `0.0.20` (Central + Portal, tag `v0.0.20`).
+_Prochaine session_ : 075 — maintenance / `HF-YOUTUBE-PUBLISH` gelé / `GBL-002` sur demande pilote.
+_Version publiée_ : **0.0.20** (Central + Plugin Portal, tag `v0.0.20`). Catalogue `ws` `0.0.181` (Central) ; plateforme BOM **`0.0.181`** ; noyau **`asciidoc-kernel 0.1.1`** + `video-kernel 0.9.2`.
 
 '''
 == RÈGLES ABSOLUES (résumé)

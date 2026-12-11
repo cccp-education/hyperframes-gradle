@@ -1004,4 +1004,12 @@ copie vidéo/poster) ; **HF-TEMPLATES-GOLDEN ✅** (4 exemples + `golden.json` +
 FT TestKit + artefact CI `golden-<template>.mp4`). Compiles ×3 + ktlint
 VERTS. Rapport `.agents/sessions/073-execute-cadres-epics.adoc`.
 
+== Session 074 — release `hyperframes-plugin 0.0.20` (2026-12-11)
+
+DAG MEMPHIS catalogue/BOM `0.0.181` (Central `e3346aa7`) → hyperframes re-pin +
+toml `0.0.20` → Central bundle `a550c5fc` + Plugin Portal, tag `v0.0.20`.
+Propagation POM/JAR/marker 200. Contenu S-073. Incident : retry Central après
+propagation du BOM N0 (version information missing). Rapport
+`.agents/sessions/074-release-0.0.20.adoc`.
+
 '''

@@ -2,13 +2,29 @@
 :toc:
 
 _Date création_ : 2026-05-31
-_Dernière mise à jour_ : 2026-12-11 (S-071)
-_Version_ : **0.0.19** (Maven Central + Gradle Plugin Portal, tag `v0.0.19`) ;
-catalogue ws `workspace-catalog:0.0.180` (Central) ; plateforme BOM
-`education.cccp:workspace-bom:0.0.180`. Canal `jitpack` conservé mais désactivé
+_Dernière mise à jour_ : 2026-12-11 (S-074)
+_Version_ : **0.0.20** (Maven Central + Gradle Plugin Portal, tag `v0.0.20`) ;
+catalogue ws `workspace-catalog:0.0.181` (Central) ; plateforme BOM
+`education.cccp:workspace-bom:0.0.181`. Canal `jitpack` conservé mais désactivé
 (`-Pchannel=jitpack` explicite : catalogue/BOM `0.0.136`).
 
 '''
+== ✅ Release `hyperframes-plugin 0.0.20` — Central + Portal (S-074)
+
+* **DAG N0→N2** : MEMPHIS `workspace-bom`/`workspace-catalog 0.0.180 → 0.0.181`
+  (bundle Central `e3346aa7-d452-4ad0-9e5e-e6ed3af3ac0e`, AUTOMATIC, catalogue
+  déclare `hyperframes-plugin 0.0.20`) → hyperframes re-pin `0.0.181` + toml
+  `0.0.20` → **Central bundle `a550c5fc-afd1-413e-8e7c-559f399733a1`**
+  (AUTOMATIC) + **Gradle Plugin Portal** (`publishPlugins`).
+* Tag annoté **`v0.0.20`** (commit du bump), propagation vérifiée :
+  POM/JAR/marker Central HTTP 200, marker Portal HTTP 200.
+* Contenu depuis `0.0.19` : `HF-DOC-ALIGN` (gate tâches documentées),
+  `HF-MEDIA-VIDEO` (fond vidéo `<video>` + `poster` + parallaxe),
+  `HF-TEMPLATES-GOLDEN` (exemples + golden + artefact CI), mock YouTube offline.
+* _Incident soldé_ : première tentative Central refusée (`Dependency version
+  information is missing`) car le BOM `0.0.181` n'était pas encore propagé ;
+  retry après propagation (HTTP 200) = vert.
+
 == EPICs issus de l'audit vision S-072 — état S-073
 
 L'audit de la vision (tous les documents du borough) a révélé des capacités

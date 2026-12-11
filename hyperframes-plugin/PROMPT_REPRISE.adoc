@@ -1,46 +1,51 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 073 TERMINÉE → 074)
-:session: 074
+= PROMPT_REPRISE — HyperFrames Gradle (Session 074 TERMINÉE → 075)
+:session: 075
 :date: 2026-12-11
-:status: PRET — TEMPLATES US-3 (artefact CI) + release éventuelle
+:status: PRET — maintenance ; release 0.0.20 publiée
 :borough: Watts
 
 '''
 
-== Sessions 067→073 (TERMINÉES)
+== Sessions 067→074 (TERMINÉES)
 
 * **S-067→068** — HF-ASCIIDOC-KERNEL : `AsciiDocReader`, `HyperframesSource`, 5
   decks × 2 moteurs, `withSource` byte-identique. **EPIC 4/4.**
 * **S-069→070** — releases `0.0.18`/`0.0.19` (`asciidoc-kernel`, garde KMP).
 * **S-071** — HF-SPEAKER-NOTES US-7 (dogfooding FPA, MP4 50 s).
-* **S-072** — audit vision + 3 EPICs cadrés ; RENAME-12 CADUQUE ; mock YouTube
-  `platform=mock`.
-* **S-073** — `HF-DOC-ALIGN` ✅ (gate `HyperframesDocumentedTasksTest`),
-  `HF-MEDIA-VIDEO` ✅ (`<video>` + `poster` + parallaxe), `HF-TEMPLATES-GOLDEN` ✅ (exemples + `golden.json` + FT + artefact CI).
+* **S-072** — audit vision + 3 EPICs cadrés ; RENAME-12 CADUQUE ; mock YouTube.
+* **S-073** — `HF-DOC-ALIGN` ✅, `HF-MEDIA-VIDEO` ✅, `HF-TEMPLATES-GOLDEN` ✅
+  (exemples + golden + artefact CI).
+* **S-074** — release **`0.0.20`** (Central `a550c5fc` + Portal, tag `v0.0.20`),
+  DAG MEMPHIS catalogue/BOM `0.0.181`.
 
 == État réel (2026-12-11)
 
-* **Version** : `0.0.19` (Central + Portal, tag `v0.0.19`).
-* **Catalogue `ws`** : `workspace-catalog:0.0.180` (Central) ; BOM `0.0.180`.
+* **Version** : `0.0.20` (Central + Portal, tag `v0.0.20`).
+* **Catalogue `ws`** : `workspace-catalog:0.0.181` (Central) ; BOM `0.0.181`.
 * **Conventions** : `education.cccp.build.*` `0.0.28` (Kotlin 2.5.0).
 * **Noyaux N1** : `asciidoc-kernel 0.1.1`, `video-kernel 0.9.2`.
 * **Canal** : défaut `central` ; `-Pchannel=jitpack` désactivé. Un artefact = un
   commit = un tag ; ne jamais republier.
-* **Backlog** : EPICs historiques clos ; `HF-DOC-ALIGN` ✅, `HF-MEDIA-VIDEO` ✅,
-  `HF-TEMPLATES-GOLDEN` ✅ ; `HF-YOUTUBE-PUBLISH` gelé (mock offline).
+* **Backlog** : tous les EPICs cadrés sont clos ; `HF-YOUTUBE-PUBLISH` gelé
+  (mock offline `publish.platform="mock"`).
 
-== Mission Session 074
+== Mission Session 075
 
-. **Release `0.0.20`** (si demandée) : bump toml + DAG MEMPHIS (catalogue) →
-   tag, contenu `HF-DOC-ALIGN` + `HF-MEDIA-VIDEO` + templates.
+Maintenance, à la demande du pilote :
+
+. `HF-YOUTUBE-PUBLISH` **gelé** — ne pas rouvrir sans décision pilote (upload
+   réel US-4b ; mock offline disponible).
+. **`GBL-002`** (transverse : TikTok / calendrier / analytics) sur demande.
 . Vérifier qu'aucun pin résiduel `education.cccp:*` ne subsiste (grep + gardes).
 
 == Points d'attention
 
 * **Local = Build, Tests = CI** : jamais `test`/`functionalTest`/`cucumberTest`/
   `check` en local ; la preuve est le run CI du commit poussé.
-* Publication : ordre DAG N0 → N1 → N2, propagation vérifiée (POM/jar HTTP 200).
+* Publication : ordre DAG N0 → N1 → N2 ; **attendre la propagation N0**
+  (HTTP 200) avant de publier N2 (sinon « version information missing »).
 * Fond vidéo : `BackgroundImage` image **XOR** vidéo ; `video` prime sur `file` ;
-  `ReferencedAssets` copie `<video src>` et `poster` ; parallaxe `.hf-bg-media`.
+  `ReferencedAssets` copie `<video src>` et `poster`.
 * Une note d'orateur ne s'affiche jamais (`display:none`) ; mux borné (`apad` +
   `-shortest`). Zéro secret ; zéro Python ; English only.
 
@@ -51,9 +56,8 @@
 
 | Backlog / roadmap | `BACKLOG.adoc` · `.agents/INDEX.adoc`
 | Historique | `.agents/SESSIONS_HISTORY.adoc`
-| Rapports S-067→073 | `.agents/sessions/067…073-*.adoc`
+| Rapports S-067→074 | `.agents/sessions/067…074-*.adoc`
 | Exemples templates | `examples/` · `examples/README.adoc`
-| Cadrages | `.agents/CADRAGE_EPIC_HF_{DOC_ALIGN,MEDIA_VIDEO,TEMPLATES_GOLDEN}.adoc`
 | Docs utilisateur | `doc/PILOTAGE_HYPERFRAMES.adoc` · `README.adoc`
 | Noyaux N1 | `../asciidoc-kernel-gradle/` · `../video-kernel-gradle/`
 |===

@@ -1,0 +1,53 @@
+= Session 074 — release `hyperframes-plugin 0.0.20` (Central + Portal)
+:session: 074
+:date: 2026-12-11
+:type: release
+:statut: TERMINÉE
+
+== Mission
+
+Préparer et publier la release `0.0.20` (contenu S-073), puis commit/push.
+
+== DAG N0→N2
+
+* **N0 MEMPHIS** — catalogue/BOM `0.0.180 → 0.0.181` :
+  * `gradle/libs.versions.toml` : `workspace-bom = 0.0.181`,
+    `hyperframes-plugin = 0.0.20` ;
+  * `generateCentralCatalogue` régénère `gradle/central/libs.versions.toml` ;
+  * garde `PlatformCatalogAlignmentTest` réalignée (`0.0.181`) ;
+  * `publishToMavenLocal` VERT ; Central bundle
+    **`e3346aa7-d452-4ad0-9e5e-e6ed3af3ac0e`** (AUTOMATIC) ;
+  * commit/push `86767eb` (workspace-bom).
+* **N1** — déjà disponible : `asciidoc-kernel 0.1.1`, `video-kernel 0.9.2`.
+* **N2 hyperframes** — re-pin catalogue/BOM `0.0.181` + toml `0.0.20` ;
+  `version` dérivée = **0.0.20** (`./gradlew properties`) ; compiles ×3 +
+  `ktlintCheck` VERTS ; commit `005df38`, **tag annoté `v0.0.20`**.
+
+== Publication
+
+* `publishToMavenLocal` VERT (plugin + marker 0.0.20 signés).
+* **Maven Central** : bundle **`a550c5fc-afd1-413e-8e7c-559f399733a1`**
+  (AUTOMATIC) ; propagation vérifiée POM/JAR/marker **HTTP 200**.
+* **Gradle Plugin Portal** : `publishPlugins` VERT, `verifyPluginCompatibility`
+  OK, marker Portal **HTTP 200**.
+
+== Incident soldé
+
+Première tentative Central refusée (`Dependency version information is missing`
+pour `kotlin-stdlib-jdk8` / `jackson-*`) : le BOM `0.0.181` importé n'était pas
+encore propagé sur Central (404). Retry après propagation (BOM + catalogue 200)
+→ publication verte. **Leçon** : entre deux maillons du DAG, attendre la
+propagation N0 (HTTP 200) avant de publier N2.
+
+== Preuves
+
+* `git ls-remote --tags origin v0.0.20` → `bca9eb3d…`.
+* Central `hyperframes-plugin 0.0.20` : POM/JAR/marker 200 ;
+  `maven-metadata.xml` liste `0.0.20`.
+* Portal `education.cccp.hyperframes` : page + marker 200.
+* MEMPHIS catalogue/BOM `0.0.181` : POM 200.
+
+== Suivant
+
+Session 075 : maintenance ; `HF-YOUTUBE-PUBLISH` gelé ; `GBL-002` sur demande
+pilote.
