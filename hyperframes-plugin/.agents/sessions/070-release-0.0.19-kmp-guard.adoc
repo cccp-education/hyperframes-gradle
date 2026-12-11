@@ -1,0 +1,46 @@
+= Session 070 — release `0.0.19` : garde KMP + `asciidoc-kernel 0.1.1`
+
+:date: 2026-12-11
+:borough: Watts
+:epic: HF-ASCIIDOC-KERNEL (robustesse)
+:statut: ✅ release Central + Portal, tag `v0.0.19`
+
+== Mission
+
+Solder la dette restante : le POM du noyau importe le BOM (MEM-AK-2) et le
+reader KMP ne doit pas dériver silencieusement sur les decks qui dépendent du
+préprocesseur. Nouvelle release consommateur.
+
+== DAG
+
+1. **MEMPHIS** catalogue `0.0.178` : `asciidoc-kernel 0.1.1` +
+   `hyperframes-plugin 0.0.19` (bundle `2103f484`, repo1 200).
+2. **Noyau `0.1.1`** : `api(platform(workspace-bom:0.0.178))` (POM importe le
+   BOM, MEM-AK-2) + `AsciidoctorJEngine.plainTitle` (balises inline retirées,
+   entités `quotes` décodées → parité de titre avec KMP). Central bundle
+   `e995903b`.
+3. **hyperframes `0.0.19`** : dépendance `asciidoc-kernel 0.1.1`, catalogue/BOM
+   `0.0.178`, `PlainTitles` supprimé (le noyau normalise), **garde KMP**.
+
+== Garde KMP (`AsciiDocReaders.select`)
+
+`asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-ligne. Si le source
+utilise `include::[…leveloffset/tags/lines…]` ou `ifdef/ifndef/ifeval/endif`,
+le reader **retombe sur `asciidoctorj`** pour ce build (warning), afin que le
+modèle neutre ne diverge jamais du HTML rendu. Un `include::path[]` simple reste
+sur KMP. Test : `AsciiDocReadersSelectTest` (6 cas).
+
+== Gates
+
+* CI du commit `c2e0d81` ✅ (run `48855871591`) — code validé avant publication.
+* Central bundle `23cdf9f4-f48c-4968-96f8-27f909d2c76b` + Plugin Portal
+  (`publishPlugins`, `verifyPluginCompatibility` OK) ; tag `v0.0.19` sur
+  `c2e0d81`.
+* Parité : `AsciiDocReadersSelectTest`, `RealDeckReadParityTest`,
+  `HyperframesSourceExtractorTest`, `HyperframesSourceProcessorParityTest`,
+  TestKit `-Pasciidoc.engine=kmp`.
+
+== Suivi
+
+* `GBL-002` (distribution) et `HF-YOUTUBE-PUBLISH` (upload réel).
+* Côté noyau : US-6 adoption `document`, US-8 préprocesseur KMP.

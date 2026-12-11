@@ -1,9 +1,9 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 069 TERMINÉE → 070)
-:session: 69
+= PROMPT_REPRISE — HyperFrames Gradle (Session 070 TERMINÉE → 071)
+:session: 70
 :date: 2026-12-11
 :borough: Watts
-:session_precedente: 068 — HF-AK-2→4 (adoption complète) ✅
-:etat: **`hyperframes-plugin 0.0.18` publié** (Maven Central bundle `ebb70075` + Plugin Portal, tag `v0.0.18`) — sert l'adoption `asciidoc-kernel` (HF-ASCIIDOC-KERNEL 4/4). DAG MEMPHIS catalogue `0.0.177`.
+:session_precedente: 069 — release `0.0.18` ✅
+:etat: **`hyperframes-plugin 0.0.19` publié** (Central bundle `23cdf9f4` + Plugin Portal, tag `v0.0.19`) — garde KMP (fallback `leveloffset`/tags/conditionnels) + `asciidoc-kernel 0.1.1` (BOM import + titres normalisés). DAG MEMPHIS catalogue `0.0.178`.
 :epic_suivant: `GBL-002` (distribution) et `HF-YOUTUBE-PUBLISH` (upload réel).
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 

@@ -72,6 +72,16 @@ la référence. `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-li
 * Contenu : HF-ASCIIDOC-KERNEL 4/4 US (HF-AK-1→4).
 * Rapport `.agents/sessions/069-release-0.0.18.adoc`.
 
+== ✅ Session 070 — release `0.0.19` (garde KMP + noyau 0.1.1)
+
+* `AsciiDocReaders.select` : KMP retombe sur `asciidoctorj` sur
+  `include::[leveloffset/tags/lines]` / conditionnels (warning) — jamais de
+  modèle silencieusement divergent.
+* `asciidoc-kernel 0.1.1` : POM importe `workspace-bom` (MEM-AK-2), titres
+  normalisés (`PlainTitles` supprimé). DAG MEMPHIS catalogue `0.0.178`.
+* Central bundle `23cdf9f4` + Portal `publishPlugins`, tag `v0.0.19`.
+* Rapport `.agents/sessions/070-release-0.0.19-kmp-guard.adoc`.
+
 '''
 == ✅ Session 060 — CNV-17 (JitPack canal unique)
 

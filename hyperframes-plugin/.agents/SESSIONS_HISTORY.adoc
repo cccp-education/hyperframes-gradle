@@ -972,4 +972,12 @@ Plugin Portal (`publishPlugins`), tag `v0.0.18`. L'adoption
 `asciidoc-kernel` (HF-ASCIIDOC-KERNEL 4/4) est servie. Rapport
 `.agents/sessions/069-release-0.0.18.adoc`.
 
+== Session 070 — release `0.0.19` : garde KMP + `asciidoc-kernel 0.1.1` (2026-12-11)
+
+Garde `AsciiDocReaders.select` (KMP → `asciidoctorj` sur `leveloffset`/tags/
+conditionnels), dépendance `asciidoc-kernel 0.1.1` (POM importe le BOM, titres
+normalisés ; `PlainTitles` supprimé), catalogue/BOM `0.0.178`. Central bundle
+`23cdf9f4` + Plugin Portal, tag `v0.0.19`. Rapport
+`.agents/sessions/070-release-0.0.19-kmp-guard.adoc`.
+
 '''
