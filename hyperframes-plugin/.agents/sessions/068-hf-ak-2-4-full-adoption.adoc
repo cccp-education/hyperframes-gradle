@@ -1,0 +1,67 @@
+= Session 068 — HF-AK-2→4 : adoption complète, deux moteurs garantis
+
+:date: 2026-12-11
+:borough: Watts
+:epic: HF-ASCIIDOC-KERNEL (US-5 du noyau)
+:statut: HF-AK-1→4 ✅ — EPIC TERMINÉ (8/8 pts)
+
+== Mission
+
+« Enchaîne sur la suite pour garantir l'effectivité du asciidoc kernel avec
+asciidoctorJ et kmp avec hyperframes. »
+
+Suite de S-067 (HF-AK-1) : remplacer les parseurs source par le modèle neutre
+(HF-AK-2), prouver la parité sur les decks réels (HF-AK-3), nettoyer/documenter
+(HF-AK-4).
+
+== HF-AK-2 — source neutre
+
+* `hyperframes.reader.HyperframesSource` (+ `SourceScene`) : vue HyperFrames d'un
+  `AsciiDocDocument` — scènes (niveau `==`), notes par scène, `music`, `sfx`,
+  `background`.
+* `HyperframesSourceExtractor` : **localise** les blocs via
+  `BlockMetadata.roles` du modèle (plus de scan HTML/source) et réutilise les
+  parseurs de contenu purs (`SoundBlockParser`, `BackgroundImageParser`).
+* `HyperframesHtmlProcessor.withSource(...)` : les déclarations par scène
+  viennent du modèle ; les blocs DSL restent **retirés** du rendu et le renderer
+  reste AsciidoctorJ.
+* Preuve de non-régression :
+  `HyperframesSourceProcessorParityTest` — la composition produite avec le
+  modèle est **byte-identique** à celle produite par l'ancien chemin HTML.
+
+== HF-AK-3 — parité réelle (asciidoctorj ↔ asciidoc-kmp)
+
+* `HyperframesSourceExtractorTest` : fixture × 2 moteurs → `HyperframesSource`
+  égal (scènes/notes/music/sfx/background).
+* **Découverte** : AsciidoctorJ applique la substitution `quotes` aux titres
+  (`d'application` → `d&#8217;application`), `asciidoc-kmp` garde la source
+  (limitation inline documentée du contrat N1). Les titres étaient donc
+  divergents → mapping des notes cassé potentiel.
+* Correctif `PlainTitles` (adaptateur N2) : canonicalise les entités de
+  substitution vers le texte source (`&#8217;`→`'`, `&#8212;`→`--`, …).
+* `RealDeckReadParityTest` : les **5 decks réels** `office/slides/misc` lus par
+  les deux moteurs produisent le **même** `HyperframesSource` (skip-gardé hors
+  workspace).
+* `HyperframesPluginTest` : TestKit `generateHyperframesHtml
+  -Pasciidoc.engine=kmp` vert (lecteur opt-in bout en bout).
+
+== HF-AK-4 — nettoyage + documentation
+
+* Aucun parseur mort : `SoundBlockParser`/`BackgroundImageParser` deviennent des
+  **parseurs de contenu** appelés par l'extracteur (le scan source, lui, est
+  supprimé). Le fallback HTML reste pour les constructions directes du processor.
+* `doc/ASCIIDOC_ENGINE.adoc` : sélection `asciidoctorj` (défaut) /
+  `asciidoc-kmp` (`-Pasciidoc.engine=kmp`), ce que le modèle pilote, garantie de
+  parité, limites KMP (`leveloffset`/tags/conditionnels).
+
+== Gates locaux
+
+* Compiles VERT.
+* Tests ciblés VERTS : `AsciiDocReaderTest` (7), `HyperframesSourceExtractorTest`
+  (2), `HyperframesSourceProcessorParityTest` (1), `RealDeckReadParityTest` (1),
+  `HyperframesPluginTest` (9, dont le KMP TestKit).
+* Preuve CI complète du commit poussé (Local = Build, Tests = CI).
+
+== EPIC
+
+**HF-ASCIIDOC-KERNEL TERMINÉ 8/8 pts** (HF-AK-1 S-067 · HF-AK-2→4 S-068).

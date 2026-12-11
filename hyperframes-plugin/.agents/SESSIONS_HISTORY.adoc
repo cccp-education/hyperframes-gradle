@@ -944,3 +944,23 @@ zéro bump, zéro publication, zéro secret. Rapport
 * Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
 
 '''
+
+== Session 067 — HF-AK-1 : reader AsciiDoc derrière un port (2026-12-11)
+
+Port `hyperframes.reader.AsciiDocReader` sur le N1 `asciidoc-kernel`
+(`asciidoctorj` défaut, `asciidoc-kmp` opt-in via `-Pasciidoc.engine=kmp`),
+`SpeakerNotesExtractor` énumère les scènes depuis le modèle neutre, N1 `0.1.0`
+publié Central. `AsciiDocReaderTest` 7/7. Rapport
+`.agents/sessions/067-hf-ak-1-asciidoc-reader.adoc`.
+
+== Session 068 — HF-AK-2→4 : adoption complète, deux moteurs garantis (2026-12-11)
+
+`HyperframesSource`/`HyperframesSourceExtractor` (modèle neutre : scènes, notes,
+sound, background) ; `HyperframesHtmlProcessor.withSource` byte-identique à
+l'ancien chemin ; `PlainTitles` canonicalise les entités de substitution
+AsciidoctorJ ; `RealDeckReadParityTest` prouve l'égalité sur les **5 decks
+réels** × 2 moteurs ; TestKit `-Pasciidoc.engine=kmp` vert ;
+`doc/ASCIIDOC_ENGINE.adoc`. **EPIC HF-ASCIIDOC-KERNEL TERMINÉ 8/8.** Rapport
+`.agents/sessions/068-hf-ak-2-4-full-adoption.adoc`.
+
+'''

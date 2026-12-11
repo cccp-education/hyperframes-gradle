@@ -22,9 +22,9 @@ chapitrage) puis le HTML Asciidoctor est post-traité.
 |===
 | US | Description | Pts | Statut
 | HF-AK-1 | Introduire `AsciiDocReader` derrière un port ; défaut `asciidoctorj`, opt-in `asciidoc-kmp` (`-Pasciidoc.engine=kmp`) | 2 | ✅ S-067
-| HF-AK-2 | Remplacer les parseurs source (speaker notes, son, fond, scènes) par le modèle neutre ; HTML/renderer inchangés | 3 | 🟡 À FAIRE
-| HF-AK-3 | Parité : contrat N1 + fixtures hyperframes + BDD/TestKit sur les 5 decks réels | 2 | 🟡 À FAIRE
-| HF-AK-4 | Retirer les parseurs dupliqués devenus morts ; documenter la sélection d'engine | 1 | 🟡 À FAIRE
+| HF-AK-2 | Remplacer les parseurs source (speaker notes, son, fond, scènes) par le modèle neutre ; HTML/renderer inchangés | 3 | ✅ S-068
+| HF-AK-3 | Parité : contrat N1 + fixtures hyperframes + BDD/TestKit sur les 5 decks réels | 2 | ✅ S-068
+| HF-AK-4 | Retirer les parseurs dupliqués devenus morts ; documenter la sélection d'engine | 1 | ✅ S-068
 | *Total* | | *8* |
 |===
 
@@ -46,6 +46,22 @@ la référence. `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-li
   `faacb4ce`) pour rendre l'adoption résoluble en CI.
 * Reste : HF-AK-2 (remplacer son/fond), HF-AK-3 (parité 5 decks), HF-AK-4
   (retrait des parseurs morts). Rapport `.agents/sessions/067-hf-ak-1-asciidoc-reader.adoc`.
+
+== ✅ Session 068 — HF-AK-2→4 : adoption complète (deux moteurs garantis)
+
+* `HyperframesSource` + `HyperframesSourceExtractor` : scènes, notes,
+  `[.hyperframes-music]`/`[.hyperframes-sfx]`/`[.hyperframes-background]`
+  extraits du **modèle neutre** (les parseurs de contenu restent, le scan source
+  disparaît).
+* `HyperframesHtmlProcessor.withSource(...)` : le modèle alimente les
+  déclarations par scène ; la sortie HTML est **identique** à l'ancien chemin
+  (`HyperframesSourceProcessorParityTest`).
+* Parité inter-moteurs : `PlainTitles` canonicalise les entités de substitution
+  AsciidoctorJ (`&#8217;` → `'`) ; `RealDeckReadParityTest` prouve l'égalité sur
+  les **5 decks réels** × 2 moteurs ; TestKit `-Pasciidoc.engine=kmp` vert.
+* HF-AK-4 : aucun parseur mort (les parseurs de contenu sont réutilisés par
+  l'extracteur) ; `doc/ASCIIDOC_ENGINE.adoc` documente la sélection.
+* Rapport `.agents/sessions/068-hf-ak-2-4-full-adoption.adoc`.
 
 '''
 == ✅ Session 060 — CNV-17 (JitPack canal unique)

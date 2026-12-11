@@ -1,0 +1,64 @@
+= AsciiDoc reader engine (N1 `asciidoc-kernel`)
+
+HyperFrames reads the source document with the engine-neutral N1 kernel
+`education.cccp:asciidoc-kernel` (HF-ASCIIDOC-KERNEL). The **reader engine** is a
+configuration detail; the **renderer** always stays AsciidoctorJ (HTML/PDF/EPUB
+semantics are unchanged).
+
+== Selecting the engine
+
+[cols="2,3", options="header"]
+|===
+| Engine | Selection
+
+| `asciidoctorj` (default, reference)
+| nothing to do — the workspace default
+
+| `asciidoc-kmp` (opt-in)
+| `-Pasciidoc.engine=kmp` on the command line, or
+  `hyperframes { asciidocEngine.set("asciidoc-kmp") }` in the build script
+|===
+
+An unknown engine id is **rejected explicitly** by the N1 resolver — never
+silently degraded.
+
+[source,shell]
+----
+./gradlew generateHyperframesHtml -Pasciidoc.engine=kmp
+----
+
+== What the model drives
+
+The neutral model (not a source scan) enumerates:
+
+* the **scenes** (level-`==` sections) and their titles;
+* the **speaker notes** (`[NOTE.speaker]`) attached to each scene;
+* the `[.hyperframes-music]` / `[.hyperframes-sfx]` declarations;
+* the `[.hyperframes-background]` declaration.
+
+The HTML remains the renderer's contract: the DSL blocks are still removed from
+the visible composition and the `HF-*` post-processing is unchanged. With the
+neutral source wired, the declarations come from the model; without it, the
+historical HTML parsing is preserved byte-for-byte
+(`HyperframesSourceProcessorParityTest`).
+
+== Parity guarantee
+
+`AsciidoctorJ` applies the AsciiDoc `quotes` substitution to titles (a straight
+`'` becomes `&#8217;`); `asciidoc-kmp` keeps the source characters. This is a
+documented inline-text difference of the N1 contract. HyperFrames canonicalises
+the model title back to source-like plain text (`PlainTitles`) so the
+speaker-note mapping and the real-deck parity hold across both engines:
+
+* `RealDeckReadParityTest` — the five real workspace decks yield the same
+  `HyperframesSource` (scenes, notes, sound, background) on both engines
+  (skip-guarded on an isolated CI checkout);
+* `HyperframesSourceExtractorTest` — fixture × two engines;
+* `HyperframesPluginTest` — TestKit build with `-Pasciidoc.engine=kmp`.
+
+== Known limits (`asciidoc-kmp`)
+
+`asciidoc-kmp 0.1.5` does not publish the line-based preprocessor yet
+(`leveloffset`, tags, conditionals). The adapter resolves `include::` by
+parse/splice. AsciidoctorJ stays the reference until the upstream release
+(N1 US-8).

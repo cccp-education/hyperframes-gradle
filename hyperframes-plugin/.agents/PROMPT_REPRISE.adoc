@@ -1,10 +1,10 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 067 TERMINÉE → 068)
-:session: 67
+= PROMPT_REPRISE — HyperFrames Gradle (Session 068 TERMINÉE → 069)
+:session: 68
 :date: 2026-12-11
 :borough: Watts
-:session_precedente: 066 — adoption conventions (clôture) ✅
-:etat: Kotlin 2.5.0 aligné. **S-067 — HF-AK-1 ✅** : port `AsciiDocReader` (N1 `asciidoc-kernel`), défaut `asciidoctorj`, opt-in `asciidoc-kmp` (`-Pasciidoc.engine=kmp`) ; scènes de speaker notes lues depuis le modèle neutre ; N1 `0.1.0` publié Central.
-:epic_suivant: HF-ASCIIDOC-KERNEL — HF-AK-2 (son/fond) → HF-AK-3 (parité 5 decks) → HF-AK-4 (retrait parseurs morts).
+:session_precedente: 067 — HF-AK-1 (reader port) ✅
+:etat: **HF-ASCIIDOC-KERNEL TERMINÉ 4/4 US, 8/8 pts** (S-067 HF-AK-1, S-068 HF-AK-2→4). Source neutre (`HyperframesSource`), parité 5 decks × 2 moteurs (`PlainTitles`), TestKit KMP vert, `doc/ASCIIDOC_ENGINE.adoc`.
+:epic_suivant: release `hyperframes-plugin 0.0.18` (catalogue MEMPHIS déclare `asciidoc-kernel 0.1.0` + `0.0.18`), puis `GBL-002` (distribution).
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
 == Session 067 (TERMINÉE) — HF-AK-1 : reader derrière un port
@@ -22,16 +22,23 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
   `hyperframes.reader.AsciiDocReaderTest` 7/7 (les deux moteurs). Rapport
   `.agents/sessions/067-hf-ak-1-asciidoc-reader.adoc`.
 
-== Mission Session 068
+== Session 068 (TERMINÉE) — HF-AK-2→4 : adoption complète
 
-. **HF-AK-2** : remplacer `SoundBlockParser`/`BackgroundImageParser` (et le
-   chapitrage) par une lecture du **modèle neutre** — localiser les blocs par
-   `BlockMetadata.roles`/`options`/`named` au lieu de regex HTML ; renderer et
-   sortie HTML inchangés.
-. **HF-AK-3** : parité sur les 5 decks réels + BDD/TestKit, contrat N1 branché.
-3. **HF-AK-4** : retirer les parseurs devenus morts, documenter la sélection.
-. Puis release `hyperframes-plugin 0.0.18` (catalogue MEMPHIS déclare
-   `asciidoc-kernel 0.1.0` + `hyperframes 0.0.18`).
+* `HyperframesSource`/`HyperframesSourceExtractor` : scènes, notes, sound,
+  background extraits du **modèle neutre** ; `HyperframesHtmlProcessor.withSource`
+  conserve une sortie HTML **byte-identique** (parité prouvée).
+* `PlainTitles` canonicalise les entités `quotes` d'AsciidoctorJ ; les **5 decks
+  réels** × 2 moteurs produisent le même `HyperframesSource`.
+* TestKit `generateHyperframesHtml -Pasciidoc.engine=kmp` vert ;
+  `doc/ASCIIDOC_ENGINE.adoc` documente la sélection. Rapport
+  `.agents/sessions/068-hf-ak-2-4-full-adoption.adoc`.
+
+== Mission Session 069
+
+. **Release `hyperframes-plugin 0.0.18`** : MEMPHIS déclare
+   `asciidoc-kernel 0.1.0` + `hyperframes 0.0.18`, bump/tag, vérifier POM/JAR
+   (noyau `0.1.0` au POM).
+. Puis `GBL-002` (distribution) et `HF-YOUTUBE-PUBLISH` (upload réel).
 
 == Session 064 (TERMINÉE) — dette N1 musique résorbée
 

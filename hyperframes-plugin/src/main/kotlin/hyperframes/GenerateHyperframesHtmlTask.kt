@@ -5,9 +5,9 @@ import asciidoc.kernel.AsciiDocSource
 import hyperframes.chrome.ChromeConfig
 import hyperframes.chrome.TypographyConfig
 import hyperframes.entrance.EntranceConfig
-import hyperframes.notes.SpeakerNotesExtractor
 import hyperframes.pronunciation.PronunciationDomainLoader
 import hyperframes.reader.AsciiDocReaders
+import hyperframes.reader.HyperframesSourceExtractor
 import hyperframes.sound.MusicDeclaration
 import hyperframes.sound.MusicLibraryManifestLoader
 import hyperframes.vendor.GsapLibrary
@@ -188,13 +188,16 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
             val sourceText = sourceFile.readText()
             // Reuse the renderer's AsciidoctorJ instance for the reference
             // reader: a second JRuby runtime doubles the TestKit daemon memory.
-            val reader = AsciiDocReaders.create(asciidocEngine.get(), asciidoctor)
+            val engineId = asciidocEngine.get()
+            val reader = AsciiDocReaders.create(engineId, asciidoctor)
             val readResult =
                 reader.read(
                     AsciiDocSource(text = sourceText, path = sourceFile.path, baseDir = inputFile),
                     AsciiDocReadOptions(baseDir = inputFile),
                 )
-            val speakerNotes = SpeakerNotesExtractor.extract(readResult.document, sourceText)
+            // HF-AK-2 — the HyperFrames DSL (notes, sound, background, scenes)
+            // comes from the neutral model, not from a source scan.
+            val source = HyperframesSourceExtractor.extract(readResult.document, sourceText, engineId)
             val processor =
                 HyperframesHtmlProcessor(
                     width = width.get(),
@@ -219,7 +222,7 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
                     .withMusicLibrary(musicLibrary())
                     .withDefaultMusic(
                         MusicDeclaration.fallback(musicTrack.getOrElse(""), musicMood.getOrElse(""), musicVolume.getOrElse(MusicDeclaration.DEFAULT_VOLUME)),
-                    ).withSpeakerNotes(speakerNotes)
+                    ).withSource(source)
             val enhancedHtml = processor.enhance(rawHtml)
             generatedHtml.writeText(enhancedHtml)
 

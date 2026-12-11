@@ -12,6 +12,7 @@ import hyperframes.notes.SpeakerNote
 import hyperframes.notes.SpeakerNotesDocument
 import hyperframes.pronunciation.PronunciationDictionary
 import hyperframes.pronunciation.PronunciationHint
+import hyperframes.reader.HyperframesSource
 import hyperframes.sound.MusicDeclaration
 import hyperframes.sound.ResolvedMusic
 import hyperframes.sound.ResolvedSfx
@@ -84,6 +85,7 @@ class HyperframesHtmlProcessor internal constructor(
     private val musicLibrary: MusicLibrary? = null,
     private val defaultMusic: MusicDeclaration? = null,
     private val speakerNotes: SpeakerNotesDocument = SpeakerNotesDocument(),
+    private val source: HyperframesSource? = null,
 ) {
     /** Backward-compatible constructor — no domain dictionary, 5s scenes. */
     constructor(width: Int, height: Int, fps: Int, outputName: String) :
@@ -114,6 +116,7 @@ class HyperframesHtmlProcessor internal constructor(
             musicLibrary,
             defaultMusic,
             speakerNotes,
+            source,
         )
 
     /**
@@ -135,6 +138,7 @@ class HyperframesHtmlProcessor internal constructor(
             musicLibrary,
             defaultMusic,
             speakerNotes,
+            source,
         )
 
     /**
@@ -155,6 +159,7 @@ class HyperframesHtmlProcessor internal constructor(
             musicLibrary,
             defaultMusic,
             speakerNotes,
+            source,
         )
 
     /**
@@ -176,6 +181,7 @@ class HyperframesHtmlProcessor internal constructor(
             musicLibrary,
             defaultMusic,
             speakerNotes,
+            source,
         )
 
     /**
@@ -197,6 +203,7 @@ class HyperframesHtmlProcessor internal constructor(
             library,
             defaultMusic,
             speakerNotes,
+            source,
         )
 
     /**
@@ -221,6 +228,7 @@ class HyperframesHtmlProcessor internal constructor(
             musicLibrary,
             defaultMusic,
             speakerNotes,
+            source,
         )
 
     /**
@@ -246,6 +254,33 @@ class HyperframesHtmlProcessor internal constructor(
             musicLibrary,
             defaultMusic,
             notes,
+            source,
+        )
+
+    /**
+     * HF-AK-2 — returns a copy wired with the [source] extracted from the
+     * engine-neutral document.
+     *
+     * The per-scene sound/background declarations come from the neutral model
+     * (both `asciidoctorj` and `asciidoc-kmp` produce the same model); the HTML
+     * stays the renderer's contract and the DSL blocks are still removed from
+     * the visible composition. The speaker notes come from the same source.
+     */
+    fun withSource(source: HyperframesSource): HyperframesHtmlProcessor =
+        HyperframesHtmlProcessor(
+            width,
+            height,
+            fps,
+            outputName,
+            domainDictionary,
+            sceneDurationSeconds,
+            chrome,
+            typography,
+            entrances,
+            musicLibrary,
+            defaultMusic,
+            source.notes,
+            source,
         )
 
     /**
@@ -397,7 +432,17 @@ class HyperframesHtmlProcessor internal constructor(
             // scene: it never reaches the visible content and only the owning
             // scene carries the media layer.
             val withoutSound = sound.body
-            val background = BackgroundImageParser.parse(backgroundListingOf(withoutSound))
+            // HF-AK-2 — when the engine-neutral source is wired, the declarations
+            // come from the model (the HTML is only the renderer's contract and
+            // the DSL blocks are still removed). Without it, historical parsing
+            // is preserved byte-for-byte.
+            val sourceScene = source?.scenes?.getOrNull(auto - 1)
+            val background =
+                if (source != null) {
+                    sourceScene?.background
+                } else {
+                    BackgroundImageParser.parse(backgroundListingOf(withoutSound))
+                }
             val inner = sanitizeSceneInner(removeBackgroundBlock(withoutSound)).trim()
             rawScenes.add(
                 RawScene(
@@ -407,8 +452,8 @@ class HyperframesHtmlProcessor internal constructor(
                     scripts = scripts,
                     transition = transitionOf(section),
                     background = background,
-                    music = sound.music,
-                    sfx = sound.sfx,
+                    music = if (source != null) sourceScene?.music else sound.music,
+                    sfx = if (source != null) sourceScene?.sfx.orEmpty() else sound.sfx,
                 ),
             )
         }

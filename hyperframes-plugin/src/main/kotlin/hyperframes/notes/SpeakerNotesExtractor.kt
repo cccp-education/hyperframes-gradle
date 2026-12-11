@@ -4,6 +4,7 @@ import asciidoc.kernel.AsciiDocBlock
 import asciidoc.kernel.AsciiDocDocument
 import asciidoc.kernel.AsciiDocSection
 import asciidoc.kernel.plainText
+import hyperframes.reader.PlainTitles
 import video.kernel.notes.SpeakerNoteBlockParser
 
 /**
@@ -111,7 +112,7 @@ object SpeakerNotesExtractor {
         fun visit(blocks: List<AsciiDocBlock>) {
             blocks.forEach { block ->
                 if (block is AsciiDocSection) {
-                    if (block.level == modelLevel) titles += block.title.plainText().trim()
+                    if (block.level == modelLevel) titles += PlainTitles.normalize(block.title.plainText())
                     visit(block.blocks)
                 }
             }

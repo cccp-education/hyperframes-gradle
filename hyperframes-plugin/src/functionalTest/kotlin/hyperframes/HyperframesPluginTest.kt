@@ -90,6 +90,56 @@ class HyperframesPluginTest {
     }
 
     @Test
+    fun `generateHyperframesHtml works with the asciidoc-kmp reader opt-in`() {
+        // Arrange
+        writeBuildFiles(projectDir)
+
+        val srcDir = projectDir.resolve("src/docs")
+        srcDir.mkdirs()
+        srcDir.resolve("index.adoc").writeText(
+            """
+            = Test Document HyperFrames
+            :hyperframes-width: 1920
+            :hyperframes-height: 1080
+
+            == Introduction
+
+            Ceci est un document de test pour le pipeline HyperFrames.
+
+            [NOTE.speaker]
+            --
+            Note lue par le moteur opt-in.
+            --
+
+            [.hyperframes-background]
+            ----
+            file: assets/img/fiber.jpg
+            ----
+
+            == Contenu
+
+            Le reader `asciidoc-kmp` enumere les scenes du modele neutre.
+            """.trimIndent(),
+        )
+
+        // Act — the renderer stays AsciidoctorJ, the reader is the opt-in KMP engine.
+        val result =
+            GradleRunner
+                .create()
+                .withProjectDir(projectDir)
+                .withPluginClasspath()
+                .withArguments("generateHyperframesHtml", "-Pasciidoc.engine=kmp", "--info")
+                .build()
+
+        // Assert
+        assertContains(result.output, "generateHyperframesHtml")
+        val htmlFile = projectDir.resolve("build/hyperframes/index.html")
+        assertTrue(htmlFile.exists(), "Generated index.html should exist with the KMP reader")
+        assertContains(htmlFile.readText(), "Introduction")
+        assertContains(htmlFile.readText(), "Contenu")
+    }
+
+    @Test
     fun `renderHyperframes fails without prior generation`() {
         // Arrange
         writeBuildFiles(projectDir)
