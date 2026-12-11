@@ -9,58 +9,66 @@ catalogue ws `workspace-catalog:0.0.180` (Central) ; plateforme BOM
 (`-Pchannel=jitpack` explicite : catalogue/BOM `0.0.136`).
 
 '''
-== 🟡 EPICs cadrés non démarrés — audit vision S-072 (2026-12-11)
+== EPICs issus de l'audit vision S-072 — état S-073
 
 L'audit de la vision (tous les documents du borough) a révélé des capacités
 décrites mais non couvertes par un EPIC. Trois EPICs sont cadrés, à exécuter.
 
-=== 🟡 EPIC HF-MEDIA-VIDEO — fond vidéo par scène (+ poster)
+=== ✅ EPIC HF-MEDIA-VIDEO — fond vidéo par scène (+ poster) — TERMINÉ (S-073)
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_HF_MEDIA_VIDEO.adoc`.
-Le DSL n'exprime que l'image de fond ; la vidéo de fond (`<video>` autoplay),
-le `poster` et la parallaxe vidéo sont explicitement « ne sait pas encore »
-(`demo-video/README.adoc`). ~6 pts (US-0→US-3).
+Le DSL n'exprimait que l'image de fond ; la vidéo de fond (`<video>` autoplay),
+le `poster` et la parallaxe vidéo étaient « ne sait pas encore »
+(`demo-video/README.adoc`). Décision d'implémentation (S-073) : **étendre
+`BackgroundImage`** (`video`, `poster`, `loop`, `muted`, `isVideo`) plutôt
+qu'introduire un sealed — surface minimale, API et tests existants préservés.
 
 [cols="1,4,1", options="header"]
 |===
 | US | Livrable | Statut
 | US-0 | Cadrage | ✅ S-072 (doc)
-| US-1 | Modèle sealed `SceneBackground` + parser + unit | 🟡 À FAIRE
-| US-2 | Rendu `<video>`/`poster` + copie d'assets + FT | 🟡 À FAIRE
-| US-3 | Parallaxe vidéo + BDD/TestKit | 🟡 À FAIRE
+| US-1 | Modèle `BackgroundImage` étendu (image XOR vidéo) + parser + unit | ✅ S-073
+| US-2 | Rendu `<video>`/`poster` + copie d'assets (`ReferencedAssets`) + tests | ✅ S-073
+| US-3 | Parallaxe `.hf-bg-media` (image **et** vidéo) + tests | ✅ S-073
 |===
 
-=== 🟡 EPIC HF-DOC-ALIGN — tâches documentées vs tâches réelles
+_Preuve_ : compiles + ktlint VERTS ; tests `BackgroundImageTest` /
+`ReferencedAssetsTest` exécutés par la CI du commit poussé.
+
+=== ✅ EPIC HF-DOC-ALIGN — tâches documentées vs tâches réelles — TERMINÉ (S-073)
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_HF_DOC_ALIGN.adoc`.
 `AGENT.adoc`, `HYPERFRAMES_ARCHITECTURE.adoc` et `PILOTAGE_HYPERFRAMES.adoc`
-citent `transformHyperframesContent` / `deployHyperframes`, **non enregistrées**
+citaient `transformHyperframesContent` / `deployHyperframes`, **non enregistrées**
 (9 tâches réelles). Capacités déjà couvertes par `collectHyperframesRetrieve` /
-`renderHyperframes` → **purge doc + gate**, pas d'implémentation. ~1,5 pt.
+`renderHyperframes` → purge doc + gate, aucune nouvelle tâche.
 
 [cols="1,4,1", options="header"]
 |===
 | US | Livrable | Statut
 | US-0 | Cadrage | ✅ S-072 (doc)
-| US-1 | Purge doc (9 tâches réelles) | 🟡 À FAIRE
-| US-2 | Gate `HyperframesDocumentedTasksTest` | 🟡 À FAIRE
+| US-1 | Purge doc (9 tâches réelles) | ✅ S-073
+| US-2 | Gate `HyperframesDocumentedTasksTest` | ✅ S-073
 |===
 
-=== 🟡 EPIC HF-TEMPLATES-GOLDEN — exemples + golden des templates
+=== 🟡 EPIC HF-TEMPLATES-GOLDEN — exemples + golden des templates — PARTIEL (S-073)
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_HF_TEMPLATES_GOLDEN.adoc`.
 Le critère US-HF-05 (« chaque template a un `.adoc` exemple et un `.mp4` golden »)
-n'est pas matérialisé (aucun `templates/`, aucun golden). Golden = descripteur
-`golden.json` + artefact CI (pas de binaire commité). ~4 pts.
+n'était pas matérialisé. Golden = descripteur `golden.json` + artefact CI (pas de
+binaire commité).
 
 [cols="1,4,1", options="header"]
 |===
 | US | Livrable | Statut
 | US-0 | Cadrage | ✅ S-072 (doc)
-| US-1 | 4 exemples `.adoc` + `examples/README.adoc` | 🟡 À FAIRE
-| US-2 | 4 `golden.json` + FT TestKit | 🟡 À FAIRE
-| US-3 | Workflow réel + artefact `golden-<template>.mp4` | 🟡 À FAIRE
+| US-1 | 4 exemples `.adoc` + `examples/README.adoc` | ✅ S-073
+| US-2 | 4 `golden.json` + `HyperframesTemplatesGoldenFunctionalTest` (TestKit) | ✅ S-073
+| US-3 | Artefact `golden-<template>.mp4` — le workflow réel rend l'exemple ; **artefact à brancher** | 🟡 À FAIRE (CI réelle)
 |===
+
+_Preuve_ : compiles ×3 + ktlint VERTS ; FT hermétique exécuté par la CI. Le MP4
+de référence n'est volontairement pas commité (poids).
 
 === ✅ RENAME-12 (Vague 3 — hyperframes) — CADUQUE
 

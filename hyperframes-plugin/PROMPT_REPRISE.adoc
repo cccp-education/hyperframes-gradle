@@ -1,58 +1,53 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 072 TERMINÉE → 073)
-:session: 073
+= PROMPT_REPRISE — HyperFrames Gradle (Session 073 TERMINÉE → 074)
+:session: 074
 :date: 2026-12-11
-:status: PRET — 3 EPICs cadrés à exécuter
+:status: PRET — TEMPLATES US-3 (artefact CI) + release éventuelle
 :borough: Watts
 
 '''
 
-== Sessions 067→072 (TERMINÉES) — noyau AsciiDoc, releases, audit
+== Sessions 067→073 (TERMINÉES)
 
-* **S-067→068** — HF-ASCIIDOC-KERNEL : port `AsciiDocReader`, `HyperframesSource`,
-  5 decks réels × 2 moteurs, `withSource` byte-identique. **EPIC 4/4.**
-* **S-069** — release `0.0.18` (adoption `asciidoc-kernel`, Central + Portal).
-* **S-070** — release `0.0.19` (garde KMP + `asciidoc-kernel 0.1.1`).
-* **S-071** — HF-SPEAKER-NOTES US-7 (dogfooding FPA : MP4 50 s h264+aac).
-* **S-072** — audit vision + 3 EPICs cadrés (`HF-MEDIA-VIDEO`, `HF-DOC-ALIGN`,
-  `HF-TEMPLATES-GOLDEN`) ; `RENAME-12` CADUQUE ; mock YouTube
-  `publish.platform="mock"` (`MockVideoPublisher`) ; backlog resynchronisé.
+* **S-067→068** — HF-ASCIIDOC-KERNEL : `AsciiDocReader`, `HyperframesSource`, 5
+  decks × 2 moteurs, `withSource` byte-identique. **EPIC 4/4.**
+* **S-069→070** — releases `0.0.18`/`0.0.19` (`asciidoc-kernel`, garde KMP).
+* **S-071** — HF-SPEAKER-NOTES US-7 (dogfooding FPA, MP4 50 s).
+* **S-072** — audit vision + 3 EPICs cadrés ; RENAME-12 CADUQUE ; mock YouTube
+  `platform=mock`.
+* **S-073** — `HF-DOC-ALIGN` ✅ (gate `HyperframesDocumentedTasksTest`),
+  `HF-MEDIA-VIDEO` ✅ (`<video>` + `poster` + parallaxe), `HF-TEMPLATES-GOLDEN`
+  🟡 partiel (exemples + `golden.json` + FT ; artefact CI restant).
 
 == État réel (2026-12-11)
 
-* **Version** : `0.0.19`, publiée Central + Gradle Plugin Portal (tag `v0.0.19`).
-* **Catalogue `ws`** : `workspace-catalog:0.0.180` (Central).
-  **Plateforme BOM** : `education.cccp:workspace-bom:0.0.180`.
+* **Version** : `0.0.19` (Central + Portal, tag `v0.0.19`).
+* **Catalogue `ws`** : `workspace-catalog:0.0.180` (Central) ; BOM `0.0.180`.
 * **Conventions** : `education.cccp.build.*` `0.0.28` (Kotlin 2.5.0).
 * **Noyaux N1** : `asciidoc-kernel 0.1.1`, `video-kernel 0.9.2`.
-* **Canal** : défaut `central` (Central + Portal) ; `-Pchannel=jitpack` conservé
-  mais désactivé. Un artefact = un commit = un tag ; ne jamais republier.
-* **Backlog** : EPICs historiques clos ; 3 EPICs **cadrés** (voir mission) ;
-  `HF-YOUTUBE-PUBLISH` **gelé** (US-4b mockée, upload réel hors scope S-037).
-* HEAD : suite S-072 (mock + gouvernance), working tree à committer.
+* **Canal** : défaut `central` ; `-Pchannel=jitpack` désactivé. Un artefact = un
+  commit = un tag ; ne jamais republier.
+* **Backlog** : EPICs historiques clos ; `HF-DOC-ALIGN` ✅, `HF-MEDIA-VIDEO` ✅,
+  `HF-TEMPLATES-GOLDEN` 🟡 (US-3) ; `HF-YOUTUBE-PUBLISH` gelé (mock offline).
 
-== Mission Session 073 (à la demande du pilote)
+== Mission Session 074
 
-Exécuter les EPICs cadrés, du plus petit au plus gros :
-
-. **`HF-DOC-ALIGN`** (~1,5 pt) — purger `AGENT.adoc` /
-   `HYPERFRAMES_ARCHITECTURE.adoc` / `PILOTAGE_HYPERFRAMES.adoc` des tâches
-   fantômes `transformHyperframesContent`/`deployHyperframes` (9 tâches réelles) ;
-   ajouter la gate `HyperframesDocumentedTasksTest`. Cadrage
-   `.agents/CADRAGE_EPIC_HF_DOC_ALIGN.adoc`.
-. **`HF-MEDIA-VIDEO`** (~6 pts) — fond vidéo `<video>` + `poster` + parallaxe
-   vidéo (US-1→US-3). Cadrage `.agents/CADRAGE_EPIC_HF_MEDIA_VIDEO.adoc`.
-. **`HF-TEMPLATES-GOLDEN`** (~4 pts) — 4 exemples `.adoc` + `golden.json` +
-   artefact CI. Cadrage `.agents/CADRAGE_EPIC_HF_TEMPLATES_GOLDEN.adoc`.
+. **`HF-TEMPLATES-GOLDEN US-3`** — rendre chaque `examples/<template>/example.adoc`
+   dans `.github/workflows/real-render-hyperframes.yml` et téléverser
+   `golden-<template>.mp4` (artefact CI, jamais commité). Cadrage
+   `.agents/CADRAGE_EPIC_HF_TEMPLATES_GOLDEN.adoc`.
+. **Release `0.0.20`** (si demandée) : bump toml + DAG MEMPHIS (catalogue) →
+   tag, contenu `HF-DOC-ALIGN` + `HF-MEDIA-VIDEO` + templates.
+. Vérifier qu'aucun pin résiduel `education.cccp:*` ne subsiste (grep + gardes).
 
 == Points d'attention
 
 * **Local = Build, Tests = CI** : jamais `test`/`functionalTest`/`cucumberTest`/
   `check` en local ; la preuve est le run CI du commit poussé.
 * Publication : ordre DAG N0 → N1 → N2, propagation vérifiée (POM/jar HTTP 200).
-* Une note d'orateur **ne s'affiche jamais** (`display:none`) ; le mux **borne
-  sur la vidéo** (`apad` + `-shortest`). `narrationFiles` est un **fileTree
-  `*.wav`**, pas le répertoire.
-* Zéro secret ; zéro Python ; English only dans le code/tests/features.
+* Fond vidéo : `BackgroundImage` image **XOR** vidéo ; `video` prime sur `file` ;
+  `ReferencedAssets` copie `<video src>` et `poster` ; parallaxe `.hf-bg-media`.
+* Une note d'orateur ne s'affiche jamais (`display:none`) ; mux borné (`apad` +
+  `-shortest`). Zéro secret ; zéro Python ; English only.
 
 == Documents clés
 
@@ -61,9 +56,9 @@ Exécuter les EPICs cadrés, du plus petit au plus gros :
 
 | Backlog / roadmap | `BACKLOG.adoc` · `.agents/INDEX.adoc`
 | Historique | `.agents/SESSIONS_HISTORY.adoc`
-| Rapports S-067→072 | `.agents/sessions/067…072-*.adoc`
-| Cadrages 073 | `.agents/CADRAGE_EPIC_HF_{DOC_ALIGN,MEDIA_VIDEO,TEMPLATES_GOLDEN}.adoc`
+| Rapports S-067→073 | `.agents/sessions/067…073-*.adoc`
+| Exemples templates | `examples/` · `examples/README.adoc`
+| Cadrages | `.agents/CADRAGE_EPIC_HF_{DOC_ALIGN,MEDIA_VIDEO,TEMPLATES_GOLDEN}.adoc`
 | Docs utilisateur | `doc/PILOTAGE_HYPERFRAMES.adoc` · `README.adoc`
-| Noyau N1 AsciiDoc | `../asciidoc-kernel-gradle/`
-| Noyau N1 vidéo | `../video-kernel-gradle/video-kernel-plugin/src/main/kotlin/video/kernel/`
+| Noyaux N1 | `../asciidoc-kernel-gradle/` · `../video-kernel-gradle/`
 |===

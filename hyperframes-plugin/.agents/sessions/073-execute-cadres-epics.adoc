@@ -1,0 +1,60 @@
+= Session 073 — exécution des EPICs cadrés (DOC-ALIGN, MEDIA-VIDEO, TEMPLATES-GOLDEN)
+:session: 073
+:date: 2026-12-11
+:type: feat + docs
+:statut: TERMINÉE (US-3 TEMPLATES partielle)
+
+== Mission
+
+Exécuter les trois EPICs cadrés en S-072, du plus petit au plus gros.
+
+== A. HF-DOC-ALIGN — ✅ TERMINÉ
+
+* `AGENT.adoc` : les tâches fantômes `transformHyperframesContent` /
+  `deployHyperframes` sont remplacées par les **9 tâches réelles** (generate,
+  resolve BGM, render, narration, mux, postProcess, collect, publish, pipeline).
+* `doc/HYPERFRAMES_ARCHITECTURE.adoc` + `doc/PILOTAGE_HYPERFRAMES.adoc` : les
+  composants `TransformHyperframesContentTask`/`DeployHyperframesTask` sont
+  remplacés par `PostProcessHyperframesTask`/`CollectHyperframesRetrieveTask`
+  (diagrammes cohérents avec le code).
+* Gate `HyperframesDocumentedTasksTest` : `ProjectBuilder` + `base` +
+  `HyperframesPlugin` ; tout `./gradlew <task>` cité dans `AGENT.adoc` doit être
+  enregistré. La classe de drift est tuée (plus seulement corrigée).
+
+== B. HF-MEDIA-VIDEO — ✅ TERMINÉ
+
+* `hyperframes.media.BackgroundImage` étendu : `video`, `poster`, `loop`,
+  `muted`, `isVideo` (image **XOR** vidéo, invariant). Décision d'implémentation :
+  extension additive plutôt qu'un sealed `SceneBackground` — API/tests existants
+  préservés.
+* `BackgroundImageParser` : `video:`/`poster:`/`loop:`/`muted:` ; `video` prime
+  sur `file` ; `file` vide quand vidéo.
+* `BackgroundImageHtml` : `<video class="hf-bg-media" src poster autoplay
+  [loop] [muted] playsinline>` ; parallaxe existante (`.hf-bg-media`) couvre la
+  vidéo.
+* `ReferencedAssets` : copie `<video src>` **et** `poster` (relatifs, hors input
+  ignorés).
+* Tests : `BackgroundImageTest` (+6) et `ReferencedAssetsTest` (+2).
+
+== C. HF-TEMPLATES-GOLDEN — 🟡 PARTIEL (US-1/US-2 ✅, US-3 à faire)
+
+* `examples/{title-card,code-diff,data-chart,kinetic-captions}/example.adoc`
+  (4 exemples exécutables) + `examples/README.adoc`.
+* 4 `golden.json` : `sceneId`, `trackDuration`, `markers`.
+* `HyperframesTemplatesGoldenFunctionalTest` (TestKit hermétique) : chaque
+  exemple rend les marqueurs de son golden.
+* **Reste US-3** : brancher le rendu réel de chaque exemple dans
+  `.github/workflows/real-render-hyperframes.yml` et téléverser
+  `golden-<template>.mp4` (artefact, jamais commité).
+
+== Gates
+
+* Local = Build : `compileKotlin` + `compileTestKotlin` +
+  `compileFunctionalTestKotlin` + `ktlintCheck` **VERTS**.
+* Tests exécutés par la CI du commit poussé (règle EAGER).
+* Zéro secret, zéro Python.
+
+== Suivant
+
+Session 074 : `HF-TEMPLATES-GOLDEN US-3` (artefact CI), puis release `0.0.20`
+(bump + tag) si le pilote le demande.
