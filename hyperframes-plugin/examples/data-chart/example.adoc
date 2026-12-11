@@ -1,0 +1,12 @@
+= Data-chart demo
+:hyperframes-width: 1920
+:hyperframes-height: 1080
+:hyperframes-fps: 30
+
+[.hyperframes-data-chart#sales-chart]
+== Quarterly sales
+
+----
+Q1: 30
+Q2: 50
+----

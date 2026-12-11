@@ -1,0 +1,12 @@
+{
+  "template": "data-chart",
+  "sceneId": "sales-chart",
+  "trackDuration": "4",
+  "markers": [
+    "hf-data-chart-bar",
+    "data-label=\"Q1\"",
+    "data-value=\"30.0\"",
+    "data-label=\"Q2\"",
+    "data-value=\"50.0\""
+  ]
+}

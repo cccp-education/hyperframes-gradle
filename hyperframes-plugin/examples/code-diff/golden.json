@@ -1,0 +1,11 @@
+{
+  "template": "code-diff",
+  "sceneId": "refactor-demo",
+  "trackDuration": "3",
+  "markers": [
+    "hf-code-diff-before",
+    "hf-code-diff-after",
+    "oldFunc",
+    "newFunc"
+  ]
+}

@@ -1,0 +1,50 @@
+= Templates — exemples + golden
+
+Quatre exemples AsciiDoc **exécutables** (documentation vivante) et leur
+descripteur `golden.json`. Ils ne sont pas une nouvelle API : chaque exemple
+déclenche un template existant du DSL (`HF-5`).
+
+[cols="2,3,3", options="header"]
+|===
+| Template | Rôle AsciiDoc | Golden
+
+| `title-card`
+| `[.hyperframes-title-card#id]` — titre + sous-titre, fondu d'entrée
+| `title-card/golden.json`
+
+| `code-diff`
+| `[.hyperframes-code-diff#id, lang=…]` — deux listings (avant/après)
+| `code-diff/golden.json`
+
+| `data-chart`
+| `[.hyperframes-data-chart#id]` — lignes `label: valeur`
+| `data-chart/golden.json`
+
+| `kinetic-captions`
+| `[.hyperframes-kinetic-captions#id]` — lignes `start -> end: texte`
+| `kinetic-captions/golden.json`
+|===
+
+== Rendre un exemple
+
+[source,shell]
+----
+./gradlew generateHyperframesHtml -Pexample=title-card
+----
+
+ou, dans un projet consommateur, pointer `hyperframes.inputDir` sur le dossier de
+l'exemple (`src/docs/index.adoc` attendu).
+
+== Golden
+
+Le golden est un **descripteur**, pas un binaire lourd :
+
+* `sceneId` — l'id de la scène produite (attribut `data-composition-id`) ;
+* `trackDuration` — la durée de piste attendue (`data-duration`) ;
+* `markers` — les fragments HTML qui doivent apparaître (classes, libellés,
+  valeurs de données).
+
+`HyperframesTemplatesGoldenFunctionalTest` vérifie chaque exemple contre son
+golden (TestKit hermétique). Le MP4 de référence est produit par
+`.github/workflows/real-render-hyperframes.yml` et téléversé comme artefact
+(`golden-<template>.mp4`) — il n'est **pas** commité (poids du dépôt).

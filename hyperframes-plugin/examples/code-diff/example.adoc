@@ -1,0 +1,17 @@
+= Code-diff demo
+:hyperframes-width: 1920
+:hyperframes-height: 1080
+:hyperframes-fps: 30
+
+[.hyperframes-code-diff#refactor-demo, lang="kotlin"]
+== Refactoring demo
+
+[source,kotlin]
+----
+fun oldFunc(x: Int): Int { return x + 1 }
+----
+
+[source,kotlin]
+----
+fun newFunc(x: Int): Int { return x.inc() }
+----

@@ -1,0 +1,10 @@
+{
+  "template": "kinetic-captions",
+  "sceneId": "intro-captions",
+  "trackDuration": "5",
+  "markers": [
+    "hf-kinetic-caption",
+    "Hello world",
+    "This is a kinetic caption"
+  ]
+}

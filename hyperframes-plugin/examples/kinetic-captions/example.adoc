@@ -1,0 +1,12 @@
+= Kinetic-captions demo
+:hyperframes-width: 1920
+:hyperframes-height: 1080
+:hyperframes-fps: 30
+
+[.hyperframes-kinetic-captions#intro-captions]
+== Demo
+
+----
+0.0 -> 2.0: Hello world
+2.5 -> 4.5: This is a kinetic caption
+----

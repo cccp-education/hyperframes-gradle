@@ -1,0 +1,10 @@
+{
+  "template": "title-card",
+  "sceneId": "intro",
+  "trackDuration": "2",
+  "markers": [
+    "hf-title-card-title",
+    "My Presentation",
+    "Module 01"
+  ]
+}
