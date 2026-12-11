@@ -4,6 +4,7 @@
 :borough: Watts
 :session_precedente: 063 — GBL-014-5 rollout + Node 26 ✅
 :etat: S-064 — **adoption `video-kernel 0.9.2`** ✅ — `hyperframes.sound.MusicModel.kt` supprimé (dette N1 `video.kernel.music`), imports du noyau ; CI `Test` verte
+:epic_suivant: HF-ASCIIDOC-KERNEL (reader N1) — contrat + adoption (BACKLOG).
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
 == Session 064 (TERMINÉE) — dette N1 musique résorbée

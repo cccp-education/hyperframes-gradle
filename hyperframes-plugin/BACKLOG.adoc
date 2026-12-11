@@ -8,6 +8,31 @@ _Version_ : **0.0.16 (JitPack)** — tag `v0.0.16` ; catalogue ws lu depuis JitP
 Central/Portal bloqués (reset Sonatype 2026-12-01).
 
 '''
+== 🟡 EPIC HF-ASCIIDOC-KERNEL — reader neutre (bascule d'engine)
+
+*Contexte* : le contrat N1 `asciidoc-kernel` (modèle neutre + `AsciiDocEngine` +
+resolver) est livré (US-0→US-4, S-000). HyperFrames est le premier consommateur :
+le source est aujourd'hui relu par des parseurs maison
+(`SpeakerNotesExtractor`, `SoundBlockParser`, `BackgroundImageParser`,
+chapitrage) puis le HTML Asciidoctor est post-traité.
+
+*Cadrage* : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+| HF-AK-1 | Introduire `AsciiDocReader` derrière un port ; défaut `asciidoctorj`, opt-in `asciidoc-kmp` (`-Pasciidoc.engine=kmp`) | 2 | 🟡 À FAIRE
+| HF-AK-2 | Remplacer les parseurs source (speaker notes, son, fond, scènes) par le modèle neutre ; HTML/renderer inchangés | 3 | 🟡 À FAIRE
+| HF-AK-3 | Parité : contrat N1 + fixtures hyperframes + BDD/TestKit sur les 5 decks réels | 2 | 🟡 À FAIRE
+| HF-AK-4 | Retirer les parseurs dupliqués devenus morts ; documenter la sélection d'engine | 1 | 🟡 À FAIRE
+| *Total* | | *8* |
+|===
+
+*Garde* : aucune régression du HTML/composition ; le renderer AsciidoctorJ reste
+la référence. `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-ligne
+(US-8 du noyau), donc l'opt-in KMP ne doit pas être le défaut.
+
+'''
 == ✅ Session 060 — CNV-17 (JitPack canal unique)
 
 * Décision pilote : JitPack = canal **unique** des artefacts publics ; un
