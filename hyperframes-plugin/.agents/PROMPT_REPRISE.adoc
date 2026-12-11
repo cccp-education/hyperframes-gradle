@@ -1,10 +1,10 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 068 TERMINÉE → 069)
-:session: 68
+= PROMPT_REPRISE — HyperFrames Gradle (Session 069 TERMINÉE → 070)
+:session: 69
 :date: 2026-12-11
 :borough: Watts
-:session_precedente: 067 — HF-AK-1 (reader port) ✅
-:etat: **HF-ASCIIDOC-KERNEL TERMINÉ 4/4 US, 8/8 pts** (S-067 HF-AK-1, S-068 HF-AK-2→4). Source neutre (`HyperframesSource`), parité 5 decks × 2 moteurs (`PlainTitles`), TestKit KMP vert, `doc/ASCIIDOC_ENGINE.adoc`.
-:epic_suivant: release `hyperframes-plugin 0.0.18` (catalogue MEMPHIS déclare `asciidoc-kernel 0.1.0` + `0.0.18`), puis `GBL-002` (distribution).
+:session_precedente: 068 — HF-AK-2→4 (adoption complète) ✅
+:etat: **`hyperframes-plugin 0.0.18` publié** (Maven Central bundle `ebb70075` + Plugin Portal, tag `v0.0.18`) — sert l'adoption `asciidoc-kernel` (HF-ASCIIDOC-KERNEL 4/4). DAG MEMPHIS catalogue `0.0.177`.
+:epic_suivant: `GBL-002` (distribution) et `HF-YOUTUBE-PUBLISH` (upload réel).
 _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
 
 == Session 067 (TERMINÉE) — HF-AK-1 : reader derrière un port
@@ -33,12 +33,19 @@ _note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
   `doc/ASCIIDOC_ENGINE.adoc` documente la sélection. Rapport
   `.agents/sessions/068-hf-ak-2-4-full-adoption.adoc`.
 
-== Mission Session 069
+== Session 069 (TERMINÉE) — release `0.0.18`
 
-. **Release `hyperframes-plugin 0.0.18`** : MEMPHIS déclare
-   `asciidoc-kernel 0.1.0` + `hyperframes 0.0.18`, bump/tag, vérifier POM/JAR
-   (noyau `0.1.0` au POM).
-. Puis `GBL-002` (distribution) et `HF-YOUTUBE-PUBLISH` (upload réel).
+* DAG : MEMPHIS catalogue `0.0.177` (`asciidoc-kernel 0.1.0` + `hyperframes 0.0.18`)
+  → re-pin `ws`/BOM `0.0.177` + toml `0.0.18` (build 0.0.18 == publié).
+* Publication Central (bundle `ebb70075`) + Portal (`publishPlugins`), tag
+  `v0.0.18`. `HyperframesPluginPublicationTest` 3/3. Rapport
+  `.agents/sessions/069-release-0.0.18.adoc`.
+
+== Mission Session 070
+
+. `GBL-002` (distribution) : TikTok (adaptateur N2 sur `HttpTransport`),
+   calendrier, analytics.
+. `HF-YOUTUBE-PUBLISH` : upload réel (YouTube gelé jusqu'ici).
 
 == Session 064 (TERMINÉE) — dette N1 musique résorbée
 

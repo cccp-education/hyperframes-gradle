@@ -1,0 +1,41 @@
+= Session 069 — release `hyperframes-plugin 0.0.18` (adoption asciidoc-kernel servie)
+
+:date: 2026-12-11
+:borough: Watts
+:epic: HF-ASCIIDOC-KERNEL (release)
+:statut: ✅ release Central + Portal, tag `v0.0.18`
+
+== Mission
+
+Servir l'adoption `asciidoc-kernel` (HF-ASCIIDOC-KERNEL, S-067/S-068) dans un
+artefact publié : `0.0.17` ne contient pas le reader port. Ordre DAG N0 → N1 → N2.
+
+== Chaîne DAG
+
+1. **MEMPHIS** `workspace-bom`/`workspace-catalog **0.0.177**` : déclare
+   `asciidoc-kernel 0.1.0` + `hyperframes-plugin 0.0.18` (bundle `9cad6efb`,
+   propagation repo1 200).
+2. **hyperframes** : catalogue `ws` re-pinné `0.0.140 → 0.0.177` (settings +
+   plateforme BOM), toml local `hyperframes = 0.0.18` (version dérivée du
+   catalogue → build 0.0.18 == version publiée). `HyperframesPluginPublicationTest`
+   3/3 (version + BOM pin).
+3. **Publication** : `0.0.18` sur Maven Central (nmcp `AUTOMATIC`, bundle
+   `ebb70075-8c68-46a7-a081-c8459ca56c7c`) **et** Gradle Plugin Portal
+   (`publishPlugins`, `verifyPluginCompatibility` OK). Tag annoté `v0.0.18`,
+   push `main` + tag.
+
+== Contenu 0.0.18 (depuis 0.0.17)
+
+* HF-AK-1 : port `hyperframes.reader.AsciiDocReader`, sélection
+  `asciidoctorj`/`asciidoc-kmp` (`-Pasciidoc.engine=kmp`).
+* HF-AK-2 : `HyperframesSource`/`HyperframesSourceExtractor` (modèle neutre),
+  `HyperframesHtmlProcessor.withSource` byte-identique.
+* HF-AK-3 : parité 5 decks × 2 moteurs (`PlainTitles`), TestKit KMP.
+* HF-AK-4 : `doc/ASCIIDOC_ENGINE.adoc`.
+
+== Gates
+
+* Compiles 3 source sets VERTS ; `HyperframesPluginPublicationTest` 3/3.
+* Publication Central (bundle `ebb70075`) + Portal OK.
+* Propagation repo1 à vérifier (POM/JAR/marker 0.0.18) ; code identique à un run
+  CI vert (seuls pins/version/docs changent) — preuve CI du commit poussé.

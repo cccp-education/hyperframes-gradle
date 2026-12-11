@@ -31,9 +31,9 @@ val centralChannel = providers.gradleProperty("channel").getOrElse("central") ==
 dependencies {
     // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.140"))
+        implementation(platform("education.cccp:workspace-bom:0.0.177"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.140"))
+        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.177"))
     }
 
     implementation(kotlin("stdlib-jdk8"))

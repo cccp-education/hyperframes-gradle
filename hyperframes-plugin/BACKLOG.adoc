@@ -63,6 +63,15 @@ la référence. `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-li
   l'extracteur) ; `doc/ASCIIDOC_ENGINE.adoc` documente la sélection.
 * Rapport `.agents/sessions/068-hf-ak-2-4-full-adoption.adoc`.
 
+== ✅ Session 069 — release `0.0.18` (Maven Central + Plugin Portal)
+
+* DAG N0→N2 : MEMPHIS catalogue `0.0.177` (`asciidoc-kernel 0.1.0` +
+  `hyperframes-plugin 0.0.18`, bundle `9cad6efb`) → hyperframes re-pin
+  `catalogue/BOM 0.0.177` + toml `0.0.18` → Central bundle `ebb70075` +
+  Portal `publishPlugins`, tag `v0.0.18`.
+* Contenu : HF-ASCIIDOC-KERNEL 4/4 US (HF-AK-1→4).
+* Rapport `.agents/sessions/069-release-0.0.18.adoc`.
+
 '''
 == ✅ Session 060 — CNV-17 (JitPack canal unique)
 

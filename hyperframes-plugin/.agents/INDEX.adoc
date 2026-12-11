@@ -1,6 +1,7 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-11 — Session 069 — **release `0.0.18`** ✅ : adoption `asciidoc-kernel` servie (Central bundle `ebb70075` + Plugin Portal, tag `v0.0.18`) ; DAG MEMPHIS catalogue `0.0.177` (`asciidoc-kernel 0.1.0` + `hyperframes 0.0.18`). Rapport `.agents/sessions/069-release-0.0.18.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 068 — **HF-ASCIIDOC-KERNEL TERMINÉ 4/4 (8 pts)** : `HyperframesSource` extrait du modèle neutre (scènes/notes/sound/background), `withSource` byte-identique (parité), `PlainTitles` (entités AsciidoctorJ), **5 decks réels × 2 moteurs** égaux, TestKit `-Pasciidoc.engine=kmp` vert, `doc/ASCIIDOC_ENGINE.adoc`. Reste release `0.0.18`. Rapport `.agents/sessions/068-hf-ak-2-4-full-adoption.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 067 — **HF-AK-1 ✅** : port `hyperframes.reader.AsciiDocReader` sur le N1 `asciidoc-kernel`, défaut `asciidoctorj`, opt-in `asciidoc-kmp` (`-Pasciidoc.engine=kmp`) ; scènes de speaker notes lues depuis le modèle neutre ; N1 `0.1.0` publié Central (bundle `faacb4ce`) ; compiles 3 source sets VERT + test ciblé 7/7. Reste HF-AK-2→4. Rapport `.agents/sessions/067-hf-ak-1-asciidoc-reader.adoc`.
  _Derniere mise a jour_ : 2026-11-18 — Session 064 — **adoption `video-kernel 0.9.2`** ✅ (dette N1 `video.kernel.music`) : `hyperframes.sound.MusicModel.kt` supprimé, imports `video.kernel.music.*` dans 10 fichiers prod + 8 fichiers de test ; `MusicLibraryManifestLoader` (Jackson) et `MusicAssetPlanner` restent N2. `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin` + `ktlintCheck` VERTS ; CI `Test` verte `44221128987`. Adoption non servie (artefact `0.0.16`) → release `0.0.17`. Rapport `.agents/sessions/064-video-kernel-adoption.adoc`.
@@ -27,8 +28,8 @@ _DAG_ : N2 — Plugin Gradle de transformation documentaire AsciiDoc → vidéo 
 _Dépendance N2_ : codex-gradle (compileOnly, AsciidoctorJ partagé)
 _Bridge externe_ : HyperFrames CLI via le noyau `VideoEngine` (`node <cliScript> render <dir> --output <mp4>`)
 
-_Dernière session terminée_ : 068 — HF-AK-2→4 : source neutre, parité 5 decks × 2 moteurs, documentation ; **EPIC HF-ASCIIDOC-KERNEL TERMINÉ**.
-_Prochaine session_ : 069 — release `hyperframes-plugin 0.0.18` (catalogue MEMPHIS déclare `asciidoc-kernel 0.1.0` + `0.0.18`), puis `GBL-002`. `HF-YOUTUBE-PUBLISH` reste gelé.
+_Dernière session terminée_ : 069 — release `hyperframes-plugin 0.0.18` (Central + Portal, tag `v0.0.18`), adoption `asciidoc-kernel` servie.
+_Prochaine session_ : 070 — `GBL-002` (distribution TikTok/calendrier/analytics) et `HF-YOUTUBE-PUBLISH` (upload réel).
 _Version publiée_ : **0.0.16** (JitPack, tag `v0.0.16`). Catalogue `ws` ← JitPack `workspace-catalog:0.0.136` ; plateforme BOM **`0.0.136`** (JitPack) ; noyau **`video-kernel-gradle:v0.9.1`** (JitPack).
 
 '''

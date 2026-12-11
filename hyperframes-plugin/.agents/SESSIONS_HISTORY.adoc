@@ -963,4 +963,13 @@ réels** × 2 moteurs ; TestKit `-Pasciidoc.engine=kmp` vert ;
 `doc/ASCIIDOC_ENGINE.adoc`. **EPIC HF-ASCIIDOC-KERNEL TERMINÉ 8/8.** Rapport
 `.agents/sessions/068-hf-ak-2-4-full-adoption.adoc`.
 
+== Session 069 — release `hyperframes-plugin 0.0.18` (2026-12-11)
+
+DAG N0→N2 : MEMPHIS catalogue `0.0.177` (`asciidoc-kernel 0.1.0` +
+`hyperframes-plugin 0.0.18`, bundle `9cad6efb`) → hyperframes re-pin
+`catalogue/BOM 0.0.177` + toml `0.0.18` → Maven Central (bundle `ebb70075`) +
+Plugin Portal (`publishPlugins`), tag `v0.0.18`. L'adoption
+`asciidoc-kernel` (HF-ASCIIDOC-KERNEL 4/4) est servie. Rapport
+`.agents/sessions/069-release-0.0.18.adoc`.
+
 '''
