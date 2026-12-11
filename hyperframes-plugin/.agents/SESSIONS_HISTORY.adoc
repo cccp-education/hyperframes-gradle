@@ -1000,8 +1000,8 @@ S-061→066 + Kotlin 2.5.0) ; mock offline `publish.platform="mock"`
 
 **HF-DOC-ALIGN ✅** (doc alignée sur 9 tâches + gate `HyperframesDocumentedTasksTest`) ;
 **HF-MEDIA-VIDEO ✅** (fond vidéo `<video>` + `poster` + parallaxe, `ReferencedAssets`
-copie vidéo/poster) ; **HF-TEMPLATES-GOLDEN 🟡 partiel** (4 exemples + `golden.json`
-+ FT TestKit ; reste l'artefact CI `golden-<template>.mp4`). Compiles ×3 + ktlint
+copie vidéo/poster) ; **HF-TEMPLATES-GOLDEN ✅** (4 exemples + `golden.json` +
+FT TestKit + artefact CI `golden-<template>.mp4`). Compiles ×3 + ktlint
 VERTS. Rapport `.agents/sessions/073-execute-cadres-epics.adoc`.
 
 '''

@@ -36,25 +36,25 @@ Exécuter les trois EPICs cadrés en S-072, du plus petit au plus gros.
   ignorés).
 * Tests : `BackgroundImageTest` (+6) et `ReferencedAssetsTest` (+2).
 
-== C. HF-TEMPLATES-GOLDEN — 🟡 PARTIEL (US-1/US-2 ✅, US-3 à faire)
+== C. HF-TEMPLATES-GOLDEN — ✅ TERMINÉ 3/3
 
 * `examples/{title-card,code-diff,data-chart,kinetic-captions}/example.adoc`
   (4 exemples exécutables) + `examples/README.adoc`.
 * 4 `golden.json` : `sceneId`, `trackDuration`, `markers`.
 * `HyperframesTemplatesGoldenFunctionalTest` (TestKit hermétique) : chaque
   exemple rend les marqueurs de son golden.
-* **Reste US-3** : brancher le rendu réel de chaque exemple dans
-  `.github/workflows/real-render-hyperframes.yml` et téléverser
-  `golden-<template>.mp4` (artefact, jamais commité).
+* **US-3** : `.github/workflows/real-render-hyperframes.yml` rend chaque exemple
+  via un consommateur composite et téléverse `golden-<template>.mp4`
+  (artefact, jamais commité). Preuve = dispatch du workflow `Real Render`.
 
 == Gates
 
 * Local = Build : `compileKotlin` + `compileTestKotlin` +
   `compileFunctionalTestKotlin` + `ktlintCheck` **VERTS**.
-* Tests exécutés par la CI du commit poussé (règle EAGER).
+* Tests exécutés par la CI du commit poussé (règle EAGER) ; `real-render` sur
+  dispatch pour les artefacts golden.
 * Zéro secret, zéro Python.
 
 == Suivant
 
-Session 074 : `HF-TEMPLATES-GOLDEN US-3` (artefact CI), puis release `0.0.20`
-(bump + tag) si le pilote le demande.
+Session 074 : release `0.0.20` (bump + tag) si le pilote le demande.

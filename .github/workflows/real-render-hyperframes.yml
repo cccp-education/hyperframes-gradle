@@ -101,10 +101,55 @@ jobs:
             exit 1
           }
 
+      # HF-TEMPLATES-GOLDEN US-3 — render the four executable examples and
+      # upload the reference MP4s as artifacts (never committed: binary weight).
+      # A composite consumer applies the plugin against each `examples/<t>/example.adoc`.
+      - name: Render template examples (golden artifacts)
+        working-directory: hyperframes-plugin
+        env:
+          HF_HYPERFRAMES_CLI: ${{ github.workspace }}/hyperframes-plugin/node_modules/.bin/hyperframes
+        run: |
+          set -euo pipefail
+          GOLDEN="$PWD/build/golden"
+          rm -rf "$GOLDEN" build/golden-consumer
+          mkdir -p "$GOLDEN"
+          for T in title-card code-diff data-chart kinetic-captions; do
+            P="$PWD/build/golden-consumer/$T"
+            mkdir -p "$P/src/docs"
+            cp "examples/$T/example.adoc" "$P/src/docs/index.adoc"
+            cat > "$P/settings.gradle.kts" <<EOF
+          pluginManagement {
+              includeBuild("$PWD")
+              repositories { gradlePluginPortal(); mavenCentral() }
+          }
+          dependencyResolutionManagement { repositories { mavenCentral() } }
+          rootProject.name = "golden-$T"
+          EOF
+            cat > "$P/build.gradle.kts" <<EOF
+          plugins { id("education.cccp.hyperframes") }
+          hyperframes {
+              inputDir.set(layout.projectDirectory.dir("src/docs"))
+              outputDir.set(layout.buildDirectory.dir("hyperframes"))
+              outputName.set("golden-$T")
+              cliScript.set(System.getenv("HF_HYPERFRAMES_CLI") ?: "")
+          }
+          EOF
+            "$PWD/gradlew" -p "$P" --no-daemon generateHyperframesHtml renderHyperframes
+            cp "$P/build/hyperframes/golden-$T.mp4" "$GOLDEN/golden-$T.mp4"
+          done
+
       - name: Upload rendered MP4
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: real-render-mp4
           path: hyperframes-plugin/build/real-render/*.mp4
+          if-no-files-found: warn
+
+      - name: Upload golden template MP4s
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: golden-templates
+          path: hyperframes-plugin/build/golden/*.mp4
           if-no-files-found: warn

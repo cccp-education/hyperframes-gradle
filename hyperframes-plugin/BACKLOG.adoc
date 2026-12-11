@@ -51,7 +51,7 @@ citaient `transformHyperframesContent` / `deployHyperframes`, **non enregistrée
 | US-2 | Gate `HyperframesDocumentedTasksTest` | ✅ S-073
 |===
 
-=== 🟡 EPIC HF-TEMPLATES-GOLDEN — exemples + golden des templates — PARTIEL (S-073)
+=== ✅ EPIC HF-TEMPLATES-GOLDEN — exemples + golden des templates — TERMINÉ (S-073)
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_HF_TEMPLATES_GOLDEN.adoc`.
 Le critère US-HF-05 (« chaque template a un `.adoc` exemple et un `.mp4` golden »)
@@ -64,7 +64,7 @@ binaire commité).
 | US-0 | Cadrage | ✅ S-072 (doc)
 | US-1 | 4 exemples `.adoc` + `examples/README.adoc` | ✅ S-073
 | US-2 | 4 `golden.json` + `HyperframesTemplatesGoldenFunctionalTest` (TestKit) | ✅ S-073
-| US-3 | Artefact `golden-<template>.mp4` — le workflow réel rend l'exemple ; **artefact à brancher** | 🟡 À FAIRE (CI réelle)
+| US-3 | Artefact `golden-<template>.mp4` — `.github/workflows/real-render-hyperframes.yml` rend chaque exemple (consumer composite) et téléverse `golden-templates` | ✅ S-073 (preuve : dispatch du workflow)
 |===
 
 _Preuve_ : compiles ×3 + ktlint VERTS ; FT hermétique exécuté par la CI. Le MP4

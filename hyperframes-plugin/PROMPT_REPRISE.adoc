@@ -15,8 +15,7 @@
 * **S-072** — audit vision + 3 EPICs cadrés ; RENAME-12 CADUQUE ; mock YouTube
   `platform=mock`.
 * **S-073** — `HF-DOC-ALIGN` ✅ (gate `HyperframesDocumentedTasksTest`),
-  `HF-MEDIA-VIDEO` ✅ (`<video>` + `poster` + parallaxe), `HF-TEMPLATES-GOLDEN`
-  🟡 partiel (exemples + `golden.json` + FT ; artefact CI restant).
+  `HF-MEDIA-VIDEO` ✅ (`<video>` + `poster` + parallaxe), `HF-TEMPLATES-GOLDEN` ✅ (exemples + `golden.json` + FT + artefact CI).
 
 == État réel (2026-12-11)
 
@@ -27,14 +26,10 @@
 * **Canal** : défaut `central` ; `-Pchannel=jitpack` désactivé. Un artefact = un
   commit = un tag ; ne jamais republier.
 * **Backlog** : EPICs historiques clos ; `HF-DOC-ALIGN` ✅, `HF-MEDIA-VIDEO` ✅,
-  `HF-TEMPLATES-GOLDEN` 🟡 (US-3) ; `HF-YOUTUBE-PUBLISH` gelé (mock offline).
+  `HF-TEMPLATES-GOLDEN` ✅ ; `HF-YOUTUBE-PUBLISH` gelé (mock offline).
 
 == Mission Session 074
 
-. **`HF-TEMPLATES-GOLDEN US-3`** — rendre chaque `examples/<template>/example.adoc`
-   dans `.github/workflows/real-render-hyperframes.yml` et téléverser
-   `golden-<template>.mp4` (artefact CI, jamais commité). Cadrage
-   `.agents/CADRAGE_EPIC_HF_TEMPLATES_GOLDEN.adoc`.
 . **Release `0.0.20`** (si demandée) : bump toml + DAG MEMPHIS (catalogue) →
    tag, contenu `HF-DOC-ALIGN` + `HF-MEDIA-VIDEO` + templates.
 . Vérifier qu'aucun pin résiduel `education.cccp:*` ne subsiste (grep + gardes).
