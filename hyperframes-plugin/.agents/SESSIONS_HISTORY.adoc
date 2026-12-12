@@ -1017,3 +1017,13 @@ propagation du BOM N0 (version information missing). Rapport
 == Session 388 — maintenance transverse (2026-12-12)
 
 Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances alignées sur le BOM 0.0.183 ; release `0.0.20` déjà consignée S-074.
+
+== Session 075 — release `hyperframes-plugin 0.0.21` (maintenance, 2026-12-12)
+
+DAG MEMPHIS catalogue/BOM `0.0.185` (Central `4d723cf6`) → hyperframes re-pin +
+toml `0.0.21` → Central bundle `4ee30a8d` + Plugin Portal, tag `v0.0.21`.
+Propagation POM/JAR/marker 200. Maintenance : Gradle 9.9.4, conventions 0.0.29,
+BOM 0.0.185 — zéro changement fonctionnel. Rapport
+`.agents/sessions/075-release-0.0.21.adoc`.
+
+'''

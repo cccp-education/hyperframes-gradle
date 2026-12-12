@@ -1,0 +1,45 @@
+= Session 075 — release `hyperframes-plugin 0.0.21` (maintenance)
+:session: 075
+:date: 2026-12-12
+:type: release (maintenance)
+:statut: TERMINÉE
+
+== Mission
+
+Publier une release de maintenance alignant le build HyperFrames sur la pile
+courante (Gradle 9.9.4, conventions 0.0.29, BOM 0.0.185), sans changement
+fonctionnel.
+
+== DAG N0→N2
+
+* **N0 MEMPHIS** — catalogue/BOM `0.0.184 → 0.0.185` (`hyperframes-plugin 0.0.21`) ;
+  Central bundle **`4d723cf6-0b25-4a82-b152-c2f9796dcbc3`** (AUTOMATIC),
+  propagation POM/catalogue **200**.
+* **N2 hyperframes** — re-pin catalogue/BOM `0.0.185` + toml `0.0.21` ;
+  `version` dérivée = **0.0.21** ; compiles ×3 + `ktlintCheck` VERTS.
+  Commit `9eccc2e`, **tag annoté `v0.0.21`**.
+
+== Publication
+
+* `publishToMavenLocal` VERT.
+* **Maven Central** : bundle **`4ee30a8d-0ede-41d7-8c29-e42f86920bed`** (AUTOMATIC) ;
+  propagation vérifiée POM/JAR/marker **HTTP 200**.
+* **Gradle Plugin Portal** : `publishPlugins` VERT, marker **HTTP 200**.
+
+== Incidents
+
+* Attente de propagation N0 : le BOM `0.0.185` n'est apparu sur Central
+  qu'après ~13 min (404 → 200). La publication N2 a été lancée après
+  propagation, conformément à la leçon S-074.
+
+== Contenu
+
+Maintenance seule : alignement Gradle `9.9.4`, conventions `0.0.29`, BOM
+`0.0.185` (assertj `3.27.7`, deps-versions `0.52.0`, `plantuml-plugin 0.0.23`).
+Fonctionnel inchangé depuis `0.0.20`.
+
+== Preuves
+
+* `git ls-remote --tags origin v0.0.21` → `fd704983…`.
+* Central `hyperframes-plugin 0.0.21` : POM/JAR/marker 200.
+* Portal `education.cccp.hyperframes 0.0.21` : marker 200.

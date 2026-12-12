@@ -1,39 +1,36 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 074 TERMINÉE → 075)
-:session: 075
-:date: 2026-12-11
-:status: PRET — maintenance ; release 0.0.20 publiée
+= PROMPT_REPRISE — HyperFrames Gradle (Session 075 TERMINÉE → 076)
+:session: 076
+:date: 2026-12-12
+:status: PRET — maintenance ; release 0.0.21 publiée
 :borough: Watts
 
 '''
 
-== Sessions 067→074 (TERMINÉES)
+== Sessions 067→075 (TERMINÉES)
 
 * **S-067→068** — HF-ASCIIDOC-KERNEL : `AsciiDocReader`, `HyperframesSource`, 5
   decks × 2 moteurs, `withSource` byte-identique. **EPIC 4/4.**
 * **S-069→070** — releases `0.0.18`/`0.0.19` (`asciidoc-kernel`, garde KMP).
 * **S-071** — HF-SPEAKER-NOTES US-7 (dogfooding FPA, MP4 50 s).
 * **S-072** — audit vision + 3 EPICs cadrés ; RENAME-12 CADUQUE ; mock YouTube.
-* **S-073** — `HF-DOC-ALIGN` ✅, `HF-MEDIA-VIDEO` ✅, `HF-TEMPLATES-GOLDEN` ✅
-  (exemples + golden + artefact CI).
-* **S-074** — release **`0.0.20`** (Central `a550c5fc` + Portal, tag `v0.0.20`),
-  DAG MEMPHIS catalogue/BOM `0.0.181`.
+* **S-073** — `HF-DOC-ALIGN` ✅, `HF-MEDIA-VIDEO` ✅, `HF-TEMPLATES-GOLDEN` ✅.
+* **S-074** — release **`0.0.20`** (Central `a550c5fc` + Portal, tag `v0.0.20`).
+* **S-075** — release **`0.0.21`** (maintenance : Central `4ee30a8d` + Portal,
+  tag `v0.0.21`) ; DAG MEMPHIS catalogue/BOM `0.0.185`, Gradle 9.9.4,
+  conventions 0.0.29 — zéro changement fonctionnel.
 
-== État réel (2026-12-11)
+== État réel (2026-12-12)
 
-* **Version** : `0.0.20` (Central + Portal, tag `v0.0.20`).
-* **Catalogue `ws`** : `workspace-catalog:0.0.181` (Central) ; BOM `0.0.181`.
-* **Conventions** : `education.cccp.build.*` `0.0.28` (Kotlin 2.5.0).
+* **Version** : `0.0.21` (Central + Portal, tag `v0.0.21`).
+* **Catalogue `ws`** : `workspace-catalog:0.0.185` (Central) ; BOM `0.0.185`.
+* **Conventions** : `education.cccp.build.*` `0.0.29` (Kotlin 2.5.0, Gradle 9.9.4).
 * **Noyaux N1** : `asciidoc-kernel 0.1.1`, `video-kernel 0.9.2`.
 * **Canal** : défaut `central` ; `-Pchannel=jitpack` désactivé. Un artefact = un
   commit = un tag ; ne jamais republier.
 * **Backlog** : tous les EPICs cadrés sont clos ; `HF-YOUTUBE-PUBLISH` gelé
   (mock offline `publish.platform="mock"`).
 
-* **Maintenance S-388** : Workspace Gradle `9.9.4` (wrapper), conventions
-  `0.0.29`, dépendances alignées sur le BOM `0.0.183` — aucun changement
-  fonctionnel.
-
-== Mission Session 075
+== Mission Session 076
 
 Maintenance, à la demande du pilote :
 
@@ -60,7 +57,7 @@ Maintenance, à la demande du pilote :
 
 | Backlog / roadmap | `BACKLOG.adoc` · `.agents/INDEX.adoc`
 | Historique | `.agents/SESSIONS_HISTORY.adoc`
-| Rapports S-067→074 | `.agents/sessions/067…074-*.adoc`
+| Rapports S-067→075 | `.agents/sessions/067…075-*.adoc`
 | Exemples templates | `examples/` · `examples/README.adoc`
 | Docs utilisateur | `doc/PILOTAGE_HYPERFRAMES.adoc` · `README.adoc`
 | Noyaux N1 | `../asciidoc-kernel-gradle/` · `../video-kernel-gradle/`
