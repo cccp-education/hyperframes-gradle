@@ -1,0 +1,150 @@
+= CADRAGE — EPIC HF-ASCIIDOC-TEXT-CONTRACT (Watts / hyperframes-gradle)
+:session: 076
+:date: 2026-12-12
+:statut: 🟡 CADRAGE — US-0
+:toc:
+
+== Objectif
+
+Définir et verrouiller le **contrat de texte du modèle neutre** `asciidoc-kernel`,
+puis aligner les **deux moteurs** (`asciidoctorj` référence, `asciidoc-kmp` opt-in)
+sur ce contrat — sans perdre la possibilité d'en garder deux.
+
+But : remplacer les **heuristiques lossy** introduites par le PR
+`cccp-education/asciidoc-kernel-gradle#1` (table `SMART_CHARACTERS`, `mapTitle`,
+`sourceLike`) par une **projection source exacte** fournie par le moteur lui-même
+(`ParseResult.sourceText`), de sorte que `plainText()` du modèle neutre soit
+**identique entre les deux moteurs** pour un même source.
+
+_Origine_ : code review du PR de Michal Harakal (asciidoc-kmp 0.2.0) — session 076.
+L'auteur de la lib a publié le préprocesseur ligne-à-ligne et la capacité de
+re-lire le texte source brut (`sourceText`), ce qui rend l'inverse manuel inutile.
+
+== Constats (audit PR #1 + sources asciidoc-kmp 0.2.0)
+
+=== C1 — Le PR est bloquant en l'état
+
+. `AsciidocKmpEngine.kt:380` — `InlineText` du kernel expose `.text`, pas `.value`
+  (`InlineText(sourceLike(it.value))` ne compile pas). Correctif : `it.text`.
+. `ktlintCheck` rouge (2 violations `main` : `mapBlocks`/`mapTitle`/`sourceLike` ;
+  1 violation dans `AsciidocKmpPreprocessorTest.kt:52`). `ktlintFormat` corrige.
+
+=== C2 — Le problème de fond : pas de contrat de texte, projection ad-hoc
+
+Le modèle neutre expose du texte « source-like » mais la règle n'est écrite nulle
+part, et chaque moteur fait sa propre cuisine :
+
+. **AsciidoctorJ** — les titres subissent la substitution `quotes` + le rendu inline
+  (`node.title` → `&#8217;`, `<strong>…</strong>`), puis `plainTitle` **décode** les
+  entités (table `SMART_ENTITIES`) pour revenir à des caractères source. Les
+  paragraphes (`node.lines`) restent **bruts**.
+. **asciidoc-kmp** — le parser applique les remplacements typographiques à **tout**
+  le texte inline (`'` entre lettres → U+2019, `--` → U+2014, `…`, `©`, `→`, etc.).
+  Le PR inverse ces remplacements via une table `SMART_CHARACTERS`.
+
+=== C3 — Pourquoi l'inverse par table est lossy
+
+La table `SMART_CHARACTERS` mappe aussi des caractères **littéraux** du source
+(U+201C/U+201D → `"`, U+2013 → `-`, U+2014 → `--`) qu'AsciidoctorJ **préserve**.
+Conséquence : sur le corpus réel, `=== Le pattern “QQOQCP”` devient `"QQOQCP"` côté
+KMP → drift du modèle neutre, invisible de `RealDeckReadParityTest` (qui ne compare
+que les scènes `==` et les notes).
+
+=== C4 — Trois défauts dérivés
+
+. **Non récursif** : `mapTitle` ne réécrit que les `InlineText` de premier niveau ;
+  une apostrophe dans un `InlineSpan` (`*d'application*`) reste U+2019.
+. **Divergence paragraphes** : KMP substitue les paragraphes, AsciidoctorJ les laisse
+  bruts → latent pour `roleText` (music/sfx/background) et tout futur consommateur.
+. **Vestiges** : `ConditionalBlock` (branche devenue inatteignable), `IncludeBlock`
+  (URL uniquement), paramètre `depth` de `mapBlocks` vestigial.
+
+=== C5 — Ce que asciidoc-kmp 0.2.0 fournit déjà (vérifié dans les sources)
+
+. `ParseResult.sourceText(location)` / `sourceText(inlines)` — le **texte source
+  exact** couvert par une location, avant toute substitution (`SourceLines.text`).
+. `ParseResult.sources` est **toujours** peuplé quand on parse via
+  `parse(source, ParseOptions(...))` (le préprocesseur tourne toujours).
+. Chaque `AsgInlineText` porte une `location` (span source exact), y compris dans un
+  fichier inclus (`Position.file`).
+
+== Décisions
+
+. **D1 — Contrat « author text ».** Le texte du modèle neutre (nœuds
+  `InlineText.text`) est le **texte d'auteur** : les caractères exacts du fichier
+  source, **sans substitution typographique** (`quotes`/`replacements`) et **sans
+  résolution d'attribut** (`{attr}` reste `{attr}`). La résolution est le rôle du
+  _renderer_, pas du _reader_ (mission « lecture + provenance », cf. HF-AK-1).
+. **D2 — Une seam par adaptateur, même contrat.** KMP : au niveau de la **feuille**
+  `AsgInlineText` dans `mapInlines`, projeter
+  `InlineText(parsed.sourceText(inline.location) ?: inline.value)`. AsciidoctorJ :
+  `plainTitle` existant est déjà « author text » pour le set typographique ;
+  la résolution d'attribut restante est couverte par le fallback D3 si la porte
+  de parité la signale.
+. **D3 — Supprimer l'heuristique.** Retirer `SMART_CHARACTERS` / `sourceLike` /
+  `mapTitle` côté KMP. `mapInlines` redevient le **seul** point de projection → règle
+  d'un coup la non-récursivité (C4.1) et la divergence paragraphes (C4.2).
+. **D4 — Porte de parité.** Un **fixture de contrat** (apostrophe `d'application`,
+  `*bold*`, guillemets littéraux `“”`, `{attr}` non résolu, include) + étendre
+  `RealDeckReadParityTest`/`AsciiDocEngineContractTest` à comparer `plainText()` des
+  **titres ET des paragraphes** des deux moteurs. C'est la preuve exécutable du
+  contrat (pas une assertion « à l'œil »).
+. **D5 — Fallback source exact côté AsciidoctorJ (conditionnel).** Si D4 révèle un
+  drift sur les attributs (`{attr}`), récupérer le titre brut depuis la **ligne
+  source** (`node.sourceLocation` + `source.text`, sourcemap déjà activé) au lieu de
+  décoder `node.title`. Petit helper testable, documenté comme le seul chemin de
+  récupération source.
+. **D6 — Nettoyage.** Supprimer les branches mortes (C4.3) + un test qui **prouve**
+  qu'aucun `IncludeBlock`/`ConditionalBlock` ne subsiste après le préprocesseur 0.2.0.
+. **D7 — Garde consommateur.** Après adoption `0.2.0`, supprimer
+  `KmpPreprocessorGuard` et les mentions « 0.1.5 lacks the preprocessor » dans
+  `AsciiDocReaders.select()`/`AsciiDocReader` (fallback `asciidoctorj` devenu inutile).
+
+== Pourquoi ça garde les deux moteurs
+
+Le contrat est **neutre au moteur** : il porte sur la projection du texte, pas sur la
+structure. AsciidoctorJ reste la référence de **rendu** (HTML/PDF/EPUB) et l'opt-in
+`asciidoc-kmp` reste le **reader** alternatif. Les deux projettent vers le même
+« author text » ; la structure inline (spans/refs/macros) peut légitimement différer
+(asymétrie documentée) — le consommateur (hyperframes) ne consomme que `plainText()`
+des titres + le texte des blocs à rôle.
+
+== Roadmap — EPIC HF-ASCIIDOC-TEXT-CONTRACT (cross-borough kernel N1 + hyperframes N2)
+
+[cols="1,3,1,1", options="header"]
+|===
+| US | Livrable | Statut | Effort
+| US-0 | Cadrage (ce document) + backlog/prompt-reprise | ✅ S-076 | —
+| US-1 | **kernel** — corriger le PR (`it.text` + ktlint), projeter `sourceText` au niveau feuille dans `mapInlines`, supprimer `SMART_CHARACTERS`/`sourceLike`/`mapTitle` | 🟡 À FAIRE | S
+| US-2 | **kernel** — fixture de contrat + étendre `AsciiDocEngineContractTest` (titres **et** paragraphes, guillemets littéraux, `{attr}`), nettoyage D6 (branches mortes + garde « zéro Include/ConditionalBlock ») | 🟡 À FAIRE | M
+| US-3 | **release** — kernel `0.1.2` (DAG kernel → MEMPHIS catalogue/BOM → hyperframes bump), retrait `KmpPreprocessorGuard` + KDoc stale (D7) | 🟡 À FAIRE | M
+| US-4 | **hyperframes** — étendre `RealDeckReadParityTest` aux paragraphes, `doc/ASCIIDOC_ENGINE.adoc` (contrat author-text + décision attributs non résolus), dogfooding 5 decks × 2 moteurs | 🟡 À FAIRE | M
+|===
+
+_Pré-requis US-1_ : PR #1 draft → vert CI (compile + ktlint) avant merge.
+
+== Risques
+
+* `sourceText` retourne `null` si une location est absente → repli `inline.value`
+  (comportement courant). Locations toujours présentes en 0.2.0 (C5).
+* Comportement changeant : KMP renvoie désormais des caractères source (plus de U+2019)
+  → tout consommateur qui attendait du texte typographié change. Hyperframes n'en
+  consomme aucun (titres/roles = `plainText`), vérifié par D4.
+* Résolution d'attribut côté AsciidoctorJ (titres) → couvert par D4/D5.
+* `Position.file` en liste → `lastOrNull()` = fichier le plus profond (déjà le cas).
+
+== Hors scope
+
+* Le rendu (substitutions `quotes`/`replacements`) : le renderer reste AsciidoctorJ,
+  inchangé.
+* La parité de **structure** inline (spans/refs/macros) entre moteurs.
+* Le contenu upstream d'asciidoc-kmp (déjà publié en 0.2.0).
+
+== Traçabilité
+
+* PR : `cccp-education/asciidoc-kernel-gradle#1` (Michal Harakal), asciidoc-kmp `0.2.0`.
+* Issue amont : `cccp-education/hyperframes-gradle#1`.
+* Fichiers : `asciidoc-kernel-plugin/src/main/kotlin/asciidoc/kernel/engine/AsciidocKmpEngine.kt`,
+  `AsciidoctorJEngine.kt` ; `hyperframes-plugin/src/main/kotlin/hyperframes/reader/*`,
+  `src/test/kotlin/hyperframes/reader/RealDeckReadParityTest.kt`.
+* Côté kernel : `asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.

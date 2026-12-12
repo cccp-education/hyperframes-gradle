@@ -188,15 +188,7 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
             val sourceText = sourceFile.readText()
             // Reuse the renderer's AsciidoctorJ instance for the reference
             // reader: a second JRuby runtime doubles the TestKit daemon memory.
-            val selection = AsciiDocReaders.select(sourceText, asciidocEngine.get())
-            if (selection.isFallback) {
-                logger.warn(
-                    "HF-AK: {} — reading with '{}' instead of '{}'",
-                    selection.fallbackReason,
-                    selection.engineId,
-                    selection.requestedId,
-                )
-            }
+            val selection = AsciiDocReaders.select(asciidocEngine.get())
             val reader = AsciiDocReaders.create(selection.engineId, asciidoctor)
             val readResult =
                 reader.read(

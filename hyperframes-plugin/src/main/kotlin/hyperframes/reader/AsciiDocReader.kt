@@ -59,50 +59,32 @@ object AsciiDocReaders {
     /** Reference engine — the workspace default. */
     const val DEFAULT_ENGINE_ID: String = "asciidoctorj"
 
-    /** Opt-in engine (`-Pasciidoc.engine=kmp`); its preprocessor is not released yet. */
+    /** Opt-in engine (`-Pasciidoc.engine=kmp`). */
     const val KMP_ENGINE_ID: String = "asciidoc-kmp"
 
     /** Engine ids accepted by [create], in canonical form. */
     fun availableEngineIds(): Set<String> = setOf(DEFAULT_ENGINE_ID, KMP_ENGINE_ID)
 
     /**
-     * The effective engine for [source], after the opt-in KMP preprocessor guard.
+     * The effective engine for a request.
      *
      * @property requestedId the caller/CLI selection, canonicalised.
-     * @property engineId    the engine actually used.
-     * @property fallbackReason non-null when the request was degraded.
+     * @property engineId    the engine that will be used (equal to [requestedId]).
      */
     data class EngineSelection(
         val requestedId: String,
         val engineId: String,
-        val fallbackReason: String? = null,
-    ) {
-        val isFallback: Boolean get() = fallbackReason != null
-    }
+    )
 
     /**
-     * Resolves the effective reader engine for [source].
+     * Resolves the effective reader engine for a request.
      *
-     * `asciidoc-kmp` is only used when the source does not rely on the
-     * line-based preprocessor (`leveloffset`, tag selection, conditionals):
-     * otherwise the reader falls back to the AsciidoctorJ reference so the
-     * neutral model cannot silently drift from the rendered HTML.
+     * `asciidoc-kmp 0.2.0` ships the line-based preprocessor, so an explicit KMP
+     * request is honoured directly (no fallback). The default remains the
+     * AsciidoctorJ reference.
      */
-    fun select(
-        source: String,
-        requestedEngineId: String?,
-    ): EngineSelection {
+    fun select(requestedEngineId: String?): EngineSelection {
         val requested = canonical(requestedEngineId)
-        if (requested == KMP_ENGINE_ID) {
-            val reasons = KmpPreprocessorGuard.unsupportedConstructs(source)
-            if (reasons.isNotEmpty()) {
-                return EngineSelection(
-                    requestedId = requested,
-                    engineId = DEFAULT_ENGINE_ID,
-                    fallbackReason = "asciidoc-kmp 0.1.5 lacks the preprocessor (${reasons.joinToString("; ")})",
-                )
-            }
-        }
         return EngineSelection(requestedId = requested, engineId = requested)
     }
 

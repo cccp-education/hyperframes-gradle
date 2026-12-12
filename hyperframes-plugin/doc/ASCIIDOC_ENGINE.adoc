@@ -22,13 +22,13 @@ semantics are unchanged).
 An unknown engine id is **rejected explicitly** by the N1 resolver — never
 silently degraded.
 
-== KMP preprocessor guard
+== Preprocessor
 
-`asciidoc-kmp 0.1.5` does not publish the line-based preprocessor. If a source
-relies on `include::[…leveloffset/tags/lines…]` or on conditional directives
-(`ifdef`/`ifndef`/`ifeval`/`endif`), the reader **falls back to
-`asciidoctorj`** for that build (a warning is logged) so the neutral model can
-never drift from the rendered HTML. A plain `include::path[]` stays on KMP.
+`asciidoc-kmp 0.2.0` publishes the line-based preprocessor: `include::` with
+`leveloffset`, `tag`/`tags`, `lines`, `indent` and `opts=optional`, and the
+conditional directives `ifdef`/`ifndef`/`ifeval`. An explicit
+`-Pasciidoc.engine=kmp` request is therefore honoured directly — there is no
+fallback to `asciidoctorj`.
 
 [source,shell]
 ----
@@ -52,21 +52,22 @@ historical HTML parsing is preserved byte-for-byte
 
 == Parity guarantee
 
-`AsciidoctorJ` applies the AsciiDoc `quotes` substitution to titles (a straight
-`'` becomes `&#8217;`); `asciidoc-kmp` keeps the source characters. This is a
-documented inline-text difference of the N1 contract. HyperFrames canonicalises
-the model title back to source-like plain text (`PlainTitles`) so the
-speaker-note mapping and the real-deck parity hold across both engines:
+The neutral model exposes **author text**: the characters the author wrote,
+before any typographic/quote substitution (no `&#8217;`, no smart punctuation).
+Both engines project to it — `AsciidoctorJEngine` decodes its substitution
+entities back, `AsciidocKmpEngine` reads the parser's own source map
+(`ParseResult.sourceText`). The guarantee is executable:
 
 * `RealDeckReadParityTest` — the five real workspace decks yield the same
-  `HyperframesSource` (scenes, notes, sound, background) on both engines
-  (skip-guarded on an isolated CI checkout);
+  `HyperframesSource` (scenes, notes, sound, background) **and** the same
+  paragraph text on both engines (skip-guarded on an isolated CI checkout);
 * `HyperframesSourceExtractorTest` — fixture × two engines;
 * `HyperframesPluginTest` — TestKit build with `-Pasciidoc.engine=kmp`.
 
 == Known limits (`asciidoc-kmp`)
 
-`asciidoc-kmp 0.1.5` does not publish the line-based preprocessor yet
-(`leveloffset`, tags, conditionals). The adapter resolves `include::` by
-parse/splice. AsciidoctorJ stays the reference until the upstream release
-(N1 US-8).
+`asciidoc-kmp 0.2.0` resolves includes and conditionals through its own
+preprocessor. The reader does **not** resolve attributes in text (`{attr}` stays
+`{attr}` — attribute resolution is the renderer's concern). AsciidoctorJ stays
+the reference for rendering (HTML/PDF/EPUB); `asciidoc-kmp` is the opt-in
+reader.
