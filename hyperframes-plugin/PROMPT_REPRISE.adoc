@@ -29,6 +29,10 @@
 * **Backlog** : tous les EPICs cadrés sont clos ; `HF-YOUTUBE-PUBLISH` gelé
   (mock offline `publish.platform="mock"`).
 
+* **Maintenance S-388** : Workspace Gradle `9.9.4` (wrapper), conventions
+  `0.0.29`, dépendances alignées sur le BOM `0.0.183` — aucun changement
+  fonctionnel.
+
 == Mission Session 075
 
 Maintenance, à la demande du pilote :

@@ -1,6 +1,7 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-12 — Maintenance S-388 — **Workspace Gradle 9.9.4** (wrapper) + conventions `0.0.29` + dépendances alignées sur le BOM `0.0.183` (aucun changement fonctionnel).
  _Derniere mise a jour_ : 2026-12-11 — Session 074 — **release `0.0.20`** ✅ (Central bundle `a550c5fc` + Portal, tag `v0.0.20`) : DAG MEMPHIS catalogue/BOM `0.0.181` (`e3346aa7`), propagation POM/JAR/marker 200. Contenu S-073 (`HF-DOC-ALIGN`, `HF-MEDIA-VIDEO`, `HF-TEMPLATES-GOLDEN`) + mock YouTube. Rapport `.agents/sessions/074-release-0.0.20.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 073 — **exécution des EPICs cadrés** : `HF-DOC-ALIGN` ✅ (gate `HyperframesDocumentedTasksTest`), `HF-MEDIA-VIDEO` ✅ (fond vidéo `<video>` + `poster` + parallaxe), `HF-TEMPLATES-GOLDEN` ✅ (4 exemples + `golden.json` + FT + artefact CI). Compiles ×3 + ktlint VERTS. Rapport `.agents/sessions/073-execute-cadres-epics.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 072 — **audit vision + 3 EPICs cadrés** ✅ (`HF-MEDIA-VIDEO`, `HF-DOC-ALIGN`, `HF-TEMPLATES-GOLDEN`) + **RENAME-12 CADUQUE** + drift `MUSIQUE_ET_SON` corrigé ; mock YouTube `platform=mock` (`MockVideoPublisher`). Rapport `.agents/sessions/072-vision-audit-cadrage-epics.adoc`.
