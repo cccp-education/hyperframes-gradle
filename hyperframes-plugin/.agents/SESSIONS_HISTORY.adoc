@@ -1013,3 +1013,7 @@ propagation du BOM N0 (version information missing). Rapport
 `.agents/sessions/074-release-0.0.20.adoc`.
 
 '''
+
+== Session 388 — maintenance transverse (2026-12-12)
+
+Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances alignées sur le BOM 0.0.183 ; release `0.0.20` déjà consignée S-074.
