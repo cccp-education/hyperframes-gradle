@@ -3,3 +3,11 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `hyperframes-gradle/hyperframes-plugin/.agents/sessions/066-conventions-adoption.adoc`.
+
+== Session 076 — 2026-12-12 — release 0.0.22 (author text)
+
+* `asciidoc-kernel 0.1.2` (author text via `ParseResult.sourceText`) ; `ws`
+  catalogue/BOM `0.0.186` ; `KmpPreprocessorGuard` supprimé ; `select()` sans
+  fallback ; `RealDeckReadParityTest` compare aussi les paragraphes.
+* Central bundle `1a00c1e6` + Plugin Portal, tag `v0.0.22` ; propagation
+  POM/JAR/marker 200. Rapport `.agents/sessions/076-release-0.0.22-author-text.adoc`.

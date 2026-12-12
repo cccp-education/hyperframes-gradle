@@ -1026,4 +1026,12 @@ Propagation POM/JAR/marker 200. Maintenance : Gradle 9.9.4, conventions 0.0.29,
 BOM 0.0.185 — zéro changement fonctionnel. Rapport
 `.agents/sessions/075-release-0.0.21.adoc`.
 
+== Session 076 — release `hyperframes-plugin 0.0.22` (author text, 2026-12-12)
+
+Adoption `asciidoc-kernel 0.1.2` (author text via `ParseResult.sourceText`) ;
+`ws` catalogue/BOM `0.0.186` ; `KmpPreprocessorGuard` supprimé, `select()` sans
+fallback ; `RealDeckReadParityTest` compare aussi les paragraphes.
+Central bundle `1a00c1e6` + Plugin Portal, tag `v0.0.22` ; propagation
+POM/JAR/marker 200. Rapport `.agents/sessions/076-release-0.0.22-author-text.adoc`.
+
 '''

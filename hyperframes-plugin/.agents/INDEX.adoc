@@ -1,6 +1,8 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-12 — Session **076** — **release `0.0.22`** ✅ : `asciidoc-kernel 0.1.2` (author text via `ParseResult.sourceText`), garde `KmpPreprocessorGuard` retirée, `RealDeckReadParityTest` étendu aux paragraphes. Central bundle `1a00c1e6` + Portal, tag `v0.0.22`, propagation POM/JAR/marker 200. DAG MEMPHIS `0.0.186`. Rapport `.agents/sessions/076-release-0.0.22-author-text.adoc`.
+
  _Derniere mise a jour_ : 2026-12-12 — Maintenance S-388 — **Workspace Gradle 9.9.4** (wrapper) + conventions `0.0.29` + dépendances alignées sur le BOM `0.0.183` (aucun changement fonctionnel).
  _Derniere mise a jour_ : 2026-12-12 — Session 075 — **release `0.0.21`** ✅ (maintenance : Central bundle `4ee30a8d` + Portal, tag `v0.0.21`) : DAG MEMPHIS catalogue/BOM `0.0.185` (`4d723cf6`), propagation POM/JAR/marker 200. Alignement Gradle 9.9.4 / conventions 0.0.29, zéro changement fonctionnel. Rapport `.agents/sessions/075-release-0.0.21.adoc`.
  _Derniere mise a jour_ : 2026-12-11 — Session 074 — **release `0.0.20`** ✅ (Central bundle `a550c5fc` + Portal, tag `v0.0.20`) : DAG MEMPHIS catalogue/BOM `0.0.181` (`e3346aa7`), propagation POM/JAR/marker 200. Contenu S-073 (`HF-DOC-ALIGN`, `HF-MEDIA-VIDEO`, `HF-TEMPLATES-GOLDEN`) + mock YouTube. Rapport `.agents/sessions/074-release-0.0.20.adoc`.

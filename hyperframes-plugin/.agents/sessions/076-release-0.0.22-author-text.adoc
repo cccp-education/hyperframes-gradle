@@ -1,0 +1,34 @@
+= Session 076 — release `0.0.22` : author text + garde KMP retirée
+
+:date: 2026-12-12
+:statut: CLÔTURÉE
+:epic: HF-ASCIIDOC-KERNEL (HF-AK-5) + HF-ASCIIDOC-TEXT-CONTRACT
+
+== Mission
+
+Suite de la review de l'issue `hyperframes-gradle#1` (Michal Harakal,
+`asciidoc-kmp 0.2.0`). Adopter `asciidoc-kernel 0.1.2` (author text via
+`ParseResult.sourceText`), retirer la garde KMP devenue inutile, étendre la
+parité aux paragraphes, publier `0.0.22`.
+
+== Livré
+
+* `asciidoc-kernel 0.1.1 → 0.1.2` (toml) ; `ws` catalogue/BOM `0.0.185 → 0.0.186`.
+* `KmpPreprocessorGuard.kt` **supprimé** ; `EngineSelection`/`select()` simplifiés
+  (plus de fallback) ; `GenerateHyperframesHtmlTask` nettoyé.
+* `RealDeckReadParityTest` étendu aux **paragraphes** (author text, 2 moteurs).
+* `doc/ASCIIDOC_ENGINE.adoc` : contrat author-text + préprocesseur `0.2.0`.
+* Release `0.0.22` : Central bundle `1a00c1e6` + Portal (`publishPlugins`),
+  tag `v0.0.22`, propagation POM/JAR/marker 200.
+* Issue `hyperframes-gradle#1` clôturée ; PR kernel #1 clôturée (superseded #2).
+
+== Preuves
+
+* `compileKotlin`/`compileTestKotlin`/`ktlintCheck` VERT (local).
+* CI `Test` `main` verte (run `49035521219`, 4m08s) après propagation.
+* Propagation repo1 200 (`hyperframes-plugin/0.0.22` + marker).
+
+== Suivi
+
+* Pas de dette ouverte ; `GBL-002` (distribution) et `HF-YOUTUBE-PUBLISH` restent
+  les prochains chantiers.

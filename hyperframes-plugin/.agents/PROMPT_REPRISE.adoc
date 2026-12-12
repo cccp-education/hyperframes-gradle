@@ -1,108 +1,35 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 071 TERMINÉE → 072)
-:session: 71
-:date: 2026-12-11
+= PROMPT_REPRISE — HyperFrames Gradle (Session 076 TERMINÉE → 077)
+:session: 77
+:date: 2026-12-12
 :borough: Watts
-:session_precedente: 070 — release `0.0.19` ✅
-:etat: `0.0.19` publié ; **HF-SPEAKER-NOTES US-7 clos** — complément deck FPA ✅ (MP4 50 s h264+aac, voix à 10 s, `speakerNotes` N3). Plus aucune dette release/adoption.
-:epic_suivant: `GBL-002` (distribution) et `HF-YOUTUBE-PUBLISH` (upload réel).
-_note_ : fichier canonique = `.agents/PROMPT_REPRISE.adoc`.
+:session_precedente: 076 — release `0.0.22` ✅
+:etat: `0.0.22` publié (Central + Portal, tag `v0.0.22`) ; garde KMP retirée, parité paragraphes, `asciidoc-kernel 0.1.2`.
+:epic_suivant: `GBL-002` (distribution) ; `HF-YOUTUBE-PUBLISH` (upload réel, gelé).
 
-== Session 067 (TERMINÉE) — HF-AK-1 : reader derrière un port
+== Session 076 (TERMINÉE) — release 0.0.22 (author text + garde KMP retirée)
 
-* `hyperframes.reader` : `AsciiDocReader` (port), `KernelAsciiDocReader`
-  (adaptateur N1), `AsciiDocReaders` (sélection `asciidoctorj`/`asciidoc-kmp`,
-  rejet explicite d'un id inconnu).
-* `HyperframesExtension.asciidocEngine` + `-Pasciidoc.engine=kmp` ;
-  `GenerateHyperframesHtmlTask.asciidocEngine` (`@Input`).
-* `SpeakerNotesExtractor.extract(document, source, …)` énumère les scènes depuis
-  le modèle neutre (repli scan source) ; le renderer reste AsciidoctorJ.
-* N1 `education.cccp:asciidoc-kernel:0.1.0` publié Central (bundle
-  `faacb4ce`), POM exact repo (Sonatype 130791).
-* Gates locaux : compiles 3 source sets VERT ; test ciblé
-  `hyperframes.reader.AsciiDocReaderTest` 7/7 (les deux moteurs). Rapport
-  `.agents/sessions/067-hf-ak-1-asciidoc-reader.adoc`.
+* `asciidoc-kernel 0.1.2` (author text via `ParseResult.sourceText`) ;
+  `ws` catalogue/BOM `0.0.186`.
+* `KmpPreprocessorGuard` supprimé ; `select()` sans fallback ;
+  `RealDeckReadParityTest` compare aussi les **paragraphes**.
+* `doc/ASCIIDOC_ENGINE.adoc` : contrat author-text.
+* Central bundle `1a00c1e6` + Portal, tag `v0.0.22` ; propagation 200 ; CI verte.
+* Rapport `.agents/sessions/076-release-0.0.22-author-text.adoc`.
 
-== Session 068 (TERMINÉE) — HF-AK-2→4 : adoption complète
+== Session 075 (TERMINÉE) — release 0.0.21 (maintenance)
 
-* `HyperframesSource`/`HyperframesSourceExtractor` : scènes, notes, sound,
-  background extraits du **modèle neutre** ; `HyperframesHtmlProcessor.withSource`
-  conserve une sortie HTML **byte-identique** (parité prouvée).
-* `PlainTitles` canonicalise les entités `quotes` d'AsciidoctorJ ; les **5 decks
-  réels** × 2 moteurs produisent le même `HyperframesSource`.
-* TestKit `generateHyperframesHtml -Pasciidoc.engine=kmp` vert ;
-  `doc/ASCIIDOC_ENGINE.adoc` documente la sélection. Rapport
-  `.agents/sessions/068-hf-ak-2-4-full-adoption.adoc`.
+* Workspace Gradle 9.9.4 / conventions 0.0.29 / BOM 0.0.183.
 
-== Session 069 (TERMINÉE) — release `0.0.18`
+== Mission Session 077
 
-* DAG : MEMPHIS catalogue `0.0.177` (`asciidoc-kernel 0.1.0` + `hyperframes 0.0.18`)
-  → re-pin `ws`/BOM `0.0.177` + toml `0.0.18` (build 0.0.18 == publié).
-* Publication Central (bundle `ebb70075`) + Portal (`publishPlugins`), tag
-  `v0.0.18`. `HyperframesPluginPublicationTest` 3/3. Rapport
-  `.agents/sessions/069-release-0.0.18.adoc`.
-
-== Session 070 (TERMINÉE) — release `0.0.19`
-
-* Garde `AsciiDocReaders.select` (KMP → `asciidoctorj` sur `leveloffset`/tags/
-  conditionnels) + `asciidoc-kernel 0.1.1` (BOM import, titres normalisés).
-* Central bundle `23cdf9f4` + Portal, tag `v0.0.19`. Rapport
-  `.agents/sessions/070-release-0.0.19-kmp-guard.adoc`.
-
-== Session 071 (TERMINÉE) — HF-SPEAKER-NOTES complément deck FPA
-
-* Dogfooding réel sur un deck du corpus FPA (espeak + ffmpeg) : HTML 50 s,
-  1 prise WAV non muette, MP4 **50 s h264+aac**, voix à **10 s**,
-  `speakerNotes` exposé en N3. Rapport
-  `.agents/sessions/071-hf-speaker-notes-fpa-dogfooding.adoc`.
-
-== Mission Session 072
-
-. `GBL-002` (distribution) : TikTok (adaptateur N2 sur `HttpTransport`),
+1. `GBL-002` (distribution) : TikTok (adaptateur N2 sur `HttpTransport`),
    calendrier, analytics.
-. `HF-YOUTUBE-PUBLISH` : upload réel (YouTube gelé jusqu'ici).
-
-== Session 064 (TERMINÉE) — dette N1 musique résorbée
-
-* `hyperframes-plugin/gradle/libs.versions.toml` : `video-kernel v0.9.1 → 0.9.2`.
-* `hyperframes/sound/MusicModel.kt` **supprimé** : `MusicLicence`, `MusicTrack`,
-  `MusicLibrary`, `MusicSelection`, `MusicTrackSelector` viennent de
-  `video.kernel.music.*` (10 fichiers prod + 8 fichiers de test réalignés).
-* `MusicLibraryManifestLoader` (Jackson) et `MusicAssetPlanner` restent N2 —
-  adaptateurs, pas des contrats.
-* Gates locaux : `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`
-  + `ktlintCheck` VERTS. CI `Test` `44221128987` ✅.
-* Rapport `.agents/sessions/064-video-kernel-adoption.adoc`.
-
-== État
-
-* **JitPack `0.0.16`** (canal unique) ; `video-kernel` consommé `0.9.2`.
-* `HF-MUSIC-LIBRARY` ✅ 9/9 (dette N1 résorbée S-064) ; `HF-DEMO-QUALITY` ✅ 7/7 ;
-  `HF-SPEAKER-NOTES` ✅ 9/9 ; `HF-YOUTUBE-PUBLISH` ⏸️ (US-4b upload réel).
-* L'artefact publié `0.0.16` ne porte **pas** l'adoption `0.9.2`.
-
-== Mission Session 065 — servir l'adoption puis `GBL-002`
-
-. **Release `hyperframes-plugin 0.0.17`** : MEMPHIS déclare `0.0.17` au
-   catalogue, puis bump + tag JitPack ; vérifier POM/JAR 200 (noyau `0.9.2`).
-. Puis **`GBL-002`** (distribution) : `GBL-002-1` TikTok (adaptateur N2 sur le
-   seam `HttpTransport`), `GBL-002-2` calendrier, `GBL-002-3` analytics.
-. Ne pas republier un tag ; YouTube upload reste gelé.
+2. `HF-YOUTUBE-PUBLISH` : upload réel (YouTube gelé jusqu'ici).
 
 == Points d'attention
 
 * **Local = Build, Tests = CI** ; accords pilote/publication/bump/git accordés.
-* **Licence** : aucune piste sans licence déclarée ; audio jamais committé/publié.
+* Licence : aucune piste sans licence déclarée ; audio jamais committé/publié.
 * Zéro secret ; zéro Python ; English only code/tests/features.
-* Le son est une **séquence du document** (D12), pas un réglage caché.
-
-== Canal dual (2026-11-30, S-065)
-Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/065-canal-dual-*.adoc`.
-
-== Session 066 — Adoption convention (clôture)
-
-Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `hyperframes-gradle/hyperframes-plugin/.agents/sessions/066-conventions-adoption.adoc`.
-
-== Kotlin 2.5.0 alignment (cross-borough)
-
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+* Texte du modèle = author text (source exacte) ; `asciidoc-kmp 0.2.0` gère
+  includes/conditionnels (plus de garde).
