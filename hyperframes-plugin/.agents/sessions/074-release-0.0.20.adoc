@@ -45,7 +45,11 @@ propagation N0 (HTTP 200) avant de publier N2.
 * Central `hyperframes-plugin 0.0.20` : POM/JAR/marker 200 ;
   `maven-metadata.xml` liste `0.0.20`.
 * Portal `education.cccp.hyperframes` : page + marker 200.
-* MEMPHIS catalogue/BOM `0.0.181` : POM 200.
+* MEMPHIS catalogue/BOM `0.0.181` : POM 200 ; le run CI du commit MEMPHIS
+  `0.0.181` a échoué deux fois sur un **flake réseau** (`repo.maven.apache.org`
+  → jars junit, shards `bakery C` puis `A`), sans lien avec la release ; le
+  commit descendant `0.0.182` (session concurrente) est **vert** et la garde
+  `PlatformCatalogAlignmentTest` y passe.
 
 == Suivant
 
