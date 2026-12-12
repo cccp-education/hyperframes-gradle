@@ -1,0 +1,94 @@
+= hyperframes-gradle
+
+Deterministic AsciiDoc → MP4 pipeline built on the
+https://github.com/heygen-com/hyperframes[HyperFrames] engine (Apache 2.0). The
+document is the source of truth for **visuals, narration and sound** — no manual
+post-production.
+
+This repository is the *Watts* borough (N2). The functional Gradle plugin,
+`education.cccp.hyperframes`, lives in `hyperframes-plugin/`; the root is a thin
+**container** (article 0124).
+
+'''
+== Layout — article 0124
+
+[source,text]
+----
+hyperframes-gradle/                ← repository root (container, no business logic)
+├── build.gradle.kts               ← root build (comment only)
+├── settings.gradle.kts            ← rootProject.name = "hyperframes-gradle"
+├── gradlew + gradle/wrapper/      ← root wrapper
+├── ci/run.sh                      ← CI contract → cd hyperframes-plugin
+├── .github/workflows/             ← CI (build/test, real render)
+├── demo-video/                    ← reference demo project
+├── README.adoc                    ← this file
+└── hyperframes-plugin/            ← INDEPENDENT BUILD (own wrapper/settings/catalog)
+    ├── gradlew + gradle/
+    ├── settings.gradle.kts        ← rootProject.name = "hyperframes-plugin"
+    ├── build.gradle.kts           ← Gradle plugin + publishing
+    ├── src/main/kotlin/hyperframes/…
+    ├── doc/                       ← architecture, music, engine docs
+    ├── README.adoc                ← plugin usage
+    └── .agents/                   ← governance
+----
+
+The plugin is built and published from `hyperframes-plugin/` — never from the
+root. The root is the CI contract and the consumer-facing entry point.
+
+'''
+== Plugin
+
+Coordinates: `education.cccp.hyperframes` (Maven Central + Gradle Plugin Portal).
+
+[source,kotlin]
+----
+plugins {
+    id("education.cccp.hyperframes") version "<version>"
+}
+----
+
+It turns an annotated AsciiDoc document into a conformant HyperFrames composition
+(`generateHyperframesHtml`) and renders it to MP4 (`renderHyperframes`), with
+opt-in narration, sound, subtitles and YouTube publication. The AsciiDoc is read
+through the engine-neutral N1 kernel `education.cccp:asciidoc-kernel`
+(`asciidoctorj` by default, `asciidoc-kmp` opt-in); the HTML renderer stays
+AsciidoctorJ.
+
+See `hyperframes-plugin/README.adoc` for the DSL and the full task list.
+
+'''
+== Requirements
+
+* JDK 25 (Gradle toolchain).
+* Node.js + the HyperFrames CLI (`npm install hyperframes`) for the real render.
+* `ffmpeg` / `ffprobe` for narration and post-production.
+
+'''
+== Build and CI
+
+[source,shell]
+----
+# Hermetic build gate (compiles + checks the plugin)
+./ci/run.sh test
+
+# The plugin build directly
+cd hyperframes-plugin
+./gradlew build
+----
+
+The real render (Node, Chromium, ffmpeg) runs in the dedicated workflow, not in
+the hermetic gate.
+
+'''
+== Status
+
+* Version `0.0.22` — `asciidoc-kernel 0.1.2` reader (author text), KMP
+  preprocessor supported (no engine fallback guard).
+* Published on Maven Central and the Gradle Plugin Portal (tag `v0.0.22`).
+* Governance and roadmap: `hyperframes-plugin/.agents/INDEX.adoc`.
+
+'''
+== Licence
+
+Apache 2.0. The produced videos, the music library and the audio are the
+author's responsibility — never commit audio you do not own or licence.

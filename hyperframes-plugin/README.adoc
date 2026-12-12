@@ -33,6 +33,32 @@ hyperframes {
 ----
 
 '''
+== Reader engine (N1 `asciidoc-kernel`)
+
+The source is read through the engine-neutral
+`education.cccp:asciidoc-kernel` kernel; the **renderer** always stays
+AsciidoctorJ (HTML/PDF/EPUB semantics unchanged).
+
+[cols="2,3", options="header"]
+|===
+| Engine | Selection
+
+| `asciidoctorj` (default, reference)
+| nothing to do — the workspace default
+
+| `asciidoc-kmp` (opt-in)
+| `-Pasciidoc.engine=kmp` on the command line, or
+  `hyperframes { asciidocEngine.set("asciidoc-kmp") }`
+|===
+
+The neutral model exposes **author text** (source characters, no typographic
+substitution); both engines project to it, and `RealDeckReadParityTest` compares
+the scenes, notes and paragraph text across them. Since `asciidoc-kmp 0.2.0` the
+adapter reads through the parser's line-based preprocessor (`include::` with
+`leveloffset`/tags, `ifdef`/`ifndef`/`ifeval`), so no engine fallback is needed.
+Full guide: `doc/ASCIIDOC_ENGINE.adoc`.
+
+'''
 == Tasks
 
 [cols="2,4", options="header"]
@@ -142,6 +168,7 @@ turns those conditions into a failure. `metadata.json` exposes
 * `doc/PILOTAGE_HYPERFRAMES.adoc` — design workshops (vision, personas, story map).
 * `doc/HYPERFRAMES_ARCHITECTURE.adoc` — pipeline architecture.
 * `doc/MUSIQUE_ET_SON.adoc` — music library and sound DSL.
+* `doc/ASCIIDOC_ENGINE.adoc` — reader engine and author-text contract.
 * `.agents/INDEX.adoc` — roadmap, session history and live status.
 
 '''
