@@ -1,6 +1,7 @@
 package hyperframes
 
 import hyperframes.post.AudioEnvelopeProbe
+import hyperframes.post.ElevenLabsTextToSpeech
 import hyperframes.post.EspeakTextToSpeech
 import hyperframes.post.NarrationSilenceCheck
 import hyperframes.post.NarrationTrackExtractor
@@ -11,6 +12,7 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
@@ -78,6 +80,20 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     @get:Input
     @get:Optional
     abstract val piperExecutable: Property<String>
+
+    /** B — ElevenLabs API key (secret: `@Internal`, never cached or logged). */
+    @get:Internal
+    abstract val elevenLabsApiKey: Property<String>
+
+    /** B — ElevenLabs voice id (used by the `elevenlabs` narration provider). */
+    @get:Input
+    @get:Optional
+    abstract val elevenLabsVoiceId: Property<String>
+
+    /** B — ElevenLabs model id (default `eleven_multilingual_v2`). */
+    @get:Input
+    @get:Optional
+    abstract val elevenLabsModel: Property<String>
 
     /** Optional `ffmpeg` executable used to probe the narration envelope (default: PATH). */
     @get:Input
@@ -149,6 +165,7 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     private fun resolveTts(): TextToSpeech =
         when (ttsProvider.orNull?.ifBlank { null }?.lowercase()) {
             "piper" -> piperEngine(narrationLanguage())
+            "elevenlabs", "eleven-labs" -> elevenLabsEngine()
             "auto" -> selectFromCatalog(narrationLanguage())
             else -> espeakEngine()
         }
@@ -170,6 +187,13 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
         PiperTextToSpeech(
             executable = piperExecutable.orNull ?: "piper",
             model = HyperframesVoiceMapping.piperModel(languageCode) ?: "",
+        )
+
+    private fun elevenLabsEngine(): TextToSpeech =
+        ElevenLabsTextToSpeech(
+            apiKey = elevenLabsApiKey.orNull ?: "",
+            voiceId = elevenLabsVoiceId.orNull ?: "",
+            modelId = elevenLabsModel.orNull ?: "eleven_multilingual_v2",
         )
 
     private fun selectFromCatalog(languageCode: String): TextToSpeech =

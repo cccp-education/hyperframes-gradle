@@ -7,6 +7,7 @@ import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.Optional
 
 /**
@@ -193,6 +194,20 @@ abstract class HyperframesExtension {
     @get:Input
     abstract val narrationEnabled: Property<Boolean>
 
+    /** B — ElevenLabs API key (secret: env / git-ignored; never logged or cached). */
+    @get:Internal
+    abstract val elevenLabsApiKey: Property<String>
+
+    /** B — ElevenLabs voice id (used by the `elevenlabs` narration provider). */
+    @get:Input
+    @get:Optional
+    abstract val elevenLabsVoiceId: Property<String>
+
+    /** B — ElevenLabs model id (default `eleven_multilingual_v2`). */
+    @get:Input
+    @get:Optional
+    abstract val elevenLabsModel: Property<String>
+
     // ── HF-DEMO-QUALITY US-4 — studio chrome + typography ─────────────────────
 
     /** Enable the studio chrome on every scene (default `false`, backward compatible). */
@@ -341,6 +356,7 @@ abstract class HyperframesExtension {
         duckingEnabled.convention(false)
         ttsProvider.convention("espeak")
         narrationEnabled.convention(false)
+        elevenLabsModel.convention("eleven_multilingual_v2")
         chromeEnabled.convention(false)
         chromeTimecode.convention(true)
         chromeCornerMarks.convention(true)
