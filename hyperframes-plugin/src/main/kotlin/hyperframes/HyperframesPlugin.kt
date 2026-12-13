@@ -118,7 +118,13 @@ class HyperframesPlugin : Plugin<Project> {
         // D-F (S-017) — pipeline ordering: generate → resolve bgm → render → collect.
         // `mustRunAfter` (not `dependsOn`) orders the tasks when they are all in
         // the graph without forcing the expensive render on a plain collect.
-        target.tasks.named("renderHyperframes") { it.mustRunAfter("generateHyperframesHtml", "resolveHyperframesBgm") }
+        // `renderHyperframes` declares the whole output directory (which holds the
+        // narration takes and `index.html`) as its output: without an ordering,
+        // a build running narration and render together fails Gradle's
+        // implicit-dependency validation. Narration never needs the MP4.
+        target.tasks.named("renderHyperframes") {
+            it.mustRunAfter("generateHyperframesHtml", "resolveHyperframesBgm", "generateHyperframesNarration")
+        }
         target.tasks.named("collectHyperframesRetrieve") { it.mustRunAfter("renderHyperframes") }
 
         // VK-4 US-4d — narration synthesis through the shared N1 TextToSpeech

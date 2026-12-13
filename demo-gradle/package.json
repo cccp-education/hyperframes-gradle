@@ -1,0 +1,8 @@
+{
+  "name": "hyperframes-demo-gradle",
+  "private": true,
+  "description": "HyperFrames CLI used by renderHyperframes",
+  "dependencies": {
+    "hyperframes": "^0.10.41"
+  }
+}

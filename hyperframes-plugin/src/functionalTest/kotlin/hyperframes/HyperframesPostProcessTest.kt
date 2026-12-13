@@ -137,6 +137,18 @@ class HyperframesPostProcessTest {
         assertEquals(3, calls.readLines().size)
     }
 
+    @Test
+    fun `narration runs before the render when both are requested in one build`() {
+        // renderHyperframes owns the whole output directory (narration takes
+        // included): without this ordering Gradle rejects the build with an
+        // implicit-dependency error.
+        val result = runner("renderHyperframes", "generateHyperframesNarration", "--dry-run")
+        val narration = result.output.indexOf(":generateHyperframesNarration")
+        val render = result.output.indexOf(":renderHyperframes")
+
+        assertTrue(narration in 0 until render, result.output)
+    }
+
     private fun ffmpegOnPath(): Boolean =
         System.getenv("PATH")?.split(File.pathSeparator).orEmpty().any { entry ->
             File(entry, "ffmpeg").let { it.isFile && it.canExecute() }

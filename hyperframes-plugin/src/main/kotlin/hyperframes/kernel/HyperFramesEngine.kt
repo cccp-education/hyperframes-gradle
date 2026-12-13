@@ -142,6 +142,13 @@ open class HyperFramesEngine(
 /**
  * Default [HyperFramesRenderRunner] — spawns the CLI via [ProcessBuilder],
  * bounded by [HyperFramesEngineConfig.timeoutMillis].
+ *
+ * The CLI output is **drained while the process runs**. Reading it only after
+ * `waitFor` deadlocks as soon as the CLI writes more than the OS pipe buffer
+ * (~64 KiB, easily reached by a long render's progress log): the CLI blocks on
+ * its next write, never exits, and the task waits until the timeout although
+ * the MP4 is already written. On timeout the whole process tree is killed
+ * (the CLI spawns helper processes).
  */
 class ProcessBuilderHyperFramesRunner : HyperFramesRenderRunner {
     override fun run(
@@ -154,12 +161,38 @@ class ProcessBuilderHyperFramesRunner : HyperFramesRenderRunner {
                 .directory(workingDir)
                 .redirectErrorStream(true)
                 .start()
+        val output = StringBuilder()
+        val drain =
+            Thread {
+                runCatching {
+                    process.inputStream.bufferedReader().use { reader ->
+                        val buffer = CharArray(DRAIN_BUFFER)
+                        while (true) {
+                            val read = reader.read(buffer)
+                            if (read < 0) break
+                            synchronized(output) { output.append(buffer, 0, read) }
+                        }
+                    }
+                }
+            }.apply {
+                isDaemon = true
+                name = "hyperframes-cli-output"
+                start()
+            }
         val completed = process.waitFor(timeoutMillis, TimeUnit.MILLISECONDS)
         if (!completed) {
+            process.descendants().forEach { it.destroyForcibly() }
             process.destroyForcibly()
-            return HyperFramesProcessResult(exitCode = -1, output = "", timedOut = true)
+            drain.join(DRAIN_JOIN_MILLIS)
+            return HyperFramesProcessResult(exitCode = -1, output = synchronized(output) { output.toString() }, timedOut = true)
         }
-        val output = process.inputStream.bufferedReader().use { it.readText() }
-        return HyperFramesProcessResult(exitCode = process.exitValue(), output = output)
+        // A helper the CLI left behind may keep the pipe open: never wait on it forever.
+        drain.join(DRAIN_JOIN_MILLIS)
+        return HyperFramesProcessResult(exitCode = process.exitValue(), output = synchronized(output) { output.toString() })
+    }
+
+    private companion object {
+        const val DRAIN_BUFFER = 8192
+        const val DRAIN_JOIN_MILLIS = 5_000L
     }
 }
