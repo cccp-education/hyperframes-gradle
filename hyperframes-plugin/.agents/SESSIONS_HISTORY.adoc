@@ -1,6 +1,18 @@
 = SESSIONS_HISTORY — hyperframes-gradle
 
 
+== Session 078 (2026-12-13) — HF-VOICE-PROVIDER A-5 (catalogue N1 + Piper)
+
+`ws` catalogue `0.0.186 → 0.0.190` (video-kernel 0.10.0, `video.kernel.voice`).
+`hyperframes.voice.HyperframesVoiceMapping` (Piper 22 NEURAL + espeak 22 FORMANT,
+duplication N2 S-162) + `voiceCatalog()`. `hyperframes.post.PiperTextToSpeech`
+(neural, stdin via `CommandRunner.runWithStdin`). `GenerateHyperframesNarrationTask` :
+`ttsProvider` espeak(défaut rétro-compat)/piper/auto (`VoiceSelector`, Piper préféré)
++ `ttsLanguage`/`piperExecutable`. `hyperframesPipeline` : narration sur opt-in
+(`narrationEnabled`). **EPIC A HF-VOICE-CATALOG TERMINÉ 5/5** (A-1 video-kernel S-212,
+A-2/A-3/A-4 capsule S-233/S-234, A-5 ici). `compileKotlin`/`compileTestKotlin` VERTS
+(Local = Build), tests CI (commit `713c19f`). Rapport `.agents/sessions/078-voice-provider-a5.adoc`.
+
 == Session 064 (2026-11-18) — adoption `video-kernel 0.9.2` (copie `MusicModel` supprimée)
 
 `hyperframes-plugin/gradle/libs.versions.toml` : `video-kernel v0.9.1 → 0.9.2`.

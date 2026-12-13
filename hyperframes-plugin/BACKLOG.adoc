@@ -15,14 +15,18 @@ catalogue ws `workspace-catalog:0.0.185` (Central) ; plateforme BOM
 `TextToSpeech`/`capsule.TtsEngine`, moteurs dispersés, espeak par défaut, 0
 provider cloud mainstream JVM).
 
-* **EPIC A — HF-VOICE-CATALOG** (~11 pts) : N1 `VoiceSpec`/`VoiceCatalog`,
-  unification du port, `resolveTtsEngine(voice)`, hyperframes adopte Piper.
-* **EPIC B — HF-VOICE-CLOUD** (~13 pts) : `ElevenLabsTtsEngine` (+ HeyGen/Azure),
+* **EPIC A — HF-VOICE-CATALOG (~11 pts)** : ✅ **TERMINÉ 5/5**
+  (A-1 video-kernel S-212 `VoiceSpec`/`VoiceCatalog`/`VoiceSelector` ;
+  A-2 capsule S-233 `TextToSpeech` unifié, `TtsEngine` supprimé ;
+  A-3 capsule S-234 `VoiceMapping.voiceCatalog()` ;
+  A-4 capsule S-234 `resolveTtsEngine(voice)` ;
+  A-5 hyperframes S-078 catalogue adopté + `PiperTextToSpeech` + narration pipeline opt-in).
+* **EPIC B — HF-VOICE-CLOUD (~13 pts)** : 🟡 `ElevenLabsTtsEngine` (+ HeyGen/Azure),
   clés `api-key-pool`.
-* **EPIC C — HF-VOICE-QUALITY** (~9 pts) : QC pur → N1 `video.kernel.voice`,
+* **EPIC C — HF-VOICE-QUALITY (~9 pts)** : 🟡 QC pur → N1 `video.kernel.voice`,
   ASR narration, gate WER/SNR, fidélité `hf:pron`.
 
-*Statut* : 🟡 CADRAGE (aucun US livré) — priorisation pilote (recommandation A → C → B).
+*Statut* : EPIC A ✅ TERMINÉ ; EPICs B/C à prioriser (recommandation C → B).
 
 '''
 == ✅ Release `hyperframes-plugin 0.0.21` — maintenance (Central + Portal, S-075)

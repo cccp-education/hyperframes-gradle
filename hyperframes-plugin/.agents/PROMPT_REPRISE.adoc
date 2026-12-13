@@ -1,24 +1,26 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 077 TERMINÉE → 078)
-:session: 78
+= PROMPT_REPRISE — HyperFrames Gradle (Session 078 TERMINÉE → 079)
+:session: 79
 :date: 2026-12-13
 :projet: hyperframes
-:session_precedente: 077 — cadrage EPIC HF-VOICE-PROVIDER (3 EPICs) ✅
-:etat: `0.0.22` publié ; cadrage voix (HF-VOICE-PROVIDER) posé.
-:epic_suivant: `HF-VOICE-PROVIDER` EPIC A (catalogue de voix) ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
+:session_precedente: 078 — HF-VOICE-PROVIDER A-5 (catalogue + Piper) ✅
+:etat: `0.0.22` publié ; **EPIC A (HF-VOICE-CATALOG) TERMINÉ 5/5** (A-1→A-5) ; source non bumpée.
+:epic_suivant: release `hyperframes-plugin 0.0.23` (servir A-5) ; EPIC B (`HF-VOICE-CLOUD`) ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
 
-== Session 077 (TERMINÉE) — cadrage EPIC HF-VOICE-PROVIDER
+== Session 078 (TERMINÉE) — HF-VOICE-PROVIDER A-5
 
-* Gouvernance pure (zéro code) : cadrage
-  `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc` (5 constats, 7 décisions,
-  3 EPICs, pilotage hyperframes). Enregistré dans `BACKLOG.adoc`.
-* 3 EPICs : A (catalogue ~11), B (cloud ~13), C (qualité ~9).
-* Rapport `.agents/sessions/077-voice-provider-cadrage.adoc`.
+* `ws` catalogue `0.0.186 → 0.0.190` (video-kernel 0.10.0, `video.kernel.voice`).
+* `HyperframesVoiceMapping` (Piper 22 NEURAL + espeak 22 FORMANT, duplication N2
+  S-162) + `voiceCatalog()`.
+* `PiperTextToSpeech` (neural, stdin via `CommandRunner.runWithStdin`).
+* `GenerateHyperframesNarrationTask` : `ttsProvider` espeak(défaut, rétro-compat)
+  / piper / auto (`VoiceSelector`, Piper préféré) + `ttsLanguage`/`piperExecutable`.
+* `hyperframesPipeline` : narration sur opt-in (`narrationEnabled`).
+* Rapport `.agents/sessions/078-voice-provider-a5.adoc`.
 
-== Mission Session 078
+== Mission Session 079
 
-1. `HF-VOICE-PROVIDER` **EPIC A** : US-A-1 (`VoiceSpec`/`VoiceCatalog` N1 via
-   video-kernel), US-A-2 (unifier le port), US-A-5 (hyperframes adopte Piper).
-2. `GBL-002` (distribution) ; `HF-YOUTUBE-PUBLISH` (upload réel, gelé).
+1. Release `hyperframes-plugin 0.0.23` (DAG MEMPHIS → servir A-5).
+2. EPIC B `HF-VOICE-CLOUD` (ElevenLabs…) ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
 
 == Points d'attention
 

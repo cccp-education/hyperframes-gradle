@@ -1,0 +1,47 @@
+= Session 078 — HF-VOICE-PROVIDER A-5 (hyperframes adopte le catalogue + Piper)
+:date: 2026-12-13
+:borough: Watts (hyperframes, N2)
+:pilot: hyperframes (EPIC transverse HF-VOICE-PROVIDER)
+:score: 9/10
+
+== Mission
+
+US **A-5** de l'EPIC `HF-VOICE-PROVIDER` : hyperframes cesse d'être
+espeak-only, adopte le catalogue de voix N1 (`video.kernel.voice`) et sélectionne
+sa voix de narration via le `VoiceSelector`.
+
+== Livré
+
+. `settings.gradle.kts` : catalogue `ws` `0.0.186 → 0.0.190` (apporte
+  `video-kernel 0.10.0`, donc `video.kernel.voice.*`).
+. `hyperframes.voice.HyperframesVoiceMapping` : 22 Piper (`NEURAL`) + 22 espeak
+  (`FORMANT`) + projection `voiceCatalog()`. Duplication N2 verbatim de la table
+  de capsule (doctrine S-162), comme `HyperframesTtsCommand`.
+. `hyperframes.post.PiperTextToSpeech` : engine Piper neural local. Piper lit le
+  texte sur **stdin** — nouveau seam `CommandRunner.runWithStdin` (méthode
+  par défaut ; `ProcessBuilderCommandRunner` l'implémente ; SAM préservé pour les
+  fakes lambda).
+. `GenerateHyperframesNarrationTask` : `ttsProvider` = `espeak` (défaut,
+  **rétro-compatible octet pour octet** : `ttsExecutable`/`ttsVoice` tels quels),
+  `piper` (neural), `auto` (`VoiceSelector` sur le catalogue, Piper préféré).
+  Propriétés `ttsLanguage` + `piperExecutable` ajoutées.
+. `hyperframesPipeline` : la narration y entre **uniquement** sur opt-in
+  (`narrationEnabled`, défaut `false`).
+. Tests : `PiperTextToSpeechTest` (argv + stdin, dégradations),
+  `HyperframesVoiceMappingTest` (44 voix, sélection Piper préférée).
+
+== Gates (Local = Build)
+
+`compileKotlin` + `compileTestKotlin` **VERTS**. Tests en CI (commit `713c19f`
+poussé). Défaut espeak inchangé (zéro régression comportementale).
+
+== EPIC A — état
+
+A-1 (video-kernel S-212), A-2 (capsule S-233), A-3/A-4 (capsule S-234),
+**A-5 (hyperframes S-078)** → **EPIC A HF-VOICE-CATALOG TERMINÉ 5/5**.
+
+== Suite
+
+1. **Release capsule** (`capsule-plugin 0.0.22`) : servir A-2→A-4 (DAG MEMPHIS).
+2. **Release hyperframes** (`hyperframes-plugin 0.0.23`) : servir A-5.
+3. EPIC B (`HF-VOICE-CLOUD` : ElevenLabs…), EPIC C (`HF-VOICE-QUALITY`).

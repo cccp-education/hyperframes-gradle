@@ -1,6 +1,8 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-13 — Session **078** — **HF-VOICE-PROVIDER A-5** ✅ (catalogue N1 adopté + `PiperTextToSpeech` + `generateHyperframesNarration` provider `espeak`/`piper`/`auto` + narration pipeline opt-in) → **EPIC A HF-VOICE-CATALOG TERMINÉ 5/5** (A-1→A-5). Rapport `.agents/sessions/078-voice-provider-a5.adoc`.
+
  _Derniere mise a jour_ : 2026-12-13 — Session **077** — **cadrage EPIC HF-VOICE-PROVIDER** (3 EPICs : catalogue de voix / provider cloud / qualité de synthèse, piloté hyperframes) → `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc`.
 
  _Derniere mise a jour_ : 2026-12-12 — Session **076** — **release `0.0.22`** ✅ : `asciidoc-kernel 0.1.2` (author text via `ParseResult.sourceText`), garde `KmpPreprocessorGuard` retirée, `RealDeckReadParityTest` étendu aux paragraphes. Central bundle `1a00c1e6` + Portal, tag `v0.0.22`, propagation POM/JAR/marker 200. DAG workspace-bom `0.0.186`. Rapport `.agents/sessions/076-release-0.0.22-author-text.adoc`.
