@@ -16,9 +16,7 @@ class PiperTextToSpeechTest {
     lateinit var tmp: Path
 
     /** Fake runner that records the piper argv + stdin and writes the WAV output. */
-    private fun recordingRunner(
-        captured: (List<String>, String) -> Unit,
-    ): CommandRunner =
+    private fun recordingRunner(captured: (List<String>, String) -> Unit): CommandRunner =
         object : CommandRunner {
             override fun run(
                 argv: List<String>,
@@ -63,7 +61,17 @@ class PiperTextToSpeechTest {
 
     @Test
     fun `blank text degrades to false`() {
-        assertThat(PiperTextToSpeech(model = "fr_FR-siwis-medium", runner = recordingRunner { _, _ -> }).synthesize(" ", tmp.resolve("a.wav").toFile())).isFalse()
+        assertThat(
+            PiperTextToSpeech(
+                model = "fr_FR-siwis-medium",
+                runner =
+                    recordingRunner {
+                        _,
+                        _,
+                        ->
+                    },
+            ).synthesize(" ", tmp.resolve("a.wav").toFile()),
+        ).isFalse()
     }
 
     @Test

@@ -192,12 +192,10 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
             else -> espeakEngine()
         }
 
-    private fun narrationLanguage(): String =
-        ttsLanguage.orNull?.ifBlank { null } ?: ttsVoice.orNull?.ifBlank { null } ?: "fr"
+    private fun narrationLanguage(): String = ttsLanguage.orNull?.ifBlank { null } ?: ttsVoice.orNull?.ifBlank { null } ?: "fr"
 
     /** Backward-compatible espeak: exactly `ttsExecutable` + `ttsVoice` as authored. */
-    private fun espeakEngine(): TextToSpeech =
-        EspeakTextToSpeech(executable = ttsExecutable.orNull ?: "espeak", voice = ttsVoice.orNull ?: "")
+    private fun espeakEngine(): TextToSpeech = EspeakTextToSpeech(executable = ttsExecutable.orNull ?: "espeak", voice = ttsVoice.orNull ?: "")
 
     private fun espeakEngine(languageCode: String): TextToSpeech =
         EspeakTextToSpeech(

@@ -1,6 +1,5 @@
 package hyperframes.post
 
-import video.kernel.voice.TtsHttpResponse
 import video.kernel.voice.TtsHttpTransport
 import java.io.File
 
