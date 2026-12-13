@@ -1,0 +1,36 @@
+= Session 077 — cadrage EPIC HF-VOICE-PROVIDER (voix / TTS — piloté hyperframes)
+
+:date: 2026-12-13
+:statut: CLÔTURÉE
+:epic: HF-VOICE-PROVIDER (cadrage — 3 EPICs)
+
+== Mission
+
+Cadrer l'industrialisation de la **voix** (catalogue de voix naturelles,
+providers cloud, qualité de synthèse), **pilotée par hyperframes** (le
+consommateur de narration). Réponse au constat d'immaturité du « voice provider ».
+
+== Livré (gouvernance pure, zéro code)
+
+* Cadrage `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc` : 5 constats, 7
+  décisions (D6 = pilotage hyperframes, N1 dans video-kernel), 3 EPICs, risques,
+  hors scope, traçabilité.
+* 3 EPICs enregistrés dans `BACKLOG.adoc` :
+  - **A — HF-VOICE-CATALOG** (~11) : N1 `VoiceSpec`/`VoiceCatalog`, unifier le
+    port, `resolveTtsEngine(voice)`, hyperframes adopte Piper.
+  - **B — HF-VOICE-CLOUD** (~13) : `ElevenLabsTtsEngine` (+ HeyGen/Azure),
+    clés `api-key-pool`.
+  - **C — HF-VOICE-QUALITY** (~9) : QC pur → N1, ASR narration, gate WER/SNR.
+
+== Constats (résumé)
+
+* Split-brain `TextToSpeech`/`capsule.TtsEngine` ; moteurs dispersés ; espeak par
+  défaut ; QC `capsule.voice` non partagé ; 0 provider cloud mainstream JVM.
+
+== Preuves
+
+* Aucun test (gouvernance pure) ; compilation non affectée.
+
+== Suivi
+
+* Priorisation pilote attendue — recommandation **A → C → B**.

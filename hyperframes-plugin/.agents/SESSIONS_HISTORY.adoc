@@ -1034,4 +1034,10 @@ fallback ; `RealDeckReadParityTest` compare aussi les paragraphes.
 Central bundle `1a00c1e6` + Plugin Portal, tag `v0.0.22` ; propagation
 POM/JAR/marker 200. Rapport `.agents/sessions/076-release-0.0.22-author-text.adoc`.
 
+== Session 077 — cadrage EPIC HF-VOICE-PROVIDER (voix / TTS, 2026-12-13)
+
+Gouvernance pure : cadrage `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc`
+(3 EPICs : catalogue / cloud / qualité, pilotage hyperframes) + `BACKLOG.adoc`.
+Rapport `.agents/sessions/077-voice-provider-cadrage.adoc`.
+
 '''

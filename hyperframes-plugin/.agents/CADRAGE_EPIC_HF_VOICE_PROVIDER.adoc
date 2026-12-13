@@ -1,0 +1,125 @@
+= CADRAGE — EPIC HF-VOICE-PROVIDER (voix / TTS — piloté hyperframes)
+:session: 077
+:date: 2026-12-13
+:statut: 🟡 CADRAGE — 3 EPICs à prioriser (A · B · C)
+:toc:
+
+== Objectif
+
+Unifier et industrialiser la **voix** (synthèse TTS) derrière un **catalogue de
+voix naturelles**, des **providers cloud** et une **qualité de synthèse**
+mesurable. **Borough pilote : hyperframes** (le consommateur de narration vidéo).
+
+Les briques **N1** (`VoiceSpec`, `VoiceCatalog`, QC pur) atterrissent dans
+`video-kernel` (dépendance N1) ; les **engines N2** (Piper/espeak/Fish/cloud)
+dans `capsule` et `hyperframes`. Trois EPICs.
+
+== Constats (audit code)
+
+=== C1 — Split-brain d'abstraction TTS
+
+. `video.kernel.TextToSpeech` (N1) : `fun interface` `synthesize(text, output):
+  Boolean` — ne jette jamais, dégrade à `false`.
+. `capsule.TtsEngine` (interface locale N2) : `synthesize` + `isAvailable()` +
+  `name()` + `language()`.
+. L'adaptateur `CapsuleTextToSpeech` traduit l'un vers l'autre. **Deux contrats
+  pour la même chose.**
+
+=== C2 — Moteurs dispersés, pas partagés
+
+* `capsule` : `PiperTtsEngine`, `EspeakTtsEngine`, `NoOpTtsEngine`,
+  `FishAudioTtsEngine` (cloud cloné).
+* `hyperframes` : `EspeakTextToSpeech` **seul** (défaut `espeak`), narration
+  opt-in (`muxHyperframesNarration`, hors `hyperframesPipeline`).
+
+=== C3 — `VoiceMapping` (capsule) riche mais capsule-only
+
+22 langues → (modèle Piper, voix espeak), validées rhasspy/piper-voices. Non
+réutilisable par hyperframes.
+
+=== C4 — QC voix mature mais capsule-only
+
+`capsule.voice` (`VoiceQualityGate`, `VoiceVerifier`, `FidelityScorer` WER,
+`SnrEstimator`, `WordAligner`) + ASR whisper. hyperframes n'a **pas** de boucle
+de vérification de sa narration.
+
+=== C5 — Pas de provider cloud mainstream côté JVM
+
+ElevenLabs / HeyGen / Azure / OpenAI TTS absents ; seul `FishAudioTtsEngine`.
+
+== Décisions
+
+. **D1 — `video.kernel.TextToSpeech` = LE port TTS (N1).** Supprimer
+  `capsule.TtsEngine` ; les engines implémentent le port (méthode additive
+  `voices()` si besoin d'auto-description).
+. **D2 — N1 `VoiceSpec` + `VoiceCatalog`** (modèle pur + registre). Voix =
+  `(id, name, language: SupportedLanguage, provider, tier, neural, cloud)`.
+  Seuil « factoriser à 2 » : capsule **et** hyperframes consomment.
+. **D3 — Engines N2** implémentent le port et exposent leur `VoiceCatalog`.
+  Sélection = `resolveTtsEngine(voice: VoiceSpec)`.
+. **D4 — Providers cloud = N2.** `HttpClient` + JSON + `Bearer` + cache
+  `sha1(texte)` + retry borné + dégradé ; clés via `api-key-pool` ; zéro secret ;
+  **pas de réseau/processbuilder en N1** (`KernelBoundaryAudit`).
+. **D5 — Qualité** : QC pur → N1 `video.kernel.voice` (seuil 2) ; ASR N2.
+. **D6 — DAG** : N1 `video-kernel` → N2 `capsule` + `hyperframes` ; N0
+  (`contracts.i18n`, `api-key-pool`) servis. Zéro cycle. **Pilotage hyperframes.**
+. **D7 — Défaut** : `espeak` ; Piper neural si dispo ; cloud **opt-in** (metered).
+
+== EPIC A — HF-VOICE-CATALOG (sélection / catalogue de voix) ~11 pts
+
+[cols="1,3,1", options="header"]
+|===
+| US | Livrable | Effort
+| A-0 | Cadrage + roadmap | —
+| A-1 | N1 `VoiceSpec` + `VoiceCatalog` (registre, filtres langue/tier/cloud) — côté video-kernel | M
+| A-2 | Unifier le port : engines capsule implémentent `TextToSpeech`, suppression `capsule.TtsEngine` (baby-step) | L
+| A-3 | `VoiceMapping` → `VoiceCatalog` exposé (Piper 22, espeak, Fish) | M
+| A-4 | `resolveTtsEngine(voice)` + sélection (langue/tier/dispo) | M
+| A-5 | hyperframes adopte le catalogue (Piper multi-voix, fin espeak-only) + narration dans `hyperframesPipeline` (opt-in) | M
+|===
+
+== EPIC B — HF-VOICE-CLOUD (provider cloud) ~13 pts
+
+[cols="1,3,1", options="header"]
+|===
+| US | Livrable | Effort
+| B-0 | Cadrage provider (ElevenLabs d'abord) | —
+| B-1 | `ElevenLabsTtsEngine` (N2) : `HttpClient` + JSON + `Bearer` + cache `sha1` + retry + dégradé | M
+| B-2 | Clés via `api-key-pool` (rotation/quota/audit) | M
+| B-3 | Providers supplémentaires : HeyGen, Azure/OpenAI | L
+| B-4 | Seam transport commun + retry/dégradé (miroir LLM-RESILIENCE) | M
+| B-5 | Adoption hyperframes/capsule + BDD `@voice-cloud` (stub) | M
+|===
+
+== EPIC C — HF-VOICE-QUALITY (qualité de synthèse) ~9 pts
+
+[cols="1,3,1", options="header"]
+|===
+| US | Livrable | Effort
+| C-0 | Cadrage qualité (WER/SNR, seuils, politique dégradée) | —
+| C-1 | Extraire QC pur → N1 `video.kernel.voice` (`FidelityScorer`, `WordAligner`, `SnrEstimator`) | M
+| C-2 | Boucle ASR vérif. narration hyperframes (réutilise `VoiceVerifier`) — opt-in | M
+| C-3 | Gate WER/SNR + politique dégradée | S
+| C-4 | Fidélité prononciation (`hf:pron` vs ASR) | M
+| C-5 | BDD + dogfooding réel (Piper/espeak/1 cloud, accord pilote) | M
+|===
+
+== Risques
+
+* Coût/réseau cloud (metered) → stub HTTP en CI, dogfooding = accord pilote.
+* Secrets → pool N0, zéro secret commité.
+* Régression capsule (kill `TtsEngine`) → baby-step, adaptateur conservé.
+* Pureté N1 → `KernelBoundaryAudit` (zéro processbuilder/réseau en N1).
+
+== Hors scope
+
+* LLM (koog/langchain4j).
+* Sous-titres / audio-post (déjà N1).
+* CLI HyperFrames (Node) et ses skills HeyGen/ElevenLabs/Kokoro.
+
+== Traçabilité
+
+* Contrats : `video.kernel.TextToSpeech.kt`, `capsule/TtsManager.kt`,
+  `capsule/adapter/kernel/CapsuleKernelPorts.kt`, `capsule/multilang/VoiceMapping.kt`,
+  `capsule/voice/*`, `hyperframes/.../post/EspeakTextToSpeech.kt`.
+* N0 : `contracts.i18n.SupportedLanguage`, `api-key-pool`.

@@ -2,11 +2,27 @@
 :toc:
 
 _Date création_ : 2026-05-31
-_Dernière mise à jour_ : 2026-12-12 (S-075)
-_Version_ : **0.0.21** (Maven Central + Gradle Plugin Portal, tag `v0.0.21`) ;
+_Dernière mise à jour_ : 2026-12-13 (S-077)
+_Version_ : **0.0.22** (Maven Central + Gradle Plugin Portal, tag `v0.0.22`) ;
 catalogue ws `workspace-catalog:0.0.185` (Central) ; plateforme BOM
 `education.cccp:workspace-bom:0.0.185`. Canal `jitpack` conservé mais désactivé
 (`-Pchannel=jitpack` explicite : catalogue/BOM `0.0.136`).
+
+'''
+== 🟡 EPIC HF-VOICE-PROVIDER — voix / TTS (piloté hyperframes, 3 EPICs)
+
+*Cadrage* : `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc` (constats : split-brain
+`TextToSpeech`/`capsule.TtsEngine`, moteurs dispersés, espeak par défaut, 0
+provider cloud mainstream JVM).
+
+* **EPIC A — HF-VOICE-CATALOG** (~11 pts) : N1 `VoiceSpec`/`VoiceCatalog`,
+  unification du port, `resolveTtsEngine(voice)`, hyperframes adopte Piper.
+* **EPIC B — HF-VOICE-CLOUD** (~13 pts) : `ElevenLabsTtsEngine` (+ HeyGen/Azure),
+  clés `api-key-pool`.
+* **EPIC C — HF-VOICE-QUALITY** (~9 pts) : QC pur → N1 `video.kernel.voice`,
+  ASR narration, gate WER/SNR, fidélité `hf:pron`.
+
+*Statut* : 🟡 CADRAGE (aucun US livré) — priorisation pilote (recommandation A → C → B).
 
 '''
 == ✅ Release `hyperframes-plugin 0.0.21` — maintenance (Central + Portal, S-075)
