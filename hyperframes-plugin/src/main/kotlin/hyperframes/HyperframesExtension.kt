@@ -175,6 +175,24 @@ abstract class HyperframesExtension {
     @get:Optional
     abstract val ttsVoice: Property<String>
 
+    /** A-5 — narration engine: `espeak` (default) / `piper` / `auto` (catalog selection). */
+    @get:Input
+    abstract val ttsProvider: Property<String>
+
+    /** A-5 — language code used to pick the voice from the catalog (default blank). */
+    @get:Input
+    @get:Optional
+    abstract val ttsLanguage: Property<String>
+
+    /** A-5 — Piper executable (default `piper`), resolved on the `PATH`. */
+    @get:Input
+    @get:Optional
+    abstract val piperExecutable: Property<String>
+
+    /** A-5 — run narration synthesis as part of `hyperframesPipeline` (opt-in). */
+    @get:Input
+    abstract val narrationEnabled: Property<Boolean>
+
     // ── HF-DEMO-QUALITY US-4 — studio chrome + typography ─────────────────────
 
     /** Enable the studio chrome on every scene (default `false`, backward compatible). */
@@ -321,6 +339,8 @@ abstract class HyperframesExtension {
         bgmLevelDb.convention(-18.0)
         loudnessTargetLufs.convention(-16.0)
         duckingEnabled.convention(false)
+        ttsProvider.convention("espeak")
+        narrationEnabled.convention(false)
         chromeEnabled.convention(false)
         chromeTimecode.convention(true)
         chromeCornerMarks.convention(true)

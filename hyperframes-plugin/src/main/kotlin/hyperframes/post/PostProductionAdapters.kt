@@ -99,3 +99,36 @@ class EspeakTextToSpeech(
         return result.exitCode == 0 && output.exists() && output.length() > 0L
     }
 }
+
+/**
+ * Piper-backed [TextToSpeech] (HF-VOICE-PROVIDER A-5) — local **neural**
+ * narration synthesis, ending hyperframes' espeak-only limitation.
+ *
+ * The model is a property of the adapter (a language-bound Piper model name),
+ * never of the neutral port. Piper reads the narration text on **stdin** (via
+ * [CommandRunner.runWithStdin]); a blank text or blank model degrades to
+ * `false` (the port never throws). Writes a WAV container.
+ */
+class PiperTextToSpeech(
+    private val executable: String = "piper",
+    private val model: String = "",
+    private val runner: CommandRunner = ProcessBuilderCommandRunner(),
+    private val timeoutMillis: Long = 60_000L,
+) : TextToSpeech {
+    override fun synthesize(
+        text: String,
+        output: File,
+    ): Boolean {
+        if (text.isBlank() || model.isBlank()) return false
+        output.parentFile?.mkdirs()
+        val workingDir = output.parentFile ?: File(".")
+        val result =
+            runner.runWithStdin(
+                HyperframesTtsCommand.buildPiperArgv(executable, model, output),
+                workingDir,
+                timeoutMillis,
+                text,
+            )
+        return result.exitCode == 0 && output.exists() && output.length() > 0L
+    }
+}

@@ -17,6 +17,20 @@ fun interface CommandRunner {
         workingDir: File,
         timeoutMillis: Long,
     ): CommandResult
+
+    /**
+     * Variant that feeds [stdin] to the process (Piper reads the text on stdin,
+     * unlike espeak which takes it as an argv). The default ignores [stdin] and
+     * delegates to [run] so a lambda-based fake stays valid (SAM preserved — the
+     * only abstract method remains [run]); [ProcessBuilderCommandRunner]
+     * overrides it to actually pipe the text.
+     */
+    fun runWithStdin(
+        argv: List<String>,
+        workingDir: File,
+        timeoutMillis: Long,
+        stdin: String,
+    ): CommandResult = run(argv, workingDir, timeoutMillis)
 }
 
 /** Outcome of an external command invocation. */
@@ -32,6 +46,20 @@ class ProcessBuilderCommandRunner : CommandRunner {
         argv: List<String>,
         workingDir: File,
         timeoutMillis: Long,
+    ): CommandResult = spawn(argv, workingDir, timeoutMillis, stdin = null)
+
+    override fun runWithStdin(
+        argv: List<String>,
+        workingDir: File,
+        timeoutMillis: Long,
+        stdin: String,
+    ): CommandResult = spawn(argv, workingDir, timeoutMillis, stdin)
+
+    private fun spawn(
+        argv: List<String>,
+        workingDir: File,
+        timeoutMillis: Long,
+        stdin: String?,
     ): CommandResult =
         try {
             val process =
@@ -39,6 +67,11 @@ class ProcessBuilderCommandRunner : CommandRunner {
                     .directory(workingDir)
                     .redirectErrorStream(true)
                     .start()
+            if (stdin != null) {
+                process.outputStream.bufferedWriter().use { it.write(stdin) }
+            } else {
+                process.outputStream.close()
+            }
             val completed = process.waitFor(timeoutMillis, TimeUnit.MILLISECONDS)
             if (!completed) {
                 process.destroyForcibly()

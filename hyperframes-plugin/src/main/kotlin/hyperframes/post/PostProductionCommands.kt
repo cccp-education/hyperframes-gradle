@@ -114,4 +114,14 @@ object HyperframesTtsCommand {
         argv += listOf("-w", output.absolutePath, text)
         return argv
     }
+
+    /**
+     * `piper --model <model> --output_file <output.wav>` (HF-VOICE-PROVIDER A-5).
+     * Piper reads the text on **stdin** (unlike espeak), so it is not an argv.
+     */
+    fun buildPiperArgv(
+        executable: String,
+        model: String,
+        output: File,
+    ): List<String> = listOf(executable, "--model", model, "--output_file", output.absolutePath)
 }

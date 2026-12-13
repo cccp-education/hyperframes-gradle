@@ -130,6 +130,9 @@ class HyperframesPlugin : Plugin<Project> {
             task.outputDir.set(target.layout.buildDirectory.dir("hyperframes/narration"))
             task.ttsExecutable.set(extension.ttsExecutable)
             task.ttsVoice.set(extension.ttsVoice)
+            task.ttsProvider.set(extension.ttsProvider)
+            task.ttsLanguage.set(extension.ttsLanguage)
+            task.piperExecutable.set(extension.piperExecutable)
             task.ffmpegExecutable.set(extension.ffmpegExecutable)
         }
         target.tasks.named("generateHyperframesNarration") { it.mustRunAfter("generateHyperframesHtml") }
@@ -180,6 +183,12 @@ class HyperframesPlugin : Plugin<Project> {
             task.description = "Run the full HyperFrames pipeline: AsciiDoc → HTML → MP4 → N3 metadata"
             task.group = "hyperframes"
             task.dependsOn("generateHyperframesHtml", "resolveHyperframesBgm", "renderHyperframes", "collectHyperframesRetrieve")
+            // A-5 — narration joins the pipeline only when opted in (`narration.enabled`
+            // / `hyperframes { narrationEnabled = true }`); the task stays independently
+            // invocable and is never forced.
+            if (extension.narrationEnabled.get()) {
+                task.dependsOn("generateHyperframesNarration")
+            }
         }
 
         // HF-YOUTUBE-PUBLISH US-2 — publish the rendered MP4 to the platform
