@@ -1,5 +1,5 @@
 = Musique et son — pilotes AsciiDoc
-:author: CCCP Education — Watts (hyperframes)
+:author: CCCP Education (hyperframes)
 :revdate: 2026-11-12
 :revnumber: 1.0
 :toc: macro
@@ -16,7 +16,7 @@ Le son d'une vidéo HyperFrames n'est pas un réglage caché : c'est une
 * le **document** déclare l'ambiance scène par scène
   (`[.hyperframes-music]`), les effets ponctuels (`[.hyperframes-sfx]`) et les
   arrêts (`track: none`) ;
-* la **bibliothèque** (`music-library.json`, produite par le borough `newpipe`)
+* la **bibliothèque** (`music-library.json`, produite par le projet `newpipe`)
   fournit les pistes, leur provenance et leur licence ;
 * une tâche Gradle (`resolveHyperframesBgm`) copie les pistes réellement
   référencées à côté de la composition, et **rien d'autre**.

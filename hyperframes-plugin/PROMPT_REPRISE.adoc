@@ -2,7 +2,6 @@
 :session: 076
 :date: 2026-12-12
 :status: PRET — maintenance ; release 0.0.21 publiée
-:borough: Watts
 
 '''
 
@@ -16,7 +15,7 @@
 * **S-073** — `HF-DOC-ALIGN` ✅, `HF-MEDIA-VIDEO` ✅, `HF-TEMPLATES-GOLDEN` ✅.
 * **S-074** — release **`0.0.20`** (Central `a550c5fc` + Portal, tag `v0.0.20`).
 * **S-075** — release **`0.0.21`** (maintenance : Central `4ee30a8d` + Portal,
-  tag `v0.0.21`) ; DAG MEMPHIS catalogue/BOM `0.0.185`, Gradle 9.9.4,
+  tag `v0.0.21`) ; DAG workspace-bom catalogue/BOM `0.0.185`, Gradle 9.9.4,
   conventions 0.0.29 — zéro changement fonctionnel.
 
 == État réel (2026-12-12)

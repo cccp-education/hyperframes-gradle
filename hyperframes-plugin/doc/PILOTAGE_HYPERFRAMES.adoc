@@ -10,7 +10,7 @@ toc::[]
 == Préambule
 
 Ce document est le **cadrage de pilotage** d'**HyperFrames**, expert
-fraîchement recruté dans l'écosystème des 12 boroughs. Sa mission :
+fraîchement recruté dans l'écosystème des briques documentaires. Sa mission :
 transformer des documents AsciiDoc annotés en vidéos MP4, en s'intégrant
 aux pipelines existants (slider-gradle/reveal.js, codex-gradle/PDF,
 capsule-gradle/WebM).

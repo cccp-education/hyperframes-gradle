@@ -11,7 +11,7 @@ catalogue ws `workspace-catalog:0.0.185` (Central) ; plateforme BOM
 '''
 == ✅ Release `hyperframes-plugin 0.0.21` — maintenance (Central + Portal, S-075)
 
-* **DAG N0→N2** : MEMPHIS `workspace-bom`/`catalogue 0.0.184 → 0.0.185`
+* **DAG N0→N2** : workspace-bom `workspace-bom`/`catalogue 0.0.184 → 0.0.185`
   (bundle Central `4d723cf6-0b25-4a82-b152-c2f9796dcbc3`, AUTOMATIC, déclare
   `hyperframes-plugin 0.0.21`) → hyperframes re-pin `0.0.185` + toml `0.0.21`
   → **Central bundle `4ee30a8d-0ede-41d7-8c29-e42f86920bed`** (AUTOMATIC) +
@@ -26,7 +26,7 @@ catalogue ws `workspace-catalog:0.0.185` (Central) ; plateforme BOM
 '''
 == ✅ Release `hyperframes-plugin 0.0.20` — Central + Portal (S-074)
 
-* **DAG N0→N2** : MEMPHIS `workspace-bom`/`workspace-catalog 0.0.180 → 0.0.181`
+* **DAG N0→N2** : workspace-bom `workspace-bom`/`workspace-catalog 0.0.180 → 0.0.181`
   (bundle Central `e3346aa7-d452-4ad0-9e5e-e6ed3af3ac0e`, AUTOMATIC, catalogue
   déclare `hyperframes-plugin 0.0.20`) → hyperframes re-pin `0.0.181` + toml
   `0.0.20` → **Central bundle `a550c5fc-afd1-413e-8e7c-559f399733a1`**
@@ -42,7 +42,7 @@ catalogue ws `workspace-catalog:0.0.185` (Central) ; plateforme BOM
 
 == EPICs issus de l'audit vision S-072 — état S-073
 
-L'audit de la vision (tous les documents du borough) a révélé des capacités
+L'audit de la vision (tous les documents du projet) a révélé des capacités
 décrites mais non couvertes par un EPIC. Trois EPICs sont cadrés, à exécuter.
 
 === ✅ EPIC HF-MEDIA-VIDEO — fond vidéo par scène (+ poster) — TERMINÉ (S-073)
@@ -166,7 +166,7 @@ la référence. `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-li
 
 == ✅ Session 069 — release `0.0.18` (Maven Central + Plugin Portal)
 
-* DAG N0→N2 : MEMPHIS catalogue `0.0.177` (`asciidoc-kernel 0.1.0` +
+* DAG N0→N2 : workspace-bom catalogue `0.0.177` (`asciidoc-kernel 0.1.0` +
   `hyperframes-plugin 0.0.18`, bundle `9cad6efb`) → hyperframes re-pin
   `catalogue/BOM 0.0.177` + toml `0.0.18` → Central bundle `ebb70075` +
   Portal `publishPlugins`, tag `v0.0.18`.
@@ -179,7 +179,7 @@ la référence. `asciidoc-kmp 0.1.5` ne publie pas le préprocesseur ligne-à-li
   `include::[leveloffset/tags/lines]` / conditionnels (warning) — jamais de
   modèle silencieusement divergent.
 * `asciidoc-kernel 0.1.1` : POM importe `workspace-bom` (MEM-AK-2), titres
-  normalisés (`PlainTitles` supprimé). DAG MEMPHIS catalogue `0.0.178`.
+  normalisés (`PlainTitles` supprimé). DAG workspace-bom catalogue `0.0.178`.
 * Central bundle `23cdf9f4` + Portal `publishPlugins`, tag `v0.0.19`.
 * Rapport `.agents/sessions/070-release-0.0.19-kmp-guard.adoc`.
 
@@ -221,7 +221,7 @@ BACKLOG ; reprises ici pour que le backlog canonique porte l'état complet.
   redondante (repositories, POM, compatibilité). `help` + ktlint VERTS.
   Rapport `066-conventions-adoption.adoc`.
 * **Kotlin 2.5.0 (2026-12-11)** : `2.4.10 → 2.5.0`, conventions `0.0.27 → 0.0.28`,
-  catalogue MEMPHIS `0.0.176`. Rapport `KOTLIN_2_5_0_ALIGNMENT.adoc`.
+  catalogue workspace-bom `0.0.176`. Rapport `KOTLIN_2_5_0_ALIGNMENT.adoc`.
 
 '''
 == ✅ Session 060 — CNV-17 (JitPack canal unique)
@@ -287,14 +287,14 @@ est lu par TTS par scène puis **muxé** dans le MP4.
 | US-8 | docs (`doc/PILOTAGE_HYPERFRAMES.adoc` + README) | ✅ S-059
 |===
 
-=== ✅ HF-MUSIC-LIBRARY — BGM issu du borough newpipe
+=== ✅ HF-MUSIC-LIBRARY — BGM issu du projet newpipe
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_HF_MUSIC_LIBRARY.adoc` (9 US ~21 pts).
 
 |===
 | US | Livrable | Statut
 
-| US-1 | newpipe (Nashville) producteur `music-library.json` (provenance/licence) | ✅ S-004
+| US-1 | newpipe (producteur) `music-library.json` (provenance/licence) | ✅ S-004
 | US-2 | N1 `video.kernel.music` (modèle + sélecteur déterministe) — `video-kernel 0.8.0` | ✅ S-201 (JitPack)
 | US-3 | DSL son + séquence documentaire (`hyperframes.sound`) | ✅ S-052
 | US-4 | résolution + copie des assets (`MusicAssetPlanner`, `resolveHyperframesBgm`, DSL `music { }`) | ✅ S-053
@@ -316,7 +316,7 @@ adoption capsule pilotée ici : code capsule).
 '''
 == ✅ Release `hyperframes-plugin 0.0.14` — Maven Central (S-046)
 
-DAG MEMPHIS `0.0.115` (`0e74a6a8`, propagation 200) → hyperframes re-pin
+DAG workspace-bom `0.0.115` (`0e74a6a8`, propagation 200) → hyperframes re-pin
 `workspace-catalog/BOM 0.0.115` + toml `0.0.14` → **Central bundle `11eb9906`**
 (AUTOMATIC), propagation repo1 200 (plugin + marker). Contenu : adoption
 `video-kernel 0.7.0` (PUBLISH-ADAPTER-N1) + `youtube-auth-plugin 0.0.2` +
@@ -338,7 +338,7 @@ _Dogfooding_ : tween vérifié, `lint` 0/0, `check` passed (2 warnings Craft).
 '''
 == ✅ Release `hyperframes-plugin 0.0.13` — Maven Central (S-045)
 
-DAG MEMPHIS `workspace-bom/catalog 0.0.114` (`55aa4fba`, propagation 200) →
+DAG workspace-bom `workspace-bom/catalog 0.0.114` (`55aa4fba`, propagation 200) →
 hyperframes re-pin `workspace-catalog/BOM 0.0.114` + toml `0.0.13` → **Central
 bundle `70d29242`** (AUTOMATIC), propagation repo1 200 (plugin + marker).
 Contenu : `HF-DEMO-QUALITY US-6` fond média par scène. **Règle 2 « accord
@@ -360,7 +360,7 @@ _Dogfooding_ : `lint` 0/0, `check` passed (Layout 0/9, Contrast 8/8 AA). CI vert
 '''
 == ✅ Release `hyperframes-plugin 0.0.12` — Maven Central (S-043)
 
-DAG MEMPHIS `workspace-bom/catalog 0.0.113` (`455f513d`, propagation 200) →
+DAG workspace-bom `workspace-bom/catalog 0.0.113` (`455f513d`, propagation 200) →
 hyperframes re-pin `workspace-catalog/BOM 0.0.113` → **Central bundle
 `097dea25`** (AUTOMATIC), propagation repo1 200 (plugin + marker). Contenu :
 VK-4 US-4e narration silence (2ᵉ consommateur `video-kernel 0.6.0`). YouTube
@@ -385,7 +385,7 @@ _Rapport_ : `.agents/sessions/042-vk4-us4e-narration-silence.adoc`.
 '''
 == ✅ Release corrective `hyperframes-plugin 0.0.11` — Maven Central (S-041)
 
-DAG N0→N2 : MEMPHIS BOM/catalog `0.0.107 → 0.0.108` (bundle `566b2ba8`,
+DAG N0→N2 : workspace-bom BOM/catalog `0.0.107 → 0.0.108` (bundle `566b2ba8`,
 propagation repo1 200) → hyperframes re-pin `workspace-catalog/BOM 0.0.108` +
 toml `0.0.11` → **Central bundle `5e1db54d`** (AUTOMATIC), propagation repo1 200
 (plugin + marker). Contenu S-040 : `@font-face … src: local(...)` par famille
@@ -395,7 +395,7 @@ par le dogfooding chrome/entrées. Rapports `.agents/sessions/040-…` +
 
 == ✅ Release `hyperframes-plugin 0.0.10` — Maven Central (S-039)
 
-Release DAG N0→N2 : **MEMPHIS** `workspace-bom`/catalog `0.0.105 → 0.0.106`
+Release DAG N0→N2 : **workspace-bom** `workspace-bom`/catalog `0.0.105 → 0.0.106`
 (`hyperframes-plugin = "0.0.10"`, bundle `2a6cabd8`, propagation repo1 200) →
 hyperframes re-pin `workspace-catalog/BOM 0.0.106` + toml local `0.0.10` →
 **Central `hyperframes-plugin 0.0.10`** (bundle `ca092903`, AUTOMATIC ;
@@ -405,7 +405,7 @@ propagation repo1 200 plugin + marker). Contenu : `HF-DEMO-QUALITY` US-4
 
 == ✅ Release `hyperframes-plugin 0.0.9` — Maven Central (S-035)
 
-Release DAG N0→N2 (accord pilote) : **MEMPHIS** `workspace-bom`/catalog
+Release DAG N0→N2 (accord pilote) : **workspace-bom** `workspace-bom`/catalog
 `0.0.98 → 0.0.99` (bundle `341922a4`, `hyperframes-plugin = "0.0.9"` +
 `video-kernel = "0.5.0"`) → hyperframes re-pin `workspace-catalog/BOM 0.0.99` +
 toml local `hyperframes 0.0.8 → 0.0.9` → **Central `hyperframes-plugin 0.0.9`**
@@ -417,7 +417,7 @@ Rapport `.agents/sessions/035-hf-youtube-publish-cadrage-us1-kernel.adoc`.
 == ✅ EPIC HF-DEMO-QUALITY — Démo de référence + portage des capacités au DSL (TERMINÉ S-038)
 
 _Cadre_ : `demo-video/` (composition HyperFrames autonome, sources + médias libres
-de droit) est la **cible qualité** du borough : contenu dense, animations
+de droit) est la **cible qualité** du projet : contenu dense, animations
 chorégraphiées, transitions, chrome de plateau, médias PD/CC0. Le DSL du plugin
 (`HyperframesHtmlProcessor`) ne sait pas encore exprimer ces capacités.
 
@@ -458,7 +458,7 @@ Rapport `.agents/sessions/036-hf-youtube-publish-us4-status.adoc` (§ qualité v
 == ⏸️ EPIC HF-YOUTUBE-PUBLISH — Déploiement YouTube industrialisé (transverse, S-035) — GELÉ (S-037)
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_HF_YOUTUBE_PUBLISH.adoc`.
-_Session_ : transverse hyperframes (Watts) + video-kernel (N1) + capsule (Détroit).
+_Session_ : transverse hyperframes + video-kernel (N1) + capsule.
 
 Publier automatiquement une vidéo produite sur la chaîne `@cccp.education`
 (upload **OAuth 2.0** `videos.insert` resumable + `thumbnails.set`) avec titre,
@@ -484,7 +484,7 @@ lecture publique. Guide de génération : cadrage §2.2.
   `HttpTransport` seam, `YouTubeCredentialsLoader`, resolver, `ChapterLineParser`,
   tâche `publishHyperframesToYouTube` (groupe `deploy`, opt-in), `youtube_example.yaml`.
   **Aucun SDK Google** (D3). 5 unit + BDD `@publish` (fake transport). | hyperframes | ✅ S-035
-| US-1c | Alignement MEMPHIS `workspace-bom`/`workspace-catalog` (`0.0.99` : `video-kernel 0.5.0`) | MEMPHIS | ✅ S-035
+| US-1c | Alignement workspace-bom `workspace-bom`/`workspace-catalog` (`0.0.99` : `video-kernel 0.5.0`) | workspace-bom | ✅ S-035
 | US-3a | Adoption capsule du modèle neutre (`YouTubeChaptersFormatter.formatTimestamp` +
   `VideoDescriptionBuilder.FORBIDDEN_CHARS` délégués au noyau ; `video-kernel 0.5.0`). | capsule | ✅ S-035
 | US-3b | Tâche `publishCapsuleToYouTube` + adaptateur YouTube (décision (a)
@@ -493,7 +493,7 @@ lecture publique. Guide de génération : cadrage §2.2.
 | US-4 | **BDD `@publish` sur les deux moteurs** : hyperframes (4 scénarios + TestKit
   hermétique) + capsule (5 scénarios + TestKit hermétique, S-207). | hyperframes + capsule | ✅ S-035/S-036/S-207
 | US-4b | **Dogfooding réel** (upload `@cccp.education` — accord pilote explicite). | hyperframes + capsule | ⏸️ GELÉ (S-037 : YouTube hors scope) — **mock offline** disponible : `publish.platform = "mock"` → `MockVideoPublisher` (aucun réseau, `Published` déterministe) pour exercer le pipeline sans upload
-| US-5 | Release `hyperframes-plugin 0.0.9` (DAG MEMPHIS `0.0.99`). | — | ✅ S-035
+| US-5 | Release `hyperframes-plugin 0.0.9` (DAG workspace-bom `0.0.99`). | — | ✅ S-035
 |===
 
 _Session 036 (2026-10-17)_ : couverture fonctionnelle TestKit hyperframes
@@ -509,7 +509,7 @@ des logs secret), `video-kernel` ports VK-4 (frontière noyau ↔ adapter N2).
 '''
 == ✅ Release `hyperframes-plugin 0.0.8` — Maven Central (S-034)
 
-Release DAG N0→N2 (accord pilote) : **MEMPHIS** `workspace-bom`/catalog
+Release DAG N0→N2 (accord pilote) : **workspace-bom** `workspace-bom`/catalog
 `0.0.97 → 0.0.98` (`hyperframes-plugin = "0.0.8"`, bundle `59a780ce`, PUBLISHED,
 repo1 200) → hyperframes re-pin `workspace-catalog/BOM 0.0.98` + toml local `0.0.8`
 → **Central `0.0.8`** (bundle `a34abddf`, AUTOMATIC). Contenu : HF-CR4 suite
@@ -530,12 +530,12 @@ corrigé (setup 2,3 s, toutes les scènes rendues). **Preuve** : `hyperframes li
 12/12 WCAG AA) ; rendu **1920×1080 / 26 s** iso-comportement (1 376 948 o).
 Rapport `.agents/sessions/033-hf-cr4-suite-subcompositions.adoc`.
 
-*Reste* : Release `0.0.8` (DAG MEMPHIS `0.0.98 → 0.0.99`).
+*Reste* : Release `0.0.8` (DAG workspace-bom `0.0.98 → 0.0.99`).
 
 '''
 == ✅ Release `hyperframes-plugin 0.0.7` — Maven Central (S-032)
 
-Release DAG N0→N2 (accord pilote) : **MEMPHIS** `workspace-bom`/catalog
+Release DAG N0→N2 (accord pilote) : **workspace-bom** `workspace-bom`/catalog
 `0.0.96 → 0.0.97` (`hyperframes-plugin = "0.0.7"`, bundle `5bb28984`, PUBLISHED,
 propagation repo1 200) → hyperframes re-pin `workspace-catalog/BOM 0.0.96 → 0.0.97`
 + toml local `0.0.6 → 0.0.7` → **Central `0.0.7`** (bundle `1e5c734d`, AUTOMATIC).
@@ -555,13 +555,13 @@ GSAP **hors-ligne externe**, **design system embarqué**. Templates `DataChartTe
 **Preuve** : `hyperframes check` **passed** (0 err, 0 layout, 12/12 WCAG AA) ;
 vidéo **1920×1080 / 26 s**. Rapport `.agents/sessions/031-hf-cr4-publication-composition.adoc`.
 
-*Reste* : (A) CI — pousser + vérifier le run `Test` ; (B) release `0.0.7` (DAG MEMPHIS
+*Reste* : (A) CI — pousser + vérifier le run `Test` ; (B) release `0.0.7` (DAG workspace-bom
 → hyperframes) ; (C) réduire les 7 warnings `nested_structure_needs_subcomposition`.
 
 '''
 == ✅ Release corrective `hyperframes-plugin 0.0.6` — Maven Central (S-029)
 
-Release DAG (accord pilote) : MEMPHIS catalogue/BOM `0.0.96` → re-pin hyperframes
+Release DAG (accord pilote) : workspace-bom catalogue/BOM `0.0.96` → re-pin hyperframes
 `workspace-catalog/BOM 0.0.95 → 0.0.96` + toml local `0.0.5 → 0.0.6` → Central `0.0.6`
 (bundle `71616cda`). Contenu : fix bug audio-post BGM/ducking (S-028) + garde
 d'intégration réel. Rapport `.agents/sessions/029-release-0.0.6.adoc`.
@@ -569,7 +569,7 @@ d'intégration réel. Rapport `.agents/sessions/029-release-0.0.6.adoc`.
 '''
 == ✅ Release `hyperframes-plugin 0.0.5` — Maven Central (S-027)
 
-Release DAG N0→N1→N2 (accord pilote) : MEMPHIS catalogue/BOM `0.0.95`
+Release DAG N0→N1→N2 (accord pilote) : workspace-bom catalogue/BOM `0.0.95`
 (`hyperframes-plugin = "0.0.5"`, bundle `bf6e4b33`) → re-pin hyperframes
 `workspace-catalog 0.0.90 → 0.0.95` + platform `workspace-bom 0.0.90 → 0.0.95`
 + toml local `0.0.4 → 0.0.5` → **Central `0.0.5`** (bundle `dbdfa6fb`, AUTOMATIC).
@@ -956,7 +956,7 @@ activable via extension Gradle `pronunciationDomain.set("video-fr")`.
 [NOTE]
 ====
 Le plugin est un artefact OSS générique (AsciiDoc → vidéo). Les dictionnaires
-embarqués couvrent uniquement le vocabulaire de la production vidéo. Un borough
+embarqués couvrent uniquement le vocabulaire de la production vidéo. Un projet
 consommateur avec un vocabulaire métier privé (formation réglementaire, médecine, juridique...)
 injecte son propre dictionnaire via configuration Gradle, sans l'embarquer dans le
 plugin public.
@@ -1073,7 +1073,7 @@ réelle, sonde le MP4 (`ffprobe`) : non-vide + durée > 0. Preuve run `385815216
 |===
 
 '''
-== ✅ EPIC MEM-CAT-ROLLOUT — Adoption version catalog workspace (S-028, cross-borough MEMPHIS)
+== ✅ EPIC MEM-CAT-ROLLOUT — Adoption version catalog workspace (S-028, cross-projet workspace-bom)
 
 _Origine : demande pilote S-028 (workspace-bom) — généralisation du pattern
 version catalog prouvé par le pilote bakery (S-208). Référentiel :
@@ -1088,7 +1088,7 @@ version catalog prouvé par le pilote bakery (S-208). Référentiel :
 
 .Valeur
 Version du plugin depuis la source unique de vérité (`ws.versions.*`)
-— élimine les bumps éparpillés cross-borough (hyperframes était à 0.0.7).
+— élimine les bumps éparpillés cross-projet (hyperframes était à 0.0.7).
 
 .Critères d'acceptation
 - [x] `hyperframes-plugin/settings.gradle.kts` : `create("ws") { from("education.cccp:workspace-catalog:0.0.30") }` (pin unique D4)
