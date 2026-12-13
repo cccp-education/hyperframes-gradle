@@ -1,7 +1,7 @@
 = CADRAGE — EPIC HF-ASCIIDOC-TEXT-CONTRACT (hyperframes / hyperframes-gradle)
 :session: 076
 :date: 2026-12-12
-:statut: 🟡 CADRAGE — US-0
+:statut: ✅ TERMINÉ — US-0→US-4 (S-003/S-004/S-076)
 :toc:
 
 == Objectif
@@ -115,13 +115,16 @@ des titres + le texte des blocs à rôle.
 |===
 | US | Livrable | Statut | Effort
 | US-0 | Cadrage (ce document) + backlog/prompt-reprise | ✅ S-076 | —
-| US-1 | **kernel** — corriger le PR (`it.text` + ktlint), projeter `sourceText` au niveau feuille dans `mapInlines`, supprimer `SMART_CHARACTERS`/`sourceLike`/`mapTitle` | 🟡 À FAIRE | S
-| US-2 | **kernel** — fixture de contrat + étendre `AsciiDocEngineContractTest` (titres **et** paragraphes, guillemets littéraux, `{attr}`), nettoyage D6 (branches mortes + garde « zéro Include/ConditionalBlock ») | 🟡 À FAIRE | M
-| US-3 | **release** — kernel `0.1.2` (DAG kernel → workspace-bom catalogue/BOM → hyperframes bump), retrait `KmpPreprocessorGuard` + KDoc stale (D7) | 🟡 À FAIRE | M
-| US-4 | **hyperframes** — étendre `RealDeckReadParityTest` aux paragraphes, `doc/ASCIIDOC_ENGINE.adoc` (contrat author-text + décision attributs non résolus), dogfooding 5 decks × 2 moteurs | 🟡 À FAIRE | M
+| US-1 | **kernel** — corriger le PR (`it.text` + ktlint), projeter `sourceText` au niveau feuille dans `mapInlines`, supprimer `SMART_CHARACTERS`/`sourceLike`/`mapTitle` | ✅ S-003 | S
+| US-2 | **kernel** — fixture de contrat + étendre `AsciiDocEngineContractTest` (titres **et** paragraphes, guillemets littéraux, `{attr}`), nettoyage D6 (branches mortes + garde « zéro Include/ConditionalBlock ») | ✅ S-004 | M
+| US-3 | **release** — kernel `0.1.2` (DAG kernel → workspace-bom catalogue/BOM → hyperframes bump), retrait `KmpPreprocessorGuard` + KDoc stale (D7) | ✅ S-003/S-076 | M
+| US-4 | **hyperframes** — étendre `RealDeckReadParityTest` aux paragraphes, `doc/ASCIIDOC_ENGINE.adoc` (contrat author-text + décision attributs non résolus), dogfooding 5 decks × 2 moteurs | ✅ S-076 | M
 |===
 
-_Pré-requis US-1_ : PR #1 draft → vert CI (compile + ktlint) avant merge.
+_Clôture_ : US-1 ✅ S-003 (PR #2 mergée, author text) · US-2 ✅ S-004 (parité
+paragraphes inter-moteurs + D6) · US-3 ✅ S-003/S-076 (kernel 0.1.2, BOM/catalogue
+0.0.186, hyperframes 0.0.22, garde retirée) · US-4 ✅ S-076 (parité paragraphes +
+`doc/ASCIIDOC_ENGINE.adoc`). **EPIC TERMINÉ 5/5.**
 
 == Risques
 
