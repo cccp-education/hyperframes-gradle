@@ -9,6 +9,8 @@ import java.io.File
 import java.nio.file.Path
 import java.util.concurrent.TimeUnit
 import kotlin.test.assertContains
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
@@ -92,6 +94,47 @@ class HyperframesPostProcessTest {
         val result = runner("generateHyperframesNarration")
 
         assertContains(result.output, "narration is silent")
+    }
+
+    @Test
+    fun `generateHyperframesNarration re-synthesizes a take when its text changes and drops leftover takes`() {
+        // A fake espeak: writes "take:<text>" to the `-w` output, and counts its calls.
+        val calls = projectDir.resolve("calls.log")
+        val fakeTts =
+            projectDir.resolve("fake-espeak.sh").apply {
+                writeText(
+                    "#!/bin/sh\n" +
+                        "while [ \"$1\" != \"-w\" ]; do shift; done\n" +
+                        "printf 'take:%s' \"$3\" > \"$2\"\n" +
+                        "echo call >> \"${calls.absolutePath}\"\n",
+                )
+                setExecutable(true)
+            }
+        projectDir.resolve("build.gradle.kts").appendText(
+            "\nhyperframes { ttsExecutable.set(\"${fakeTts.absolutePath}\") }\n",
+        )
+        val html = projectDir.resolve("build/hyperframes/index.html").apply { parentFile.mkdirs() }
+        val take1 = projectDir.resolve("build/hyperframes/narration/narration-1.wav")
+        val take2 = projectDir.resolve("build/hyperframes/narration/narration-2.wav")
+
+        html.writeText(
+            """<div id="stage"><div class="hyperframes-track"><p>Bonjour</p></div>""" +
+                """<div class="hyperframes-track"><p>Au revoir</p></div></div>""",
+        )
+        runner("generateHyperframesNarration")
+        assertEquals("take:Bonjour", take1.readText())
+        assertEquals("take:Au revoir", take2.readText())
+
+        // Same text: the takes are reused, nothing is synthesized again.
+        runner("generateHyperframesNarration", "--rerun-tasks")
+        assertEquals(2, calls.readLines().size)
+
+        // Corrected first sentence, second scene removed.
+        html.writeText("""<div id="stage"><div class="hyperframes-track"><p>Bonsoir</p></div></div>""")
+        runner("generateHyperframesNarration")
+        assertEquals("take:Bonsoir", take1.readText())
+        assertFalse(take2.exists(), "a take left over from a longer document must not be muxed")
+        assertEquals(3, calls.readLines().size)
     }
 
     private fun ffmpegOnPath(): Boolean =

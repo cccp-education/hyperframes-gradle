@@ -54,11 +54,8 @@ class ElevenLabsTextToSpeech(
             attempt++
             val response = transport.post(url, headers, body)
             if (response.isSuccess && response.body.isNotEmpty()) {
-                return runCatching {
-                    output.parentFile?.mkdirs()
-                    output.writeBytes(response.body)
-                    output.exists() && output.length() > 0L
-                }.getOrDefault(false)
+                // Atomic: a reader never sees a half-written take.
+                return AtomicAudioFile.write(output, response.body)
             }
         }
         return false

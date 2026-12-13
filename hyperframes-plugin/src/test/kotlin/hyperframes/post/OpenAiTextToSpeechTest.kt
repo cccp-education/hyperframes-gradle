@@ -37,7 +37,7 @@ class OpenAiTextToSpeechTest {
         assertThat(capturedBody).contains("\"input\":\"Bonjour le monde\"")
         assertThat(capturedBody).contains("\"voice\":\"alloy\"")
         assertThat(capturedBody).contains("\"model\":\"gpt-4o-mini-tts\"")
-        assertThat(capturedBody).contains("\"response_format\":\"mp3\"")
+        assertThat(capturedBody).contains("\"response_format\":\"wav\"")
     }
 
     @Test
