@@ -7,6 +7,9 @@ import hyperframes.post.NarrationSilenceCheck
 import hyperframes.post.NarrationTrackExtractor
 import hyperframes.post.PiperTextToSpeech
 import hyperframes.voice.HyperframesVoiceMapping
+import hyperframes.voice.SnrEstimator
+import hyperframes.voice.VoiceQualityGate
+import hyperframes.voice.VoiceQualityVerdict
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.Property
@@ -100,6 +103,10 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     @get:Optional
     abstract val ffmpegExecutable: Property<String>
 
+    /** C-3 — run the SNR quality gate on the produced takes (opt-in, default false). */
+    @get:Input
+    abstract val voiceQualityEnabled: Property<Boolean>
+
     @TaskAction
     fun synthesizeNarration() {
         val htmlFile = File(htmlDir.asFile.get(), "index.html")
@@ -148,6 +155,21 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
                 file.name,
             )
         }
+
+        // HF-VOICE-PROVIDER C-3 — opt-in SNR quality gate on the produced takes.
+        // The WER half needs ASR (US-C-2); without it the gate is Degraded, never
+        // read as clean.
+        if (voiceQualityEnabled.getOrElse(false)) {
+            narrationFiles.forEach { file ->
+                val snrDb = probe.probe(file)?.let { SnrEstimator.estimate(it) }
+                when (val verdict = VoiceQualityGate.evaluate(score = null, snrDb = snrDb)) {
+                    is VoiceQualityVerdict.Pass -> logger.lifecycle("quality {}: pass (snr={} dB)", file.name, snrDb)
+                    is VoiceQualityVerdict.Fail -> logger.warn("quality {}: fail {}", file.name, verdict.reasons)
+                    is VoiceQualityVerdict.Degraded -> logger.warn("quality {}: degraded — {}", file.name, verdict.reason)
+                }
+            }
+        }
+
         logger.lifecycle(
             "generateHyperframesNarration: {} narration file(s) in {}, {} silent",
             produced,

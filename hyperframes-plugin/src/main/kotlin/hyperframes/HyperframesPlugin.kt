@@ -136,6 +136,7 @@ class HyperframesPlugin : Plugin<Project> {
             task.elevenLabsApiKey.set(extension.elevenLabsApiKey)
             task.elevenLabsVoiceId.set(extension.elevenLabsVoiceId)
             task.elevenLabsModel.set(extension.elevenLabsModel)
+            task.voiceQualityEnabled.set(extension.voiceQualityEnabled)
             task.ffmpegExecutable.set(extension.ffmpegExecutable)
         }
         target.tasks.named("generateHyperframesNarration") { it.mustRunAfter("generateHyperframesHtml") }

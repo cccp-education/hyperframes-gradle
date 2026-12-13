@@ -194,6 +194,10 @@ abstract class HyperframesExtension {
     @get:Input
     abstract val narrationEnabled: Property<Boolean>
 
+    /** C-3 — run the narration quality gate (SNR) on the produced takes (opt-in). */
+    @get:Input
+    abstract val voiceQualityEnabled: Property<Boolean>
+
     /** B — ElevenLabs API key (secret: env / git-ignored; never logged or cached). */
     @get:Internal
     abstract val elevenLabsApiKey: Property<String>
@@ -356,6 +360,7 @@ abstract class HyperframesExtension {
         duckingEnabled.convention(false)
         ttsProvider.convention("espeak")
         narrationEnabled.convention(false)
+        voiceQualityEnabled.convention(false)
         elevenLabsModel.convention("eleven_multilingual_v2")
         chromeEnabled.convention(false)
         chromeTimecode.convention(true)
