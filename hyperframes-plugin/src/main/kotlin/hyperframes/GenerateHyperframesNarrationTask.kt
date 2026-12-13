@@ -6,10 +6,6 @@ import hyperframes.post.EspeakTextToSpeech
 import hyperframes.post.NarrationSilenceCheck
 import hyperframes.post.NarrationTrackExtractor
 import hyperframes.post.PiperTextToSpeech
-import hyperframes.voice.HyperframesVoiceMapping
-import hyperframes.voice.SnrEstimator
-import hyperframes.voice.VoiceQualityGate
-import hyperframes.voice.VoiceQualityVerdict
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.Property
@@ -23,6 +19,10 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 import video.kernel.TextToSpeech
+import video.kernel.voice.SnrEstimator
+import video.kernel.voice.VoiceMapping
+import video.kernel.voice.VoiceQualityGate
+import video.kernel.voice.VoiceQualityVerdict
 import video.kernel.voice.VoiceSelection
 import video.kernel.voice.VoiceSelector
 import java.io.File
@@ -182,7 +182,7 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
      * A-5 — resolves the narration engine:
      * `espeak` (default, backward compatible — `ttsExecutable`/`ttsVoice` as-is),
      * `piper` (neural), or `auto` (the N1 [VoiceSelector] over
-     * [HyperframesVoiceMapping.voiceCatalog], Piper preferred).
+     * [VoiceMapping.voiceCatalog], Piper preferred).
      */
     private fun resolveTts(): TextToSpeech =
         when (ttsProvider.orNull?.ifBlank { null }?.lowercase()) {
@@ -202,13 +202,13 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     private fun espeakEngine(languageCode: String): TextToSpeech =
         EspeakTextToSpeech(
             executable = ttsExecutable.orNull ?: "espeak",
-            voice = HyperframesVoiceMapping.espeakVoice(languageCode) ?: (ttsVoice.orNull ?: ""),
+            voice = VoiceMapping.espeakVoice(languageCode) ?: (ttsVoice.orNull ?: ""),
         )
 
     private fun piperEngine(languageCode: String): TextToSpeech =
         PiperTextToSpeech(
             executable = piperExecutable.orNull ?: "piper",
-            model = HyperframesVoiceMapping.piperModel(languageCode) ?: "",
+            model = VoiceMapping.piperModel(languageCode) ?: "",
         )
 
     private fun elevenLabsEngine(): TextToSpeech =
@@ -219,7 +219,7 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
         )
 
     private fun selectFromCatalog(languageCode: String): TextToSpeech =
-        when (val selection = VoiceSelector.select(HyperframesVoiceMapping.voiceCatalog(), languageCode = languageCode)) {
+        when (val selection = VoiceSelector.select(VoiceMapping.voiceCatalog(), languageCode = languageCode)) {
             is VoiceSelection.Selected -> if (selection.voice.provider == "piper") piperEngine(languageCode) else espeakEngine(languageCode)
             is VoiceSelection.Rejected -> espeakEngine()
         }

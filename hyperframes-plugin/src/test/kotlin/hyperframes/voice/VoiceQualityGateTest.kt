@@ -1,5 +1,10 @@
 package hyperframes.voice
 
+import video.kernel.voice.FidelityScorer
+import video.kernel.voice.SnrEstimator
+import video.kernel.voice.VoiceQualityGate
+import video.kernel.voice.VoiceQualityThresholds
+import video.kernel.voice.VoiceQualityVerdict
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

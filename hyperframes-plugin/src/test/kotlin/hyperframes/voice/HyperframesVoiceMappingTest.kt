@@ -1,6 +1,7 @@
 package hyperframes.voice
 
 import contracts.i18n.LanguageCatalog
+import video.kernel.voice.VoiceMapping
 import video.kernel.voice.VoiceSelector
 import video.kernel.voice.VoiceTier
 import kotlin.test.Test
@@ -8,13 +9,13 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 
 /**
- * HF-VOICE-PROVIDER A-5 — [HyperframesVoiceMapping.voiceCatalog] exposes the
+ * HF-VOICE-PROVIDER A-5 — [VoiceMapping.voiceCatalog] exposes the
  * per-language Piper/espeak mapping as the neutral N1 `VoiceCatalog`.
  */
 class HyperframesVoiceMappingTest {
     @Test
     fun `the catalog has one neural and one formant voice per language`() {
-        val catalog = HyperframesVoiceMapping.voiceCatalog()
+        val catalog = VoiceMapping.voiceCatalog()
 
         assertEquals(LanguageCatalog.ALL.size * 2, catalog.voices.size)
         LanguageCatalog.ALL.forEach { language ->
@@ -29,7 +30,7 @@ class HyperframesVoiceMappingTest {
 
     @Test
     fun `a language selection prefers the neural piper voice`() {
-        val selection = VoiceSelector.select(HyperframesVoiceMapping.voiceCatalog(), languageCode = "fr")
+        val selection = VoiceSelector.select(VoiceMapping.voiceCatalog(), languageCode = "fr")
 
         val selected = selection as video.kernel.voice.VoiceSelection.Selected
         assertEquals("piper-fr", selected.voice.id)
@@ -37,7 +38,7 @@ class HyperframesVoiceMappingTest {
 
     @Test
     fun `the fr piper model and espeak voice are defined`() {
-        assertEquals("fr_FR-siwis-medium", HyperframesVoiceMapping.piperModel("fr"))
-        assertEquals("fr", HyperframesVoiceMapping.espeakVoice("fr"))
+        assertEquals("fr_FR-siwis-medium", VoiceMapping.piperModel("fr"))
+        assertEquals("fr", VoiceMapping.espeakVoice("fr"))
     }
 }

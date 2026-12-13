@@ -1,5 +1,7 @@
 package hyperframes.post
 
+import video.kernel.voice.TtsHttpResponse
+import video.kernel.voice.TtsHttpTransport
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpClient.Redirect.NORMAL
