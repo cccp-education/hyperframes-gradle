@@ -2,7 +2,7 @@
 :toc:
 
 Référence de **qualité de contenu, d'animation et de transition** pour la sortie
-HyperFrames du borough (AsciiDoc → vidéo). Composition HyperFrames autonome
+HyperFrames (AsciiDoc → vidéo). Composition HyperFrames autonome
 (vidéo explicative 48 s, 1920 × 1080, 30 fps), enrichie de médias libres de droit.
 
 _Ce dossier n'est pas produit par le plugin Gradle_ : c'est la **cible qualité**

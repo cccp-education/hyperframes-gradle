@@ -3,9 +3,8 @@
 Turn an annotated AsciiDoc document into a deterministic MP4 through the
 https://github.com/heygen-com/hyperframes[HyperFrames] engine (Apache 2.0).
 
-`education.cccp.hyperframes` is the N2 Gradle plugin of the *Watts* borough: the
-document is the source of truth for **visuals, narration and sound** — no manual
-post-production.
+`education.cccp.hyperframes` is an N2 Gradle plugin: the document is the source
+of truth for **visuals, narration and sound** — no manual post-production.
 
 '''
 == Requirements
@@ -99,7 +98,7 @@ offset: 0.8
 ====
 
 The tracks come from a **versioned manifest** (`music-library.json`) produced by
-the `newpipe` borough; the audio itself stays gitignored. The library is
+the `newpipe` project; the audio itself stays gitignored. The library is
 fail-closed on licences (`own`, `cc0`, `cc-by`, `royalty-free`, `licensed`).
 
 [source,kotlin]

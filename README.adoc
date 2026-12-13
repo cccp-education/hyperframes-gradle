@@ -5,7 +5,7 @@ https://github.com/heygen-com/hyperframes[HyperFrames] engine (Apache 2.0). The
 document is the source of truth for **visuals, narration and sound** — no manual
 post-production.
 
-This repository is the *Watts* borough (N2). The functional Gradle plugin,
+This repository is an N2 plugin. The functional Gradle plugin,
 `education.cccp.hyperframes`, lives in `hyperframes-plugin/`; the root is a thin
 **container** (article 0124).
 
