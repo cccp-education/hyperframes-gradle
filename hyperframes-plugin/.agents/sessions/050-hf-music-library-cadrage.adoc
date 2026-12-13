@@ -1,12 +1,12 @@
 = Rapport de session 050 — Cadrage EPIC HF-MUSIC-LIBRARY
 :session: 050
-:borough: Watts (hyperframes)
+:projet: hyperframes
 :date: 2026-11-11
 :statut: ✅ TERMINÉ (gouvernance pure, zéro code)
 
 == Mission
 
-Introduire un EPIC qui utilise le borough **newpipe** (Nashville) pour extraire
+Introduire un EPIC qui utilise le projet **newpipe** pour extraire
 de la musique et élargir la gamme esthétique de l'expérience ; le son se déclare
 aussi **dans le document AsciiDoc** (séquences désirées).
 
@@ -51,4 +51,4 @@ Session 051 — US-1 : réactivation **newpipe** (producteur) sous sa propre
 gouvernance : extraction d'une liste de sources **autorisées**, enrichissement
 `mp3-organizer`, écriture de `music-library.json` (provenance/licence), audio
 gitignoré. Puis US-2 : noyau `video.kernel.music` (modèle + sélecteur + séquence)
-et publication DAG MEMPHIS.
+et publication DAG workspace-bom.

@@ -1,7 +1,7 @@
 = Session 068 — HF-AK-2→4 : adoption complète, deux moteurs garantis
 
 :date: 2026-12-11
-:borough: Watts
+:projet: hyperframes
 :epic: HF-ASCIIDOC-KERNEL (US-5 du noyau)
 :statut: HF-AK-1→4 ✅ — EPIC TERMINÉ (8/8 pts)
 

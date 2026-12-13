@@ -2,7 +2,7 @@
 :toc:
 :_session_: S-055
 :_date_: 2026-11-12
-:_borough_: Watts (hyperframes)
+:_projet_: hyperframes
 :_statut_: ✅ TERMINÉ (Local = Build ; preuve CI)
 
 '''
@@ -17,7 +17,7 @@ la description de publication — jamais omise silencieusement (D10).
 La mission prévoyait US-6 (adoption capsule) puis US-7. **US-6 a été reportée**
 d'un cran, pour deux raisons explicites :
 
-. capsule est un borough **cross-borough** dont la surface de configuration est
+. capsule est un projet **cross-projet** dont la surface de configuration est
    large (`AudioPostConfig` + merger 4 sources + extension/conventions + loader
    YAML + `CapsuleManager` + `CapsuleVideoTask` + i18n ×10 + shards CI) ; une
    session capsule dédiée est plus sûre qu'une greffe en fin de session ;
@@ -72,11 +72,11 @@ publication dégradée (`credentials file not found`), rapport :
 
 == Points ouverts (mission S-056)
 
-* **US-6** adoption capsule — session cross-borough dédiée (cadrer dans
+* **US-6** adoption capsule — session cross-projet dédiée (cadrer dans
   `capsule-gradle` : `audioPost` + résolution bibliothèque, copie `sha256`,
   **sans** réintroduire JitPack 0.8.0).
 * **US-8** crossfade temporel v2.
-* `HF-SPEAKER-NOTES` (cadré S-049) — seconde priorité du borough.
+* `HF-SPEAKER-NOTES` (cadré S-049) — seconde priorité du projet.
 * **Dette N1** : `MusicModel.kt` (copie verbatim) à remplacer au reset Central.
 
 == Fichiers

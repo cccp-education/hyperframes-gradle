@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — HyperFrames Gradle (Session 076 TERMINÉE → 077)
 :session: 77
 :date: 2026-12-12
-:borough: Watts
+:projet: hyperframes
 :session_precedente: 076 — release `0.0.22` ✅
 :etat: `0.0.22` publié (Central + Portal, tag `v0.0.22`) ; garde KMP retirée, parité paragraphes, `asciidoc-kernel 0.1.2`.
 :epic_suivant: `GBL-002` (distribution) ; `HF-YOUTUBE-PUBLISH` (upload réel, gelé).

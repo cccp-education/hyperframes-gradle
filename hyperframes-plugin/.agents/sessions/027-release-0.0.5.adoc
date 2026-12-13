@@ -10,7 +10,7 @@ vidéo (« enchaine »). Intègre la **consommation des ports vidéo partagés**
 == Ordre DAG respecté
 
 . `video-kernel 0.4.0` publié Central (S-196, bundle `695c4ccd`).
-. **MEMPHIS** catalogue/BOM `0.0.95` (`hyperframes-plugin = "0.0.5"`, bundle `bf6e4b33`).
+. **workspace-bom** catalogue/BOM `0.0.95` (`hyperframes-plugin = "0.0.5"`, bundle `bf6e4b33`).
 . **hyperframes** : re-pin `workspace-catalog 0.0.90 → 0.0.95` + platform
    `workspace-bom 0.0.90 → 0.0.95` + toml local `hyperframes 0.0.4 → 0.0.5`
    (version dérivée `ws.versions.hyperframes.plugin` = 0.0.5).
@@ -38,4 +38,4 @@ Compiles ×3 VERTS. `publishToMavenLocal` VERT — POM `0.0.5` importe
 == Suite
 
 * Propagation repo1 `hyperframes-plugin/0.0.5` à confirmer.
-* Aucune action MEMPHIS supplémentaire (catalogue `0.0.95` déjà publié).
+* Aucune action workspace-bom supplémentaire (catalogue `0.0.95` déjà publié).

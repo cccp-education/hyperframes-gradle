@@ -2,7 +2,7 @@
 :session: 016
 :date: 2026-10-12
 :type: spike (falsification du contrat partagé)
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :toc:
 
 == Objectif du spike
@@ -70,7 +70,7 @@ moteur **sans fuite reveal**.
   produit » (les deux donnent `produced = null`). Sémantique d'échec à préciser.
 . **Duplication de la CLI** : `HyperFramesEngine` réimplémente l'appel CLI déjà
   présent dans `RenderHyperframesTask` (futur : la tâche délègue à l'engine).
-. `metadata.json` (provenance source/type/deps) reste **dupliqué** par borough
+. `metadata.json` (provenance source/type/deps) reste **dupliqué** par projet
   (hors périmètre render, mais un orchestrateur pourrait le vouloir unifié).
 
 == Verdict

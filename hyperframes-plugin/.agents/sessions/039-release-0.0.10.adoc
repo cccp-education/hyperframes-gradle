@@ -1,13 +1,13 @@
 = Session 039 — Release `hyperframes-plugin 0.0.10` (Maven Central)
 :session: 039
 :date: 2026-10-26
-:borough: Watts
+:projet: hyperframes
 :statut: ✅ TERMINÉ
 
 == Mission
 
 Publier le HEAD S-038 (`HF-DEMO-QUALITY` US-4 chrome/typographie + US-5 entrées
-chorégraphiées), conformément au DAG N0→N2 : MEMPHIS d'abord, hyperframes ensuite.
+chorégraphiées), conformément au DAG N0→N2 : workspace-bom d'abord, hyperframes ensuite.
 
 == Modifications
 
@@ -26,7 +26,7 @@ chorégraphiées), conformément au DAG N0→N2 : MEMPHIS d'abord, hyperframes e
 |===
 | Étape | Résultat
 
-| MEMPHIS BOM/catalog `0.0.106` | ✅ bundle `2a6cabd8-5b94-4882-abd5-512c5a7d65ea`, propagation repo1 HTTP 200
+| workspace-bom BOM/catalog `0.0.106` | ✅ bundle `2a6cabd8-5b94-4882-abd5-512c5a7d65ea`, propagation repo1 HTTP 200
 | `publishToMavenLocal` hyperframes | ✅ VERT — POM `0.0.10` importe `workspace-bom:0.0.106`
 | `publishAggregationToCentralPortal` | ✅ bundle **`ca092903-ad60-45d3-9e7d-7e4d4c446f38`** (AUTOMATIC)
 | Propagation repo1 | ✅ `hyperframes-plugin/0.0.10` + marker `education.cccp.hyperframes.gradle.plugin/0.0.10` HTTP 200

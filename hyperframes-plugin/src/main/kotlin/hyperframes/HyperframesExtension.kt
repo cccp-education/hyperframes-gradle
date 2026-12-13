@@ -104,7 +104,7 @@ abstract class HyperframesExtension {
      * the baseline dictionary — the whole point of the configuration.
      *
      * The plugin is a generic public OSS artefact: domain dictionaries
-     * cover video vocabulary only. A consumer borough with a private
+     * cover video vocabulary only. A consumer project with a private
      * business vocabulary injects its own dictionary via a custom domain
      * file rather than embedding it in the plugin.
      */

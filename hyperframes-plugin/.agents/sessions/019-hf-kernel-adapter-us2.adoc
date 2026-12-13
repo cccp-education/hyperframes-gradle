@@ -2,7 +2,7 @@
 :session: 019
 :date: 2026-10-13
 :type: feat + test
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :epic: HF-KERNEL-ADAPTER
 :us: US-2
 :statut: ✅ TERMINÉ (US-2)
@@ -21,7 +21,7 @@ US-2 de l'EPIC `HF-KERNEL-ADAPTER` : aligner le contrat N3 (`composite-context.j
 - Le contrat N3 n'exposait **ni** l'identité du moteur producteur (`engine`) **ni**
   de vue `segments` du noyau.
 - Le consommateur N3 (`runner-gradle`) **ne parse pas** ce contrat (`grep` = 0) →
-  enrichissement **additif** sans risque de split-brain cross-borough.
+  enrichissement **additif** sans risque de split-brain cross-projet.
 
 == Livrable
 

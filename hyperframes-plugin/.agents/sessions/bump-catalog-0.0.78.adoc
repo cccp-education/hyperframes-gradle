@@ -1,8 +1,8 @@
 = Re-pin catalog 0.0.30 → 0.0.78
 
 _Date_ : 2026-10-11
-_Borough_ : hyperframes-gradle (Watts, N2)
-_Type_ : maintenance build (rollout catalog MEMPHIS 0.0.78)
+_Projet_ : hyperframes-gradle (hyperframes, N2)
+_Type_ : maintenance build (rollout catalog workspace-bom 0.0.78)
 
 == Livré
 

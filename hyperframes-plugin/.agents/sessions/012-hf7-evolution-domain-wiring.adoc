@@ -24,7 +24,7 @@ recevait pas de domaine. Le domaine pré-câblé `video-fr` était inerte.
 
 - `HyperframesExtension.kt` — nouvelle propriété `pronunciationDomain:
   Property<String>` (`@Input @Optional`). Documentée KDoc (bounded context :
-  domaine générique vidéo, un borough consommateur injecte son vocabulaire
+  domaine générique vidéo, un projet consommateur injecte son vocabulaire
   métier privé via config, pas via le plugin public).
 - `GenerateHyperframesHtmlTask.kt` — propriété `pronunciationDomain` + import
   `PronunciationDomainLoader` + chargement `pronunciationDomain.orNull?.let {

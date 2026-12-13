@@ -6,11 +6,11 @@ import java.io.File
 import kotlin.text.Charsets.UTF_8
 
 /**
- * MEM-CAT-ROLLOUT-4 (S-029, cross-borough MEMPHIS) — publication hygiene guard.
+ * MEM-CAT-ROLLOUT-4 (S-029, cross-project workspace-bom) — publication hygiene guard.
  *
  * D3: the plugin self version is derived from the published workspace catalog
  * (`ws.versions.hyperframes.plugin.get()`) — never a duplicated literal.
- * D4: the borough pins the catalog once in settings.gradle.kts.
+ * D4: the project pins the catalog once in settings.gradle.kts.
  * D5 hygiene: the local toml self version and the ws catalog version must agree,
  * and the platform pin must match the injected published BOM version.
  *

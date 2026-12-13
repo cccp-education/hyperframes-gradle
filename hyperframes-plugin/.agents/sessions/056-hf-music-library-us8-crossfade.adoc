@@ -2,7 +2,7 @@
 :toc:
 
 :_date_: 2026-11-12
-:_borough_: hyperframes (N2)
+:_projet_: hyperframes (N2)
 :_session_precedente_: 055
 :_statut_: ✅ US-8 TERMINÉE
 

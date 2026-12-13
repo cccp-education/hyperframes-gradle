@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
  *
  * Bounded context note: the plugin is a generic AsciiDoc-to-video
  * transformer (public OSS). Domain dictionaries cover video production
- * vocabulary, not any private business domain. Consumer boroughs inject
+ * vocabulary, not any private business domain. Consumer projects inject
  * their own domain dictionary via configuration.
  */
 class PronunciationDomainLoaderTest {

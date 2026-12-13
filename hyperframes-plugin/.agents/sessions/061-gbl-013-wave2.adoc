@@ -1,6 +1,6 @@
 = Session 061 — GBL-013 vague 2 : gate hermétique dans l'image de runtime
 :date: 2026-11-14
-:borough: Watts (hyperframes-gradle)
+:projet: hyperframes
 
 == Livré
 

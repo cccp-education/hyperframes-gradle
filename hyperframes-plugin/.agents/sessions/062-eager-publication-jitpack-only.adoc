@@ -12,7 +12,7 @@ sont **retirés** (ni suspendus, ni réactivables) ; toute procédure
 == Livré (gouvernance pure, zéro code)
 
 * Documents EAGER alignés : `AGENT.adoc` et/ou `PROMPT_REPRISE.adoc`
-  (selon le borough) — cible JitPack, mentions Central/Portal corrigées.
+  (selon le projet) — cible JitPack, mentions Central/Portal corrigées.
 * Référence racine : `AGENTS.adoc` § « Publication (Règle 2) » et
   « Méthode de Publication — JitPack (canal unique, définitif) ».
 
@@ -23,4 +23,4 @@ sont **retirés** (ni suspendus, ni réactivables) ; toute procédure
 
 == Suivant
 
-Poursuivre la mission du borough (voir `PROMPT_REPRISE.adoc`).
+Poursuivre la mission du projet (voir `PROMPT_REPRISE.adoc`).

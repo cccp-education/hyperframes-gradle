@@ -6,7 +6,7 @@
 
 == Mission
 
-Reprise du borough à la demande du pilote : (1) vérifier la synchronisation du
+Reprise du projet à la demande du pilote : (1) vérifier la synchronisation du
 backlog avec le code, (2) corriger les drifts, (3) auditer la vision décrite dans
 l'ensemble des documents pour repérer les capacités **non cadrées**.
 

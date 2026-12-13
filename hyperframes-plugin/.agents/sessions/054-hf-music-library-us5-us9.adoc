@@ -2,7 +2,7 @@
 :toc:
 :_session_: S-054
 :_date_: 2026-11-12
-:_borough_: Watts (hyperframes)
+:_projet_: hyperframes
 :_statut_: ✅ TERMINÉ (Local = Build ; preuve = CI)
 
 '''
@@ -44,8 +44,8 @@ depuis `--output`).
    le workflow `real-render-hyperframes.yml` (skip-gardé) ; le FT hermétique
    prouve ce que la CI doit garantir à chaque push (ordre, copie, idempotence).
 . **Guide en français, README en anglais** : les documents de gouvernance et de
-   pilotage du borough sont français ; le README s'adresse aux consommateurs OSS
-   (lingua franca), comme les autres boroughs.
+   pilotage du projet sont français ; le README s'adresse aux consommateurs OSS
+   (lingua franca), comme les autres projets.
 . **Limites documentées plutôt que masquées** : un `sfx` ne copie pas de piste de
    bibliothèque (v1) et le crossfade est l'US-8 — le guide le dit explicitement.
 
@@ -54,7 +54,7 @@ depuis `--output`).
 * **US-6** adoption capsule (`audioPost.bgmFile` via le même sélecteur).
 * **US-7** attribution (`cc-by` → description de publication, lien HF-YOUTUBE-PUBLISH).
 * **US-8** crossfade temporel v2.
-* `HF-SPEAKER-NOTES` (cadré S-049) — seconde priorité du borough.
+* `HF-SPEAKER-NOTES` (cadré S-049) — seconde priorité du projet.
 * **Dette N1** : `hyperframes.sound.MusicModel.kt` (copie verbatim) à remplacer
   par `video.kernel.music` dès que `0.8.0` est sur Maven Central (≤ 2026-12-01).
 

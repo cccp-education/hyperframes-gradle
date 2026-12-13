@@ -2,7 +2,7 @@
 :session: 022
 :date: 2026-10-14
 :type: refactor + ci + dogfooding
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :statut: ✅ TERMINÉ — D-F (source set + cache) ; dogfooding réel (2 bugs corrigés)
 :toc:
 

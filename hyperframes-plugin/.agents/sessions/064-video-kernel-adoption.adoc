@@ -1,6 +1,6 @@
 = Session 064 — adoption `video-kernel 0.9.2` (dette N1 musique)
 :date: 2026-11-18
-:borough: hyperframes (Watts, N2)
+:projet: hyperframes
 :statut: ✅ TERMINÉE (adoption source ; release consommateur = S-065)
 
 == Mission
@@ -38,5 +38,5 @@ de raison d'être.
 == Reste (dette de release)
 
 L'artefact publié `hyperframes-plugin 0.0.16` précède l'adoption. Servir exige le
-DAG MEMPHIS (catalogue `0.0.17`) puis le tag JitPack `v0.0.17`, avec vérification
+DAG workspace-bom (catalogue `0.0.17`) puis le tag JitPack `v0.0.17`, avec vérification
 POM/JAR 200.

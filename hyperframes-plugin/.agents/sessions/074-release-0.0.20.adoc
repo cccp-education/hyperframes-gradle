@@ -10,7 +10,7 @@ Préparer et publier la release `0.0.20` (contenu S-073), puis commit/push.
 
 == DAG N0→N2
 
-* **N0 MEMPHIS** — catalogue/BOM `0.0.180 → 0.0.181` :
+* **N0 workspace-bom** — catalogue/BOM `0.0.180 → 0.0.181` :
   * `gradle/libs.versions.toml` : `workspace-bom = 0.0.181`,
     `hyperframes-plugin = 0.0.20` ;
   * `generateCentralCatalogue` régénère `gradle/central/libs.versions.toml` ;
@@ -45,7 +45,7 @@ propagation N0 (HTTP 200) avant de publier N2.
 * Central `hyperframes-plugin 0.0.20` : POM/JAR/marker 200 ;
   `maven-metadata.xml` liste `0.0.20`.
 * Portal `education.cccp.hyperframes` : page + marker 200.
-* MEMPHIS catalogue/BOM `0.0.181` : POM 200 ; le run CI du commit MEMPHIS
+* workspace-bom catalogue/BOM `0.0.181` : POM 200 ; le run CI du commit workspace-bom
   `0.0.181` a échoué deux fois sur un **flake réseau** (`repo.maven.apache.org`
   → jars junit, shards `bakery C` puis `A`), sans lien avec la release ; le
   commit descendant `0.0.182` (session concurrente) est **vert** et la garde

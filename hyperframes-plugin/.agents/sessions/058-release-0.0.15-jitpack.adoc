@@ -2,7 +2,7 @@
 :toc:
 
 :_date_: 2026-11-13
-:_borough_: hyperframes (N2)
+:_projet_: hyperframes (N2)
 :_session_precedente_: 057
 :_statut_: ✅ `hyperframes-plugin v0.0.15` publié sur JitPack (POM 200)
 

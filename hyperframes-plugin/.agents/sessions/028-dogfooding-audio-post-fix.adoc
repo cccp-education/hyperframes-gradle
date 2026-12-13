@@ -50,4 +50,4 @@ branche ducking = `[voice]asplit=2[vsc][vmix];[vsc][bgm]sidechaincompress…[duc
 
 * `hyperframes-plugin 0.0.5` (Central) **contient ce bug** dans le chemin BGM
   (opt-in `audioPostEnabled`, défaut `false`). Une **release correctif `0.0.6`**
-  (MEMPHIS catalogue + bump) est requise pour le propager — accord pilote.
+  (workspace-bom catalogue + bump) est requise pour le propager — accord pilote.

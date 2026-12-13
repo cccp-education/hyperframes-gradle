@@ -1,7 +1,7 @@
 = Cadrage — HF-DEMO-QUALITY US-6 : fond média par scène
 :session: 044
 :date: 2026-10-31
-:borough: Watts
+:projet: hyperframes
 :statut: 🟡 CADRÉ
 
 == Contexte
@@ -88,5 +88,5 @@ Le document devient signal.
 == Hors scope
 
 * Fond vidéo, parallaxe, `poster`.
-* Publication Maven Central / MEMPHIS (Règle 2 — accord pilote requis).
+* Publication Maven Central / workspace-bom (Règle 2 — accord pilote requis).
 * Déploiement YouTube (gelé, décision pilote S-037).

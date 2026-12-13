@@ -1,7 +1,7 @@
 = Session 069 — release `hyperframes-plugin 0.0.18` (adoption asciidoc-kernel servie)
 
 :date: 2026-12-11
-:borough: Watts
+:projet: hyperframes
 :epic: HF-ASCIIDOC-KERNEL (release)
 :statut: ✅ release Central + Portal, tag `v0.0.18`
 
@@ -12,7 +12,7 @@ artefact publié : `0.0.17` ne contient pas le reader port. Ordre DAG N0 → N1 
 
 == Chaîne DAG
 
-1. **MEMPHIS** `workspace-bom`/`workspace-catalog **0.0.177**` : déclare
+1. **workspace-bom** `workspace-bom`/`workspace-catalog **0.0.177**` : déclare
    `asciidoc-kernel 0.1.0` + `hyperframes-plugin 0.0.18` (bundle `9cad6efb`,
    propagation repo1 200).
 2. **hyperframes** : catalogue `ws` re-pinné `0.0.140 → 0.0.177` (settings +

@@ -12,7 +12,7 @@ fonctionnel.
 
 == DAG N0→N2
 
-* **N0 MEMPHIS** — catalogue/BOM `0.0.184 → 0.0.185` (`hyperframes-plugin 0.0.21`) ;
+* **N0 workspace-bom** — catalogue/BOM `0.0.184 → 0.0.185` (`hyperframes-plugin 0.0.21`) ;
   Central bundle **`4d723cf6-0b25-4a82-b152-c2f9796dcbc3`** (AUTOMATIC),
   propagation POM/catalogue **200**.
 * **N2 hyperframes** — re-pin catalogue/BOM `0.0.185` + toml `0.0.21` ;

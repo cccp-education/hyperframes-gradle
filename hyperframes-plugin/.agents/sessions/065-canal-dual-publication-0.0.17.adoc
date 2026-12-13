@@ -7,7 +7,7 @@
 == Contexte
 Session transverse « canal dual (Maven Central + Gradle Plugin Portal) » : JitPack abandonne comme cible de publication (implementation conservee mais DESACTIVEE ; defaut de resolution `central`).
 
-== Livre (ce borough)
+== Livre (ce projet)
 Migration central (catalogue ws, BOM channel-projete, ws.video.kernel) ; publication hyperframes-plugin 0.0.17 (Central + Portal) ; defaut central ; conventions 0.0.20.
 
 == Publication

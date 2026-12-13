@@ -53,5 +53,5 @@ dans son propre `libs.versions.toml`, avec des divergences vs la BOM :
 
 == Prochaine session (015)
 
-Borough DORMANT — tous les EPICs HF-0→HF-7 terminés.
+Projet DORMANT — tous les EPICs HF-0→HF-7 terminés.
 Prochaine session : maintenance, mise à jour de version, ou nouveau besoin.

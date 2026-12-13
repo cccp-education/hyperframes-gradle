@@ -14,7 +14,7 @@
 
 == Session 045 (2026-10-31) — Release `hyperframes-plugin 0.0.13` ✅
 
-* [x] DAG MEMPHIS `0.0.113 → 0.0.114` (`55aa4fba`, propagation 200) → hyperframes re-pin `workspace-catalog/BOM 0.0.114`.
+* [x] DAG workspace-bom `0.0.113 → 0.0.114` (`55aa4fba`, propagation 200) → hyperframes re-pin `workspace-catalog/BOM 0.0.114`.
 * [x] Central bundle `70d29242-5f54-410f-994e-40977ff93b40` (AUTOMATIC), propagation repo1 200 (plugin + marker).
 * [x] Contenu : `HF-DEMO-QUALITY US-6` fond média par scène.
 * [x] CI `Test` verte run `41239612772`.
@@ -33,7 +33,7 @@
 
 == Session 043 (2026-10-31) — Release `hyperframes-plugin 0.0.12` ✅
 
-* [x] DAG MEMPHIS `workspace-bom/catalog 0.0.113` (`455f513d`, propagation 200) → hyperframes re-pin `workspace-catalog/BOM 0.0.113`.
+* [x] DAG workspace-bom `workspace-bom/catalog 0.0.113` (`455f513d`, propagation 200) → hyperframes re-pin `workspace-catalog/BOM 0.0.113`.
 * [x] Central bundle `097dea25-0d8f-4990-8705-3ccaf3b594ab` (AUTOMATIC), propagation repo1 200 (plugin + marker).
 * [x] Contenu : VK-4 US-4e narration silence (2ᵉ consommateur `video-kernel 0.6.0`).
 * [x] YouTube gelé ; rapport `.agents/sessions/043-release-0.0.12.adoc`.
@@ -94,7 +94,7 @@
   `YouTubeCredentialsLoader`, `HyperframesPublisherResolver`, `ChapterLineParser`, tâche
   `publishHyperframesToYouTube` opt-in, extension 19 properties, `youtube.yaml` gitignoré) ;
   5 unit + BDD `@publish` (fake transport). Compiles VERTS.
-* US-1c + US-5 : MEMPHIS `0.0.98 → 0.0.99` (bundle `341922a4`, `hyperframes-plugin 0.0.9`
+* US-1c + US-5 : workspace-bom `0.0.98 → 0.0.99` (bundle `341922a4`, `hyperframes-plugin 0.0.9`
   + `video-kernel 0.5.0`) → **Central `hyperframes-plugin 0.0.9`**.
 * **Reste** : US-3b (tâche capsule `publishCapsuleToYouTube`, décision N2/N1),
   US-4 (dogfooding réel). US-3a (capsule adoption) livrée en transverse.
@@ -107,7 +107,7 @@
 
 == Session 029 (2026-10-15) — Release corrective `hyperframes-plugin 0.0.6` (Maven Central) ✅
 
-* Release DAG (accord pilote) : MEMPHIS catalogue/BOM `0.0.96` → re-pin hyperframes
+* Release DAG (accord pilote) : workspace-bom catalogue/BOM `0.0.96` → re-pin hyperframes
   `workspace-catalog/BOM 0.0.95 → 0.0.96` + toml local `0.0.5 → 0.0.6` → Central `0.0.6`
   (bundle `71616cda`, AUTOMATIC).
 * Contenu : fix bug audio-post BGM/ducking (S-028) + garde d'intégration réel.
@@ -125,7 +125,7 @@
 
 == Session 027 (2026-10-15) — Release `hyperframes-plugin 0.0.5` (Maven Central) ✅
 
-* Release DAG N0→N1→N2 (accord pilote) : `video-kernel 0.4.0` → MEMPHIS catalogue/BOM
+* Release DAG N0→N1→N2 (accord pilote) : `video-kernel 0.4.0` → workspace-bom catalogue/BOM
   `0.0.95` (`hyperframes-plugin = "0.0.5"`, bundle `bf6e4b33`) → re-pin hyperframes
   (`workspace-catalog 0.0.90 → 0.0.95`, platform `workspace-bom 0.0.90 → 0.0.95`,
   toml local `0.0.4 → 0.0.5`) → Central `0.0.5` (bundle `dbdfa6fb`, AUTOMATIC).
@@ -178,7 +178,7 @@
 | HF-0b | Gouvernance agent (7 fichiers .agents/ + AGENT.adoc + BACKLOG.adoc + PROMPT_REPRISE.adoc) | ✅
 | HF-0c | Doc architecture HYPERFRAMES_ARCHITECTURE.adoc (4 diagrammes PlantUML) | ✅
 | HF-0d | Article blog cheroliv.com #0125 | ✅
-| HF-0e | Mise à jour AGENTS.adoc (Watts 12ème borough) | ✅
+| HF-0e | Mise à jour AGENTS.adoc (hyperframes 12ème projet) | ✅
 | HF-0f | Mise à jour PLAN_GLOBAL.adoc (EPICs HF-0→HF-6) | ✅
 |===
 
@@ -391,7 +391,7 @@
 
 |===
 | EPIC | Tâche | Statut
-| PUB | `hyperframes-plugin 0.0.4` publié Maven Central (bundle `79a6f808`) ; prérequis MEMPHIS `0.0.90` (catalogue `hyperframes-plugin 0.0.4`) | ✅
+| PUB | `hyperframes-plugin 0.0.4` publié Maven Central (bundle `79a6f808`) ; prérequis workspace-bom `0.0.90` (catalogue `hyperframes-plugin 0.0.4`) | ✅
 | PUB | Pin catalogue `0.0.78 → 0.0.90` + plateforme BOM `0.0.90` + toml local `0.0.4` | ✅
 |===
 

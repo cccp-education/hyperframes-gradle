@@ -1,7 +1,7 @@
 = Session 046 — Adoption N1 + US-7 parallaxe + release `0.0.14`
 :session: 046
 :date: 2026-10-31
-:borough: Watts
+:projet: hyperframes
 :epic: PUBLISH-ADAPTER-N1 / HF-DEMO-QUALITY
 :statut: ✅ TERMINÉE
 
@@ -39,7 +39,7 @@ la scène (`ease: none`), sans exposer de bord. DSL `parallax: 0.1`. Tests :
 
 == 4. Release `0.0.14`
 
-DAG : MEMPHIS `0.0.115` (`0e74a6a8`, propagation 200) → hyperframes re-pin
+DAG : workspace-bom `0.0.115` (`0e74a6a8`, propagation 200) → hyperframes re-pin
 `workspace-catalog/BOM 0.0.115` + toml `0.0.14` → Central bundle
 **`11eb9906-f2d0-4ea0-82d6-9d7856106a61`** (AUTOMATIC), propagation repo1 200
 (plugin + marker).

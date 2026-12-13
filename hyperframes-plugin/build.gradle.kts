@@ -65,7 +65,7 @@ dependencies {
 tasks.withType<Test> {
     outputs.cacheIf { true }
 
-    // D5R-2 (cross-borough pattern, graphify S-029) — inject the *published*
+    // D5R-2 (cross-project pattern, graphify S-029) — inject the *published*
     // workspace catalog versions resolved by Gradle from the catalog pin.
     // The publication hygiene guard must never read a neighbour repository's
     // working tree: that is racy between parallel sessions (and absent on CI).

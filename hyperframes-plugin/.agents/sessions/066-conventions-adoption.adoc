@@ -1,12 +1,12 @@
 = Session 066 — Adoption convention CNV-19 (clôture)
 :session: 066
 :date: 2026-12-01
-:type: maintenance / adoption cross-borough
+:type: maintenance / adoption cross-projet
 :statut: TERMINÉE
 
 == Mission
 Clôture de la session agentique de factorisation conventions (CNV-19) pour ce
-borough : pins `education.cccp.build.*` alignés `0.0.25`, suppression de la
+projet : pins `education.cccp.build.*` alignés `0.0.25`, suppression de la
 configuration manuelle redondante fournie par la convention.
 
 == Commits

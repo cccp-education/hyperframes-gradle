@@ -8,7 +8,7 @@
 Deux livrables :
 
 1. **Correctif de cadrage DDD** — la session 010 avait embarqué un dictionnaire
-   de domaine `fpa-fr` (vocabulaire métier privé de Newark/trainer-gradle) dans
+   de domaine `fpa-fr` (vocabulaire métier privé de training/trainer-gradle) dans
    un plugin public OSS. Violation du bounded context : un artefact Apache 2.0
    générique (AsciiDoc → vidéo) ne doit porter aucun vocabulaire métier privé.
    Recentrage sur le concept générique de *video-content*.
@@ -23,10 +23,10 @@ Deux livrables :
 
 - Constat : `domain/fpa-fr.json` (AFNOR, REAC, stagiaire, formateur...) et
   `domain/tech-en.json` embarqués dans un plugin `foundry/public/` — le
-  vocabulaire métier FPA appartient au bounded context de Newark (privé),
-  pas à Watts (public générique).
+  vocabulaire métier FPA appartient au bounded context de training (privé),
+  pas à hyperframes (public générique).
 - Décision : les dictionnaires pré-câblés couvrent désormais le vocabulaire
-  générique de la production vidéo. Un borough consommateur injecte son
+  générique de la production vidéo. Un projet consommateur injecte son
   dictionnaire métier via configuration Gradle, sans l'embarquer dans le
   plugin public.
 - Renommage `fpa-fr.json` → `video-fr.json` (narration, transition, fondu,
@@ -113,8 +113,8 @@ Décompte unit/functional : ~99 tests JUnit5 (13 data-chart + 14 kinetic-caption
 
 == Décisions
 
-- **Bounded context** : Watts (hyperframes-gradle, public OSS) couvre le
-  vocabulaire générique de la production vidéo. Newark (trainer-gradle, privé)
+- **Bounded context** : hyperframes couvre le
+  vocabulaire générique de la production vidéo. training (trainer-gradle, privé)
   injectera son dictionnaire FPA via `pronunciationDomain.set(file(...))`.
 - **Pattern template éprouvé** : value object DDD pur → processor regex →
   tests unit (Red) → implémentation (Green) → Cucumber EN. 4 templates

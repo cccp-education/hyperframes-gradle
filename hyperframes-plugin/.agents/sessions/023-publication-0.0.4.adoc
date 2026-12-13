@@ -2,18 +2,18 @@
 :session: 023
 :date: 2026-10-14
 :type: release
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :statut: ✅ TERMINÉ — `0.0.4` publié Central
 :toc:
 
 == Mission
 
 Publier `hyperframes-plugin 0.0.4` (intègre S-018→S-022 + les 2 fixes dogfooding),
-après le prérequis MEMPHIS.
+après le prérequis workspace-bom.
 
 == DAG N0 → N2
 
-1. **MEMPHIS S-293** (prérequis) : catalogue `hyperframes-plugin 0.0.3 → 0.0.4`
+1. **workspace-bom S-293** (prérequis) : catalogue `hyperframes-plugin 0.0.3 → 0.0.4`
    (+ `workspace-bom 0.0.89 → 0.0.90`), publié Central (bundle `bbaf36b3`), propagé
    repo1. → débloque la version dérivée du plugin.
 2. **hyperframes** :
@@ -43,10 +43,10 @@ après le prérequis MEMPHIS.
   **run `38501238436` ✅ success**.
 - **Propagation repo1 confirmée** : `hyperframes-plugin/0.0.4` (pom/jar/module) +
   marker `education.cccp.hyperframes` HTTP 200.
-- **Prérequis MEMPHIS** : `runAllTests` run `38500988298` ✅.
+- **Prérequis workspace-bom** : `runAllTests` run `38500988298` ✅.
 
 == Suite
 
 - Aligner les consommateurs éventuels (aucun consommateur runtime connu de
-  `hyperframes-plugin` — l'entrée catalogue sert l'alignement cross-borough).
+  `hyperframes-plugin` — l'entrée catalogue sert l'alignement cross-projet).
 - EPIC HF-* / nouvelle demande pilote.

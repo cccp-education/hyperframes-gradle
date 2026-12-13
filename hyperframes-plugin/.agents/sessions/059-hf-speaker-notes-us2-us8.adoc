@@ -2,7 +2,7 @@
 :toc:
 
 :_date_: 2026-11-13
-:_borough_: Watts (hyperframes-gradle, N2) · transverse video-kernel (N1) + MEMPHIS (N0)
+:_projet_: hyperframes · transverse video-kernel (N1) + workspace-bom (N0)
 :_session_precedente_: 058 (release 0.0.15 JitPack)
 :_statut_: ✅ EPIC `HF-SPEAKER-NOTES` TERMINÉ 9/9 US · release `0.0.16` JitPack
 
@@ -96,7 +96,7 @@ démonstration, **pas** le corpus FPA (US-7 partielle sur ce point).
 
 == DAG JitPack (versions = artefacts déployés)
 
-. **MEMPHIS** : catalogue `workspace-bom 0.0.133` — `hyperframes-plugin 0.0.16`,
+. **workspace-bom** : catalogue `workspace-bom 0.0.133` — `hyperframes-plugin 0.0.16`,
   `capsule-plugin 0.0.21`, `conventions-plugin 0.0.16` (versions réellement
   déployées sur JitPack). Commit `2c68557` (CI `runAllTests` verte), tag
   `v0.0.133`, build JitPack `ok`, `workspace-catalog:v0.0.133` HTTP 200.
@@ -105,7 +105,7 @@ démonstration, **pas** le corpus FPA (US-7 partielle sur ce point).
   `conventions-plugin == 0.0.14`) — gardes réalignées (test-only) et catalogue
   republié en `0.0.133` (contenu TOML identique) : l'artefact publié est couvert
   par une CI verte, aucun tag déplacé.
-. **Watts** : `ws` catalogue ← JitPack `v0.0.133` (donc `version = 0.0.16`),
+. **hyperframes** : `ws` catalogue ← JitPack `v0.0.133` (donc `version = 0.0.16`),
   noyau ← `com.github.cccp-education:video-kernel-gradle:v0.9.1`, plateforme BOM
   ← Central `0.0.115` (seul BOM *plateforme* valide). Garde d'hygiène adaptée :
   les deux versions (plugin, BOM) sont injectées par Gradle, le pin est vérifié

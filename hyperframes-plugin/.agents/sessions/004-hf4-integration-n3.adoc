@@ -12,7 +12,7 @@ Implémentation de la tâche `collectHyperframesRetrieve` pour l'intégration av
 
 === Infrastructure plugin
 - Ajout dépendances Jackson dans `libs.versions.toml` + `build.gradle.kts`
-- Création `Metadata.kt` pour génération `metadata.json` conforme aux autres boroughs
+- Création `Metadata.kt` pour génération `metadata.json` conforme aux autres projets
 - Enregistrement task `collectHyperframesRetrieve` dans `HyperframesPlugin`
 
 === Task minimale fonctionnelle

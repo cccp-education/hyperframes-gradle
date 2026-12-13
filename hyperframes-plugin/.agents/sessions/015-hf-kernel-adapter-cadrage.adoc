@@ -2,7 +2,7 @@
 :session: 015
 :date: 2026-10-12
 :type: cadrage (gouvernance pure, zéro code)
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :toc:
 
 == Objectif
@@ -39,7 +39,7 @@ préparé l'extraction, pour un câblage plus anticipé ».
 * `.agents/INDEX.adoc` : ligne roadmap + section EPIC.
 * `PROMPT_REPRISE.adoc` (S-016, mission US-1 défauts).
 * `.agents/SESSIONS_HISTORY.adoc` : entrée 015.
-* Côté Détroit : `capsule-plugin/.agents/CADRAGE_EPIC_CAP_ENGINE_DECOUPLING.adoc`.
+* Côté capsule : `capsule-plugin/.agents/CADRAGE_EPIC_CAP_ENGINE_DECOUPLING.adoc`.
 
 == Décisions clés
 

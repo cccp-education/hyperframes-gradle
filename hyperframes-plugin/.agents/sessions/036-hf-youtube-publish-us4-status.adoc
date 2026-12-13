@@ -1,7 +1,7 @@
 = Session 036 — HF-YOUTUBE-PUBLISH : clôture de la parité BDD + garde secrets
 :session: 036
 :date: 2026-10-17
-:borough: Watts (hyperframes) — session transverse video-kernel + capsule
+:projet: hyperframes — session transverse video-kernel + capsule
 :epic: HF-YOUTUBE-PUBLISH
 :statut: ✅ TERMINÉE (US-4 : BDD parité ✅ / dogfooding réel 🟡 accord pilote)
 
@@ -56,7 +56,7 @@ loopback (une requête parasite `/favicon.ico` terminait l'attente) corrigé en
 Demande pilote : « avançons sur la qualité de la vidéo quant à son contenu, ses
 animations, ses transitions, et allons chercher des contenus libres de droit ».
 La publication est mise de côté ; le livrable est une **vidéo de référence** de
-48 s qui montre la cible qualité du borough.
+48 s qui montre la cible qualité du projet.
 
 * **Composition autonome** (`demo-video/index.html`) : 5 scènes (hook, chaîne,
   DSL, qualité, fin), 1920 × 1080 / 30 fps, timeline GSAP unique et *seekable*,

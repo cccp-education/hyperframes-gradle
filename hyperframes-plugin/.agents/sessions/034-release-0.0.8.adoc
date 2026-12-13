@@ -2,7 +2,7 @@
 :session: 034
 :date: 2026-10-16
 :type: release DAG N0→N2 (accord pilote)
-:borough: Watts (hyperframes-gradle) — pilotage cross-borough MEMPHIS
+:projet: hyperframes — pilotage cross-projet workspace-bom
 :score: 9/10
 
 == Contexte
@@ -13,7 +13,7 @@ La version publiée était `0.0.7` (Central, bundle `1e5c734d`) ; le gain de qua
 
 == Ordre DAG N0 → N2
 
-. **N0 — MEMPHIS** `workspace-bom`/`workspace-catalog` `0.0.97 → 0.0.98`
+. **N0 — workspace-bom** `workspace-bom`/`workspace-catalog` `0.0.97 → 0.0.98`
   (`hyperframes-plugin = "0.0.8"`, garde `PlatformCatalogAlignmentTest` ré-alignée).
   Publication Central bundle **`59a780ce-292e-4003-978d-edd5f74f4826`** (AUTOMATIC),
   propagation repo1 HTTP 200. Rapport

@@ -1,7 +1,7 @@
 = Session 041 — Release corrective `hyperframes-plugin 0.0.11`
 :session: 041
 :date: 2026-10-26
-:borough: Watts
+:projet: hyperframes
 :statut: ✅ TERMINÉ
 
 == Mission
@@ -26,7 +26,7 @@ typographique), la `0.0.10` échouant `hyperframes lint`.
 |===
 | Étape | Résultat
 
-| MEMPHIS BOM/catalog `0.0.108` | ✅ bundle `566b2ba8-b4e6-4c3b-934f-bb9c9f150385`, propagation repo1 200
+| workspace-bom BOM/catalog `0.0.108` | ✅ bundle `566b2ba8-b4e6-4c3b-934f-bb9c9f150385`, propagation repo1 200
 | `publishToMavenLocal` | ✅ VERT — POM `0.0.11` importe `workspace-bom:0.0.108`
 | `publishAggregationToCentralPortal` | ✅ bundle **`5e1db54d-cf84-4ab9-8056-aae3157abe4a`** (AUTOMATIC)
 | Propagation repo1 | ✅ `hyperframes-plugin/0.0.11` + marker `education.cccp.hyperframes.gradle.plugin/0.0.11` HTTP 200

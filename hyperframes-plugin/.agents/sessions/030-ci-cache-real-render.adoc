@@ -3,7 +3,7 @@
 
 == Contexte
 
-Maintenance CI (cache cross-borough, cf. `workspace-bom/.agents/CADRAGE_CI_CACHE.adoc`).
+Maintenance CI (cache cross-projet, cf. `workspace-bom/.agents/CADRAGE_CI_CACHE.adoc`).
 Le workflow **non bloquant** `real-render-hyperframes.yml` (dispatch + cron hebdo)
 re-téléchargeait à chaque run les tarballs `hyperframes@0.8.157` **et** Chromium
 (Puppeteer, ~150-300 Mo).
@@ -23,6 +23,6 @@ npm ni Chromium.
 
 == Rappel (contrainte)
 
-Le cache GitHub Actions est **scopé par dépôt** : il n'atteint pas les autres boroughs.
+Le cache GitHub Actions est **scopé par dépôt** : il n'atteint pas les autres projets.
 Un cache « global » exigerait un runner self-hosted à disque persistant ou une image
 conteneur pré-bakée (décision pilote, hors périmètre).

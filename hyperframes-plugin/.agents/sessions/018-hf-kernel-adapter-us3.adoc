@@ -2,7 +2,7 @@
 :session: 018
 :date: 2026-10-13
 :type: refactor + test
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :epic: HF-KERNEL-ADAPTER
 :us: US-3
 :statut: ✅ TERMINÉ (US-3)

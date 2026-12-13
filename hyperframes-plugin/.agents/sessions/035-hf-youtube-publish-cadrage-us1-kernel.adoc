@@ -1,7 +1,7 @@
 = Session 035 — Cadrage EPIC YOUTUBE-PUBLISH + noyau US-1 (transverse)
 :session: 035
 :date: 2026-10-16
-:borough: Watts (hyperframes) · transverse video-kernel + capsule
+:projet: hyperframes · transverse video-kernel + capsule
 :type: cadrage + feat (noyau)
 :score: 9/10
 
@@ -107,7 +107,7 @@ Nouveau domaine `hyperframes.publish` (N2, réseau) :
 
 Réponse à « enchaine » (accord pilote publish+git). DAG N0→N2 :
 
-1. **MEMPHIS** `workspace-bom/catalog 0.0.98 → 0.0.99` — catalogue
+1. **workspace-bom** `workspace-bom/catalog 0.0.98 → 0.0.99` — catalogue
    `hyperframes-plugin 0.0.9` + `video-kernel 0.5.0` ; garde
    `PlatformCatalogAlignmentTest` ré-alignée (`0.0.99`) ; `agent-contracts
    compileTestKotlin` VERT ; publication Central **bundle `341922a4`**.
@@ -120,7 +120,7 @@ Réponse à « enchaine » (accord pilote publish+git). DAG N0→N2 :
 (« Dependency version information is missing for kotlin-stdlib-jdk8 /
 jackson-databind / jackson-module-kotlin ») parce que le POM importait
 `workspace-bom:0.0.99` **pas encore propagé** sur repo1. Correctif : publier
-MEMPHIS d'abord, attendre `repo1 …/0.0.99.pom` **HTTP 200**, puis republier
+workspace-bom d'abord, attendre `repo1 …/0.0.99.pom` **HTTP 200**, puis republier
 hyperframes → succès. Leçon : dans un DAG N0→N2, la **propagation repo1** de
 l'amont est un prérequis *de fait* de la publication aval (le POM est validé par
 Central contre les artefacts déjà indexés).
@@ -141,7 +141,7 @@ Central contre les artefacts déjà indexés).
   API simple reste optionnelle (lecture pour résoudre précédente/suivante).
 * Les tests **ne publient jamais réellement** (fake `VideoPublisher` en unit/BDD ;
   dogfooding réel = gardé).
-* Ordre cross-borough : **noyau d'abord** (US-1 → publication → US-2 hyperframes →
+* Ordre cross-projet : **noyau d'abord** (US-1 → publication → US-2 hyperframes →
   US-3 capsule), conforme à la discipline DAG N1→N2.
 
 == Fichiers

@@ -1,7 +1,7 @@
 = Session 040 — Dogfooding réel chrome/entrées + correctifs typographiques
 :session: 040
 :date: 2026-10-26
-:borough: Watts
+:projet: hyperframes
 :statut: ✅ TERMINÉ
 
 == Mission

@@ -2,7 +2,7 @@
 :session: 021
 :date: 2026-10-14
 :type: feat + test
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :epic: HF-KERNEL-ADAPTER
 :us: US-4 (partiel — périmètre noyau) + US-5
 :statut: ✅ US-5 TERMINÉ ; 🟡 US-4 partiel (durée+config ; TTS/audio/sous-titres hors noyau)

@@ -1,7 +1,7 @@
 = Cadrage — EPIC HF-MEDIA-VIDEO : fond vidéo par scène (+ poster)
 :session: 072
 :date: 2026-12-11
-:borough: Watts (hyperframes-gradle)
+:projet: hyperframes
 :statut: 🟡 CADRÉ — à exécuter
 
 == Contexte
@@ -105,4 +105,4 @@ Le document devient signal.
 
 * Génération de vidéo de fond (seulement consommation d'un fichier fourni).
 * Streaming live, édition vidéo interactive (out-of-scope MVP0, `PILOTAGE`).
-* Publication : suit la règle de release du borough (version bumpée, tag).
+* Publication : suit la règle de release du projet (version bumpée, tag).

@@ -5,7 +5,7 @@
 '''
 == Résumé
 
-Implémentation complète de HF-3 pour le plugin hyperframes-gradle (Watts) :
+Implémentation complète de HF-3 pour le plugin hyperframes-gradle :
 DSL AsciiDoc pour définir compositions, tracks et animations HyperFrames.
 Le HTML généré par AsciidoctorJ est post-processé par `HyperframesHtmlProcessor`
 pour ajouter les data-* attributes nécessaires au rendu HyperFrames.

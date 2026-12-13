@@ -1,6 +1,6 @@
 = Rapport de session 049 — Cadrage EPIC HF-SPEAKER-NOTES
 :session: 049
-:borough: Watts (hyperframes)
+:projet: hyperframes
 :date: 2026-11-11
 :statut: ✅ TERMINÉ (gouvernance pure, zéro code)
 
@@ -43,4 +43,4 @@ aucun EPIC sur les notes d'orateur. L'existant :
 
 Session 050 — US-1 : `video-kernel` `SpeakerNoteBlockParser` (N1, paramétrable) +
 adoption capsule (`RevealJsSpeakerNoteParser` délègue) + publication (`0.8.0`),
-puis US-2 extraction hyperframes. Attention : DAG MEMPHIS pour le bump noyau.
+puis US-2 extraction hyperframes. Attention : DAG workspace-bom pour le bump noyau.

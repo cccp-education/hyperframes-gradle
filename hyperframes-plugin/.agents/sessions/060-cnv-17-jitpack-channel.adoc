@@ -2,7 +2,7 @@
 :toc:
 
 :_date_: 2026-11-13
-:_borough_: Watts (hyperframes-gradle, N2)
+:_projet_: hyperframes
 :_session_precedente_: 059 (`HF-SPEAKER-NOTES` US-2→US-8)
 :_statut_: ✅ consommation alignée sur le canal JitPack unique
 

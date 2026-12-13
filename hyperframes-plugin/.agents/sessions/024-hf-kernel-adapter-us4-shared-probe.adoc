@@ -2,7 +2,7 @@
 :session: 024
 :date: 2026-10-14
 :type: refactor
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :statut: ✅ TERMINÉ — port `VideoDurationProbe` partagé adopté
 :toc:
 
@@ -47,4 +47,4 @@ tranche : le noyau N1 héberge les **ports** engine-neutres ; les implémentatio
 
 - US-4b→d **conditionnels** : ports audio-post / sous-titres / TTS — aucun second
   consommateur (hyperframes délègue l'audio à la CLI) → non démarrés (cadrage D2).
-- MEMPHIS BOM/catalog `video-kernel 0.3.0` (prochain amont, non bloquant).
+- workspace-bom BOM/catalog `video-kernel 0.3.0` (prochain amont, non bloquant).

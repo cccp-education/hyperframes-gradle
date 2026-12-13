@@ -1,7 +1,7 @@
 = Cadrage — EPIC HF-TEMPLATES-GOLDEN : exemples + golden des templates
 :session: 072
 :date: 2026-12-11
-:borough: Watts (hyperframes-gradle)
+:projet: hyperframes
 :statut: 🟡 CADRÉ — à exécuter
 
 == Contexte

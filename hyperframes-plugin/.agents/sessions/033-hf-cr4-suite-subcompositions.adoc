@@ -2,7 +2,7 @@
 :session: 033
 :date: 2026-10-16
 :type: qualité de rendu (zéro warning lint) + release `0.0.8`
-:borough: Watts (hyperframes-gradle)
+:projet: hyperframes
 :epic: HF-CR4 (suite)
 :score: 10/10
 
@@ -63,4 +63,4 @@ Corrigé (ré-enregistrement) → setup **2,3 s**, toutes les scènes rendues.
 == Suite
 
 * CI `Test` du commit (unit + functional + Cucumber + check).
-* Release `0.0.8` (DAG MEMPHIS `0.0.98` → hyperframes).
+* Release `0.0.8` (DAG workspace-bom `0.0.98` → hyperframes).

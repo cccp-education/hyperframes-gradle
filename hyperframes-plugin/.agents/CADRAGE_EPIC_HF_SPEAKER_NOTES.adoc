@@ -2,7 +2,7 @@
 :toc:
 :_session_: S-049
 :_date_: 2026-11-11
-:_pilote_: hyperframes (Watts) · transverse video-kernel (N1) + capsule (Détroit)
+:_pilote_: hyperframes · transverse video-kernel (N1) + capsule
 :_statut_: ✅ TERMINÉ 9/9 US (S-059 — US-1 noyau S-203, US-2→US-8 S-059) · release `0.0.16` JitPack
 
 '''
@@ -186,7 +186,7 @@ US-6 → US-7 → US-8.
 [cols="1,3,2,2", options="header"]
 |===
 | ID | Risque | Impact | Probabilité
-| R-01 | Publication `video-kernel 0.8.0` (DAG MEMPHIS) bloque US-2+ | Démarrage | Moyenne — ordonnancer US-1 en premier
+| R-01 | Publication `video-kernel 0.8.0` (DAG workspace-bom) bloque US-2+ | Démarrage | Moyenne — ordonnancer US-1 en premier
 | R-02 | Sync audio/scène imprécise (durées de scène ≠ durée TTS) | Qualité | Certaine — tolérance + `-shortest`, jamais de dérive cumulée
 | R-03 | espeak/ffmpeg absents en CI | Faux échecs | Levé — D10 (fake TTS, graphe testé, dégradé)
 | R-04 | Régression visuelle (notes affichées) | Contenu | Levée — D5 + test byte-identique sans note

@@ -4,12 +4,12 @@
 
 :session: 047
 :date: 2026-11-09
-:type: cross-borough / JitPack
+:type: cross-projet / JitPack
 :statut: TERMINÉE
 
 == Contexte
 
-Dans le cadre de l'EPIC CNV-16 (canal secondaire JitPack), le borough
+Dans le cadre de l'EPIC CNV-16 (canal secondaire JitPack), le projet
 `hyperframes-gradle` a été altéré : shim de résolution des conventions via JitPack
 et/ou publication de ses artefacts sur JitPack.
 

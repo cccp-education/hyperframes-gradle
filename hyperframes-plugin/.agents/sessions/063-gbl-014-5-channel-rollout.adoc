@@ -2,14 +2,14 @@
 :toc:
 
 :_date_: 2026-11-15
-:_borough_: Watts (hyperframes-gradle, N2)
+:_projet_: hyperframes
 :_session_precedente_: 062 (EAGER : publication JitPack canal unique)
 :_statut_: ✅ rollout livré, CI verte
 
 == Contexte
 
 Session globale 229 (2026-11-15). Trois chantiers transverses touchant le
-borough :
+projet :
 
 . **GBL-014-5** — le canal de publication devient une **propriété du build**
    (`-Pchannel`, défaut `jitpack`), jamais une branche.
@@ -62,7 +62,7 @@ Zéro secret, zéro publication, zéro bump de version.
 * `.github/workflows/test-hyperframes.yml`
 * `.github/workflows/real-render-hyperframes.yml`
 
-== Reste à faire (transverse, hors borough)
+== Reste à faire (transverse, hors projet)
 
 * **`bakery`** — dette du catalogue relabellé `0.0.136` (revertée : les tags
   JitPack de `document`/`codebase`/`graphify`/`plantuml` ne pointent pas les

@@ -1,8 +1,8 @@
-= CADRAGE EPIC — HF-MUSIC-LIBRARY (BGM issu du borough newpipe)
+= CADRAGE EPIC — HF-MUSIC-LIBRARY (BGM issu du projet newpipe)
 :toc:
 :_session_: S-050
 :_date_: 2026-11-11
-:_pilote_: hyperframes (Watts) · transverse newpipe (Nashville, producteur) + capsule (Détroit) + video-kernel (N1)
+:_pilote_: hyperframes · transverse newpipe + capsule + video-kernel (N1)
 :_statut_: 🟡 CADRÉ — aucun code (gouvernance pure)
 
 '''
@@ -10,8 +10,8 @@
 == 1. Objectif
 
 Élargir la **gamme esthétique** des vidéos produites en donnant au pipeline une
-**bibliothèque musicale** (BGM) sélectionnable, alimentée par le borough
-**newpipe** (Nashville) : extraction YouTube→MP3 déjà implémentée, catalogue
+**bibliothèque musicale** (BGM) sélectionnable, alimentée par le projet
+**newpipe** : extraction YouTube→MP3 déjà implémentée, catalogue
 `musics.yml`, gestion de bibliothèque `mp3-organizer`.
 
 L'auteur choisit une ambiance par scène (`calm`, `epic`, `documentary`, `tech`,
@@ -38,7 +38,7 @@ document**.
   *bibliothèque*.
 
 | C2
-| **newpipe (Nashville)** : `downloadMusic` (YouTube → MP3 via
+| **newpipe** : `downloadMusic` (YouTube → MP3 via
   NewPipeExtractor, sessions OAuth `buildSessions`/`authSessions`), catalogue
   `musics.yml`, module `mp3-organizer` (métadonnées, agents playlist, export
   JSON/XML). **Dormant depuis avril 2026** (EPIC auth terminé).
@@ -92,7 +92,7 @@ document**.
 
 == 3. Décisions (D1→D11)
 
-. **D1 — newpipe = producteur de bibliothèque.** Réactivation du borough
+. **D1 — newpipe = producteur de bibliothèque.** Réactivation du projet
   (session dédiée, sous sa propre gouvernance) : produire un **manifeste**
   `music-library.json` + des fichiers audio (gitignorés). Aucun code hyperframes
   n'appelle YouTube.
@@ -195,7 +195,7 @@ négatifs, offset non monotone, `track` inconnu (au resolve). Le bloc historique
         │
         ▼  rendu MP4 (BGM par scène alignée sur la timeline)
 
- newpipe (Nashville, N2 — GPL boundary, outil séparé)
+ newpipe
    musics.yml (sources autorisées) + sessions OAuth
         │  downloadMusic (NewPipeExtractor) → MP3
         ▼
@@ -269,11 +269,11 @@ séquences) → US-4 (résolution) → US-5 (tests) → US-6 → US-7 → US-8 �
 
 == 7. Prérequis transverse
 
-* **newpipe (Nashville)** doit être **réactivé** (session dédiée) : le borough
+* **newpipe** doit être **réactivé** (session dédiée) : le projet
   est dormant depuis avril 2026 et sa gouvernance locale interdit commits/push
   sans permission — la production du manifeste est donc une US newpipe, pas une
   US hyperframes.
-* **video-kernel** : publication du contrat `music` (DAG MEMPHIS) avant US-3.
+* **video-kernel** : publication du contrat `music` (DAG workspace-bom) avant US-3.
 
 '''
 

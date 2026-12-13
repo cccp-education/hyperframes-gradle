@@ -5,7 +5,7 @@
 == Contexte
 
 Publication du plugin hyperframes-gradle sur Maven Central via nmcp.
-VAGUE 4.6 — Watts.
+VAGUE 4.6 — hyperframes.
 
 == Changements réalisés
 

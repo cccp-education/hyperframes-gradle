@@ -91,7 +91,7 @@ abstract class CollectHyperframesRetrieveTask : DefaultTask() {
 
         Metadata.writeTo(
             outDir,
-            Metadata.forWatts(type = "retrieve", sessions = 1, dependencies = listOf("brooklyn")),
+            Metadata.forHyperframes(type = "retrieve", sessions = 1, dependencies = listOf("codex")),
         )
 
         logger.lifecycle(

@@ -2,7 +2,7 @@
 :toc:
 :_session_: S-052
 :_date_: 2026-11-12
-:_borough_: Watts (hyperframes) · transverse video-kernel (N1) + newpipe (Nashville)
+:_projet_: hyperframes · transverse video-kernel (N1) + newpipe
 :_statut_: ✅ TERMINÉ (Local = Build ; preuve = CI)
 
 '''
@@ -87,7 +87,7 @@ dette VK déjà tracée, désormais **portée par un seul point** (catalogue).
 * **US-6** adoption capsule (`audioPost.bgmFile` via le même sélecteur N1).
 * **US-7→US-9** attribution (`cc-by` → description de publication), crossfade v2,
   docs `doc/PILOTAGE_HYPERFRAMES.adoc` (DSL `music {}` + balises de son).
-* `HF-SPEAKER-NOTES` (cadré S-049) reste la seconde priorité du borough.
+* `HF-SPEAKER-NOTES` (cadré S-049) reste la seconde priorité du projet.
 
 == Fichiers
 
@@ -115,5 +115,5 @@ dette VK déjà tracée, désormais **portée par un seul point** (catalogue).
 | `43259543844` | `13c2eb4` | ✅ **VERT** — `Compile plugin` · `Run unit tests` · `Run functional tests (GradleTestKit)` · `Run Cucumber BDD tests` · `Full check (validation + plugin descriptors)`
 |===
 
-Cross-borough : video-kernel `Test` `43258925991` ✅ (commit `f66f0fc`, gouvernance
+Cross-projet : video-kernel `Test` `43258925991` ✅ (commit `f66f0fc`, gouvernance
 seule — enregistrement du 1er consommateur du contrat `music`).

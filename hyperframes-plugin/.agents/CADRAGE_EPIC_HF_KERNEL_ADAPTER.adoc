@@ -1,4 +1,4 @@
-= CADRAGE — EPIC HF-KERNEL-ADAPTER (Watts / hyperframes-gradle)
+= CADRAGE — EPIC HF-KERNEL-ADAPTER (hyperframes / hyperframes-gradle)
 :session: 015
 :date: 2026-10-12
 :statut: 🟡 EN COURS — cadrage (US-0)
@@ -98,9 +98,9 @@ démarrer immédiatement** (autonome).
 
 == Traçabilité
 
-* Review code des deux boroughs (S-184, inventaire 16 vs 190 fichiers).
+* Review code des deux projets (S-184, inventaire 16 vs 190 fichiers).
 * `hyperframes-plugin/.agents/INDEX.adoc`, `BACKLOG.adoc`.
-* Côté Détroit : `capsule-plugin/.agents/CADRAGE_EPIC_CAP_ENGINE_DECOUPLING.adoc`.
+* Côté capsule : `capsule-plugin/.agents/CADRAGE_EPIC_CAP_ENGINE_DECOUPLING.adoc`.
 
 == Mise à jour S-021 — périmètre de US-4 (durée/config ; TTS/audio/sous-titres hors noyau)
 

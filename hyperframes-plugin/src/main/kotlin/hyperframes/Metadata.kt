@@ -10,16 +10,16 @@ import java.time.Instant
 /**
  * Metadata descriptor for hyperframes pipeline artifacts.
  *
- * Carries provenance information (source borough, model version, dependencies)
+ * Carries provenance information (source project, model version, dependencies)
  * attached to every generated output — HTML, MP4 videos.
  *
- * @property source originating borough name (e.g. "watts")
+ * @property source originating project name (e.g. "hyperframes")
  * @property type pipeline stage type (e.g. "pipeline", "render")
  * @property sessions number of processing sessions
  * @property generatedAt ISO-8601 timestamp of generation
  * @property model embedding model name used (e.g. "onnx-local")
  * @property version artifact version string
- * @property dependencies list of upstream boroughs this artifact depends on
+ * @property dependencies list of upstream projects this artifact depends on
  */
 data class Metadata(
     val source: String,
@@ -54,22 +54,22 @@ data class Metadata(
         }
 
         /**
-         * Creates a standard Metadata instance for the Watts borough.
+         * Creates a standard Metadata instance for the hyperframes project.
          *
          * @param type pipeline stage type (default: "pipeline")
          * @param model embedding model name (default: "onnx-local")
          * @param sessions number of processing sessions
-         * @param dependencies upstream borough dependencies (default: ["brooklyn"])
-         * @return a new [Metadata] with source set to "watts"
+         * @param dependencies upstream project dependencies (default: ["codex"])
+         * @return a new [Metadata] with source set to "hyperframes"
          */
-        fun forWatts(
+        fun forHyperframes(
             type: String = "pipeline",
             model: String = "onnx-local",
             sessions: Int = 0,
-            dependencies: List<String> = listOf("brooklyn"),
+            dependencies: List<String> = listOf("codex"),
         ): Metadata =
             Metadata(
-                source = "watts",
+                source = "hyperframes",
                 type = type,
                 sessions = sessions,
                 generatedAt = Instant.now().toString(),

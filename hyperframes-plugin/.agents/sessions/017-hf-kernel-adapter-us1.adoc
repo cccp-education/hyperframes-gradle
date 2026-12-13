@@ -2,7 +2,7 @@
 :session: 017
 :date: 2026-10-13
 :type: impl + ci
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :epic: HF-KERNEL-ADAPTER
 :us: US-1
 :statut: ✅ TERMINÉ (US-1) + prérequis CI
@@ -87,7 +87,7 @@ celui qui portait le fix S-016. Deux causes structurelles :
   `collectHyperframesRetrieve reports the measured video duration (D-C)`,
   `hyperframesPipeline lifecycle task orders generate then render then collect (D-F)`,
   `collectHyperframesRetrieve fails in strict mode when no artifacts exist (D-F)`.
-  **Première CI verte du borough depuis ≥ 2026-10-11.**
+  **Première CI verte du projet depuis ≥ 2026-10-11.**
 - **Zéro secret** ; **English only** dans le code ajouté ; Gherkin EN.
 
 == Dette / suite

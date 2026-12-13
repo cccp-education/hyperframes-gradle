@@ -3,7 +3,7 @@
 :date: 2026-10-14
 :type: maintenance / breaking coordonné
 :statut: TERMINÉ
-:borough: Watts
+:projet: hyperframes
 
 == Mission
 

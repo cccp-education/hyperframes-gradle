@@ -1,7 +1,7 @@
 = Session 038 — HF-DEMO-QUALITY US-4 + US-5 (chrome, typographie, entrées)
 :session: 038
 :date: 2026-10-26
-:borough: Watts
+:projet: hyperframes
 :statut: ✅ TERMINÉ — EPIC HF-DEMO-QUALITY TERMINÉ 5/5
 
 == Mission
@@ -81,6 +81,6 @@ enabled`, puis CI verte.
 
 == Reste
 
-* Release `hyperframes-plugin 0.0.10` (accord pilote, DAG MEMPHIS-first).
+* Release `hyperframes-plugin 0.0.10` (accord pilote, DAG workspace-bom-first).
 * Dogfooding réel du DSL chrome/entrées (consommateur `/tmp`, `includeBuild`).
 * `HF-YOUTUBE-PUBLISH` reste **gelé** (décision pilote S-037).

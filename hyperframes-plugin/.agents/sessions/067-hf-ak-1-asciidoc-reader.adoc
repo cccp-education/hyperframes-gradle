@@ -1,7 +1,7 @@
 = Session 067 — HF-AK-1 : reader AsciiDoc derrière un port (N1 `asciidoc-kernel`)
 
 :date: 2026-12-11
-:borough: Watts
+:projet: hyperframes
 :epic: HF-ASCIIDOC-KERNEL (US-5 du noyau — adoption hyperframes)
 :statut: HF-AK-1 ✅ (HF-AK-2→4 restants)
 
@@ -38,11 +38,11 @@ engine-neutral, sans toucher au renderer ni aux parseurs source restants.
 `asciidoc-kernel 0.1.0` publié **Maven Central** (nmcp `AUTOMATIC`, bundle
 `faacb4ce-a9e5-4cd4-937c-d4187f6a224f`). Garde Sonatype 130791 respectée : POM
 `url`/`scm` = dépôt exact (ajout `website`/`vcsUrl` au `publishingConventions`,
-le build refusait l'org racine). Le catalogue MEMPHIS (MEM-AK-1, `0.0.177`) et
+le build refusait l'org racine). Le catalogue workspace-bom (MEM-AK-1, `0.0.177`) et
 la déclaration BOM restent un suivi (l'adoption hyperframes pinne l'artefact
 localement pour cette session).
 
-== Preuves locaux (Local = Build, exception seam cross-borough)
+== Preuves locaux (Local = Build, exception seam cross-projet)
 
 * `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin` VERT.
 * `test --tests hyperframes.reader.AsciiDocReaderTest` : **7/7 PASSED**, dont

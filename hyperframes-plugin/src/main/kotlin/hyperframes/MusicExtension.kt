@@ -26,7 +26,7 @@ import org.gradle.api.provider.Property
  */
 abstract class MusicExtension {
     /**
-     * `music-library.json` produced by the `newpipe` borough (versioned
+     * `music-library.json` produced by the `newpipe` project (versioned
      * manifest; the audio itself stays gitignored). Unset = no library, so a cue
      * must declare an explicit `file:`.
      */

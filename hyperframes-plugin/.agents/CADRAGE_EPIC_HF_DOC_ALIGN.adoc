@@ -1,7 +1,7 @@
 = Cadrage — EPIC HF-DOC-ALIGN : tâches documentées vs tâches réelles
 :session: 072
 :date: 2026-12-11
-:borough: Watts (hyperframes-gradle)
+:projet: hyperframes
 :statut: 🟡 CADRÉ — à exécuter (doc + gate)
 
 == Contexte
@@ -57,4 +57,4 @@ Les deux capacités sont **déjà couvertes** par l'existant :
 
 * Toute nouvelle tâche de transformation/déploiement (cadrée séparément si un
   besoin réel apparaît).
-* Publication (règle de release du borough).
+* Publication (règle de release du projet).

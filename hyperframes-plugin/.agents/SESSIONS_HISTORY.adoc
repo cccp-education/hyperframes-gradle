@@ -55,14 +55,14 @@ DisabledVideoPublisher, seam HTTP) ; copies N2 supprimées, `JdkHttpTransport` e
 `YouTubeDataApiPublisher` restent N2. **youtube-auth-plugin 0.0.2** adopté
 (`alias(libs.plugins.youtube.auth)`), upload toujours gelé. **US-7** :
 `BackgroundImage.parallax` (`0..0.25`), média sur-échelonné + pan `yPercent`
-déterministe ; +3 UT +2 UT processeur +1 FT +1 BDD. **Release `0.0.14`** : MEMPHIS
+déterministe ; +3 UT +2 UT processeur +1 FT +1 BDD. **Release `0.0.14`** : workspace-bom
 `0.0.115` (`0e74a6a8`) → Central bundle `11eb9906`, propagation 200. **CI verte**
 `Test` `41243897426`. Rapport
 `.agents/sessions/046-adoption-n1-us7-parallax-release-0.0.14.adoc`.
 
 == Session 045 (2026-10-31) — Release `hyperframes-plugin 0.0.13`
 
-DAG N0→N2 : MEMPHIS `workspace-bom/catalog 0.0.113 → 0.0.114` (catalogue
+DAG N0→N2 : workspace-bom `workspace-bom/catalog 0.0.113 → 0.0.114` (catalogue
 `hyperframes-plugin = "0.0.13"`, bundle `55aa4fba`, propagation repo1 200 ×2) →
 hyperframes re-pin `workspace-catalog/BOM 0.0.114` + toml `0.0.13` → Central
 bundle `70d29242-5f54-410f-994e-40977ff93b40` (AUTOMATIC), propagation repo1
@@ -89,7 +89,7 @@ correctif test-only. YouTube gelé, zéro publication. Rapport
 
 == Session 043 (2026-10-31) — Release `hyperframes-plugin 0.0.12`
 
-DAG MEMPHIS `workspace-bom/catalog 0.0.113` (`455f513d`, propagation 200) →
+DAG workspace-bom `workspace-bom/catalog 0.0.113` (`455f513d`, propagation 200) →
 hyperframes re-pin `workspace-catalog/BOM 0.0.113` → Central bundle
 `097dea25-0d8f-4990-8705-3ccaf3b594ab` (AUTOMATIC), propagation repo1 200
 (plugin + marker). Contenu : VK-4 US-4e narration silence (2ᵉ consommateur
@@ -140,7 +140,7 @@ hyperframes modifié. Rapport `.agents/sessions/036-hf-youtube-publish-us4-statu
 
 **Suite — HF-DEMO-QUALITY US-1 (démo de référence)** : `demo-video/` est une
 composition HyperFrames autonome de 48 s (5 scènes, 1920×1080/30 fps) qui fixe la
-cible qualité du borough : contenu dense, chrome de plateau, typographie display
+cible qualité du projet : contenu dense, chrome de plateau, typographie display
 (League Gothic + IBM Plex Mono), palette ambre/menthe, transitions CSS (grid
 dissolve, 2 × blur crossfade, vertical push), entrées chorégraphiées par scène.
 Médias **libres de droit** : fibre NASA (PD), datacenter NREL (PD), hexagone CC0,
@@ -189,7 +189,7 @@ Google**), seam `HttpTransport` injectable, `YouTubeCredentialsLoader` (logs ré
 `HyperframesPublisherResolver` (fail-soft), `ChapterLineParser`, tâche
 `publishHyperframesToYouTube` (groupe `deploy`, opt-in), extension (19 properties),
 `youtube.yaml` gitignoré ; 5 unit + BDD `@publish` (fake transport, **aucun réseau**).
-**US-1c + US-5 release** : MEMPHIS `0.0.98 → 0.0.99` (bundle `341922a4`,
+**US-1c + US-5 release** : workspace-bom `0.0.98 → 0.0.99` (bundle `341922a4`,
 `hyperframes-plugin 0.0.9` + `video-kernel 0.5.0`) → hyperframes re-pin `0.0.99` +
 toml `0.0.9` → **Central `hyperframes-plugin 0.0.9`**. Piège : Central rejette le POM
 si la BOM amont n'est pas encore propagée (dépendances sans version) → publier amont
@@ -199,7 +199,7 @@ transverse ; US-3b/4 restent. Rapport
 
 == Session 030 (2026-10-15) — Cache CI du rendu réel (npm + Puppeteer Chromium)
 
-Maintenance CI (cache cross-borough). Le workflow non bloquant `real-render-hyperframes.yml`
+Maintenance CI (cache cross-projet). Le workflow non bloquant `real-render-hyperframes.yml`
 re-téléchargeait à chaque run les tarballs `hyperframes@0.8.157` **et** Chromium
 (Puppeteer). Ajout d'un cache `actions/cache@v4` sur `~/.npm` + `~/.cache/puppeteer`
 (clé `hyperframes-cli-<os>-0.8.157`). Workflow YAML uniquement. Cadrage transverse :
@@ -207,7 +207,7 @@ re-téléchargeait à chaque run les tarballs `hyperframes@0.8.157` **et** Chrom
 
 == Session 029 (2026-10-15) — Release corrective `hyperframes-plugin 0.0.6` (Maven Central)
 
-Release DAG N0→N1→N2 (accord pilote) : MEMPHIS catalogue/BOM `0.0.96`
+Release DAG N0→N1→N2 (accord pilote) : workspace-bom catalogue/BOM `0.0.96`
 (`hyperframes-plugin = "0.0.6"` + `capsule-plugin = "0.0.12"`, bundle `df0ac9c6`) →
 re-pin `workspace-catalog/BOM 0.0.95 → 0.0.96` + toml local `hyperframes 0.0.5 → 0.0.6`
 → **Central `0.0.6`** (bundle `71616cda`, AUTOMATIC). Contenu : fix bug audio-post
@@ -230,7 +230,7 @@ Dette : release corrective `hyperframes-plugin 0.0.6` (accord pilote).
 == Session 027 (2026-10-15) — Release `hyperframes-plugin 0.0.5` (Maven Central)
 
 Release DAG N0→N1→N2 (accord pilote). `video-kernel 0.4.0` (Central) →
-MEMPHIS catalogue/BOM `0.0.95` (`hyperframes-plugin = "0.0.5"`, bundle `bf6e4b33`) →
+workspace-bom catalogue/BOM `0.0.95` (`hyperframes-plugin = "0.0.5"`, bundle `bf6e4b33`) →
 hyperframes re-pin `workspace-catalog 0.0.90 → 0.0.95` + platform
 `workspace-bom 0.0.90 → 0.0.95` + toml local `hyperframes 0.0.4 → 0.0.5` →
 **publication Central `0.0.5`** (bundle `dbdfa6fb-df33-4086-9a4c-06a6b70b7eb8`,
@@ -317,7 +317,7 @@ Rapport `.agents/sessions/024-hf-kernel-adapter-us4-shared-probe.adoc`. Zéro se
 
 == Session 023 (2026-10-14) — Publication `hyperframes-plugin 0.0.4` (Maven Central)
 
-DAG N0→N2 : **MEMPHIS S-293** a publié le catalogue `0.0.90` portant
+DAG N0→N2 : **workspace-bom S-293** a publié le catalogue `0.0.90` portant
 `hyperframes-plugin 0.0.4` (bundle `bbaf36b3`, propagé). Côté hyperframes : pin catalogue
 `workspace-catalog:0.0.78 → 0.0.90`, plateforme `workspace-bom:0.0.78 → 0.0.90`, toml
 local `hyperframes 0.0.3 → 0.0.4` ; `version` résout **`0.0.4`**. Compiles VERTS
@@ -326,7 +326,7 @@ VERT, **publication Central bundle `79a6f808-591b-43b3-91b4-1f6aa3cd9dd5`** (AUT
 Contenu depuis `0.0.3` : HF-KERNEL-ADAPTER (US-1→US-5), dette D-F, 2 fixes dogfooding
 (bridge `render <dir> --output` ; version N3 du plugin). Rapport
 `.agents/sessions/023-publication-0.0.4.adoc`. **CI verte run `38501238436`** ; prérequis
-MEMPHIS `runAllTests` run `38500988298` ✅. Zéro secret.
+workspace-bom `runAllTests` run `38500988298` ✅. Zéro secret.
 
 == Session 022 (2026-10-14) — Dette D-F (functionalTest + cache) + dogfooding CLI réel
 
@@ -451,7 +451,7 @@ ordre du pipeline), `hf_kernel_adapter_us1.feature` (3 scénarios) +
 Dette différée : cache/incremental profond + source set `functionalTest`.
 Doc `.agents/sessions/017-hf-kernel-adapter-us1.adoc`. **Preuve CI — run
 `38451568605` ✅ success** (3m17s ; compile 44s, `test` 1m14s, `cucumberTest` 45s,
-`check` 2s) : première CI verte du borough depuis ≥ 2026-10-11. Zéro secret.
+`check` 2s) : première CI verte du projet depuis ≥ 2026-10-11. Zéro secret.
 
 == Session 016 (2026-10-12) — Spike : HyperFrames comme 2ᵉ moteur du noyau
 
@@ -490,7 +490,7 @@ Roadmap US-0→US-5 (US-1 défauts **autonome**, démarrable immédiatement ; US
 le noyau capsule).
 
 Livrables : `.agents/CADRAGE_EPIC_HF_KERNEL_ADAPTER.adoc` + `BACKLOG.adoc` + `INDEX.adoc`
-+ `PROMPT_REPRISE.adoc` + `SESSIONS_HISTORY.adoc`. Côté Détroit :
++ `PROMPT_REPRISE.adoc` + `SESSIONS_HISTORY.adoc`. Côté capsule :
 `capsule-plugin/.agents/CADRAGE_EPIC_CAP_ENGINE_DECOUPLING.adoc`. Zéro secret.
 
 == Session 014 (2026-07-09) — BOM Integration + Publication 0.0.3
@@ -520,7 +520,7 @@ vers `cccp-education/hyperframes-gradle` (au lieu de `cheroliv`). `./gradlew
 publishPlugins --no-daemon` → BUILD SUCCESSFUL. Plugin soumis pour approbation.
 
 EPIC HF-6 clôturé : HF-6a CI ✅, HF-6b Maven Central ✅, HF-6c Portal ✅.
-Tous les EPICs HF-0→HF-7 sont terminés. Borough DORMANT.
+Tous les EPICs HF-0→HF-7 sont terminés. Projet DORMANT.
 
 == Session 012 (2026-07-09) — HF-7 évolution : Pronunciation Domain Wiring
 
@@ -551,7 +551,7 @@ BDD EN). 1 test existant ajusté (empty block → no island, comportement plus c
 == Session 011 (2026-07-09) — Bounded context + HF-5c + HF-5d (EPIC HF-5 clôturé)
 
 Deux livrables en une session. D'abord un correctif de cadrage DDD : la session
-010 avait embarqué `domain/fpa-fr.json` (vocabulaire métier privé de Newark) dans
+010 avait embarqué `domain/fpa-fr.json` (vocabulaire métier privé de training) dans
 un plugin public OSS — violation du bounded context. Recentrage sur le concept
 générique de *video-content* : `fpa-fr` → `video-fr`, `tech-en` → `video-en`.
 Règle 9 ajoutée à AGENT.adoc (BOUNDED CONTEXT — plugin générique public, aucun
@@ -644,7 +644,7 @@ Cucumber 7.34.3 intégré (task `cucumberTest`, JUnit Platform Suite, glue
 | 002 | 2026-05-31 | impl | HF-2 — Bridge CLI HyperFrames (gradle-node-plugin + ProcessBuilder + error handling + mock CLI tests, 7/7 PASS) | ✅ TERMINÉ
 | 001 | 2026-05-31 | impl | HF-1 — Plugin Gradle stub + AsciidoctorJ intégration (build, plugin, extension, tasks, 3 tests) | ✅ TERMINÉ
 | 000 | 2026-05-31 | bootstrap | HF-0 — Bootstrap gouvernance + cadrage architecture | ✅ TERMINÉ
-| 007 | 2026-10-11 | maintenance build | Re-pin catalog ws `0.0.30 → 0.0.78` (rollout MEMPHIS 0.0.78) + platform `workspace-bom 0.0.30 → 0.0.78`. `compileKotlin compileTestKotlin` VERT. | ✅
+| 007 | 2026-10-11 | maintenance build | Re-pin catalog ws `0.0.30 → 0.0.78` (rollout workspace-bom 0.0.78) + platform `workspace-bom 0.0.30 → 0.0.78`. `compileKotlin compileTestKotlin` VERT. | ✅
 |===
 
 == Session 031 (2026-10-16) — HF-CR4 : rendu de publication (compositions conformes)
@@ -665,7 +665,7 @@ Rapport `.agents/sessions/031-hf-cr4-publication-composition.adoc`.
 
 == Session 032 (2026-10-16) — Release `hyperframes-plugin 0.0.7`
 
-Release DAG N0→N2 (accord pilote). **N0 — MEMPHIS** `workspace-bom`/catalog
+Release DAG N0→N2 (accord pilote). **N0 — workspace-bom** `workspace-bom`/catalog
 `0.0.96 → 0.0.97` (`hyperframes-plugin = "0.0.7"`, garde `PlatformCatalogAlignmentTest`
 ré-alignée) → Central bundle `5bb28984` (PUBLISHED), propagation repo1 200.
 **N2 — hyperframes** re-pin `workspace-catalog/BOM 0.0.96 → 0.0.97` + toml local
@@ -685,7 +685,7 @@ iso-comportement. Rapport `.agents/sessions/033-hf-cr4-suite-subcompositions.ado
 
 == Session 034 (2026-10-16) — Release `hyperframes-plugin 0.0.8`
 
-Release DAG N0→N2 (accord pilote). **N0 — MEMPHIS** `workspace-bom`/catalog
+Release DAG N0→N2 (accord pilote). **N0 — workspace-bom** `workspace-bom`/catalog
 `0.0.97 → 0.0.98` (`hyperframes-plugin = "0.0.8"`, garde `PlatformCatalogAlignmentTest`
 ré-alignée) → Central bundle `59a780ce` (PUBLISHED), propagation repo1 200.
 **N2 — hyperframes** re-pin `workspace-catalog/BOM 0.0.98` + toml local `0.0.8` →
@@ -712,7 +712,7 @@ VERT) ; preuve = CI. Aucun port N1 → `video-kernel`/`capsule` inchangés.
 Rapport `.agents/sessions/038-hf-demo-quality-us4-us5-chrome-entrances.adoc`.
 == Session 039 (2026-10-26) — Release `hyperframes-plugin 0.0.10` (Maven Central)
 
-Release DAG N0→N2 : MEMPHIS `workspace-bom`/catalog `0.0.105 → 0.0.106`
+Release DAG N0→N2 : workspace-bom/catalog `0.0.105 → 0.0.106`
 (`hyperframes-plugin = "0.0.10"`, bundle `2a6cabd8`, propagation repo1 200) →
 hyperframes re-pin `workspace-catalog/BOM 0.0.106` + toml `0.0.10` → Central
 bundle `ca092903` (AUTOMATIC), propagation repo1 200 (plugin + marker). POM
@@ -734,7 +734,7 @@ audio), MP4 **H.264 1920×1080 / 20,000 s / 1 072 167 o**. +2 UT, +2 assertions 
 
 == Session 041 (2026-10-26) — Release corrective `hyperframes-plugin 0.0.11`
 
-DAG N0→N2 : MEMPHIS BOM/catalog `0.0.107 → 0.0.108` (bundle `566b2ba8`, propagation
+DAG N0→N2 : workspace-bom BOM/catalog `0.0.107 → 0.0.108` (bundle `566b2ba8`, propagation
 repo1 200) → hyperframes re-pin `workspace-catalog/BOM 0.0.108` + toml `0.0.11` →
 Central bundle `5e1db54d` (AUTOMATIC), propagation repo1 200 (plugin + marker).
 Contenu : correctifs S-040. Rapport `.agents/sessions/041-release-0.0.11.adoc`.
@@ -758,7 +758,7 @@ Cadrage `.agents/CADRAGE_EPIC_HF_SPEAKER_NOTES.adoc`, rapport
 
 == Session 050 — Cadrage EPIC HF-MUSIC-LIBRARY — 2026-11-11
 
-Bibliothèque musicale (BGM) issue du borough newpipe (Nashville) pour élargir la
+Bibliothèque musicale (BGM) issue du projet newpipe pour élargir la
 gamme esthétique. Constat : BGM = fichier local codé en dur ; aucune balise de
 son dans l'AsciiDoc. Décisions : newpipe producteur (outil séparé, frontière
 GPL), `music-library.json` versionné + audio gitignoré + gate de licence
@@ -848,8 +848,8 @@ explicite si la composition utilise de la bibliothèque sans manifeste, et
 Tests : 8 unit `MusicAttributionTest`, BDD `@music-credits` (3), FT TestKit (2,
 publication **dégradée** sans réseau, le rapport porte le crédit) ; stub CLI
 factorisé dans `FunctionalStubs`. **US-6 (adoption capsule) reportée** à une
-session cross-borough dédiée (surface de configuration capsule + aucun EPIC
-ouvert dans ce borough). Rapport `.agents/sessions/055-hf-music-library-us7.adoc`.
+session cross-projet dédiée (surface de configuration capsule + aucun EPIC
+ouvert dans ce projet). Rapport `.agents/sessions/055-hf-music-library-us7.adoc`.
 
 == Session 059 — HF-SPEAKER-NOTES US-2→US-8 (la vidéo parle) — 2026-11-13
 
@@ -940,7 +940,7 @@ zéro bump, zéro publication, zéro secret. Rapport
 
 == Kotlin 2.5.0 alignment (2026-12-11)
 
-* Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
+* Toml/forces `2.5.0`, conventions `0.0.28`, catalogue workspace-bom `0.0.176`.
 * Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
 
 '''
@@ -965,7 +965,7 @@ réels** × 2 moteurs ; TestKit `-Pasciidoc.engine=kmp` vert ;
 
 == Session 069 — release `hyperframes-plugin 0.0.18` (2026-12-11)
 
-DAG N0→N2 : MEMPHIS catalogue `0.0.177` (`asciidoc-kernel 0.1.0` +
+DAG N0→N2 : workspace-bom catalogue `0.0.177` (`asciidoc-kernel 0.1.0` +
 `hyperframes-plugin 0.0.18`, bundle `9cad6efb`) → hyperframes re-pin
 `catalogue/BOM 0.0.177` + toml `0.0.18` → Maven Central (bundle `ebb70075`) +
 Plugin Portal (`publishPlugins`), tag `v0.0.18`. L'adoption
@@ -1006,7 +1006,7 @@ VERTS. Rapport `.agents/sessions/073-execute-cadres-epics.adoc`.
 
 == Session 074 — release `hyperframes-plugin 0.0.20` (2026-12-11)
 
-DAG MEMPHIS catalogue/BOM `0.0.181` (Central `e3346aa7`) → hyperframes re-pin +
+DAG workspace-bom catalogue/BOM `0.0.181` (Central `e3346aa7`) → hyperframes re-pin +
 toml `0.0.20` → Central bundle `a550c5fc` + Plugin Portal, tag `v0.0.20`.
 Propagation POM/JAR/marker 200. Contenu S-073. Incident : retry Central après
 propagation du BOM N0 (version information missing). Rapport
@@ -1020,7 +1020,7 @@ Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances alignées su
 
 == Session 075 — release `hyperframes-plugin 0.0.21` (maintenance, 2026-12-12)
 
-DAG MEMPHIS catalogue/BOM `0.0.185` (Central `4d723cf6`) → hyperframes re-pin +
+DAG workspace-bom catalogue/BOM `0.0.185` (Central `4d723cf6`) → hyperframes re-pin +
 toml `0.0.21` → Central bundle `4ee30a8d` + Plugin Portal, tag `v0.0.21`.
 Propagation POM/JAR/marker 200. Maintenance : Gradle 9.9.4, conventions 0.0.29,
 BOM 0.0.185 — zéro changement fonctionnel. Rapport

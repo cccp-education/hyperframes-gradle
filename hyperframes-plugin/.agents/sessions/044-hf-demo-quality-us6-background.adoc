@@ -1,13 +1,13 @@
 = Session 044 — HF-DEMO-QUALITY US-6 : fond média par scène
 :session: 044
 :date: 2026-10-31
-:borough: Watts
+:projet: hyperframes
 :epic: HF-DEMO-QUALITY
 :statut: ✅ TERMINÉE
 
 == Mission
 
-Poursuivre la **qualité vidéo** du borough (priorité actée S-036→S-043), sans
+Poursuivre la **qualité vidéo** du projet (priorité actée S-036→S-043), sans
 rouvrir le déploiement YouTube (gelé, décision pilote S-037). Dernier écart
 identifié entre la démo de référence (`demo-video/`) et le DSL : le **fond média
 plein cadre par scène** (image + scrim de lisibilité + grille + grain).
@@ -98,7 +98,7 @@ Consommateur `/tmp/opencode/hf-bg-dogfood` en `includeBuild`, sans publication.
   est émise dès qu'une scène déclare un fond. Correctif **test-only** : les
   assertions portent désormais sur l'**élément** (`<div class="hf-bg-…">`),
   jamais sur le token CSS. Même correction dans les steps BDD.
-* Cross-borough (aucune modification) : `capsule-plugin` et
+* Cross-projet (aucune modification) : `capsule-plugin` et
   `video-kernel-plugin` compilent VERTS.
 * Zéro secret ; zéro Python ; English only code/tests/features.
 

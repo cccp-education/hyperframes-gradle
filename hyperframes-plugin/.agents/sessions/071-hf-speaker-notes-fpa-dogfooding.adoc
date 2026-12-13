@@ -1,7 +1,7 @@
 = Session 071 — HF-SPEAKER-NOTES : complément deck FPA (dogfooding réel)
 
 :date: 2026-12-11
-:borough: Watts
+:projet: hyperframes
 :epic: HF-SPEAKER-NOTES (US-7 — complément)
 :statut: ✅ complément fait — US-7 clos
 

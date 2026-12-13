@@ -10,7 +10,7 @@ import kotlin.test.assertTrue
 
 /**
  * HF-MUSIC-LIBRARY US-3 — reading the `music-library.json` manifest produced by
- * the `newpipe` borough (data boundary, no code dependency).
+ * the `newpipe` project (data boundary, no code dependency).
  */
 class MusicLibraryManifestLoaderTest {
     private val manifest =

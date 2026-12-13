@@ -5,7 +5,7 @@
 '''
 == Résumé
 
-Implémentation complète de HF-2 pour le plugin hyperframes-gradle (Watts) :
+Implémentation complète de HF-2 pour le plugin hyperframes-gradle :
 bridge CLI Node.js via ProcessBuilder, intégration gradle-node-plugin 7.1.0,
 gestion des erreurs (timeout, exit code, script manquant), tests GradleTestKit
 avec mock CLI shell.

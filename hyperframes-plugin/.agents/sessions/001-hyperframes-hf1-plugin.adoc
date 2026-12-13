@@ -5,7 +5,7 @@
 '''
 == Résumé
 
-Implémentation complète de HF-1 pour le plugin hyperframes-gradle (Watts) :
+Implémentation complète de HF-1 pour le plugin hyperframes-gradle :
 structure build Gradle (root + plugin), plugin stub Kotlin, extension DSL,
 tâches GenerateHyperframesHtmlTask et RenderHyperframesTask,
 intégration AsciidoctorJ 3.0.0, tests GradleTestKit.

@@ -1,7 +1,7 @@
 = Session 037 — HF-DEMO-QUALITY US-2b : transitions à chevauchement
 :session: 037
 :date: 2026-10-26
-:borough: Watts — hyperframes (N2)
+:projet: hyperframes (N2)
 :epic: HF-DEMO-QUALITY
 :statut: ✅ TERMINÉE
 
@@ -76,7 +76,7 @@ avant les marqueurs de layout.
 |===
 
 Release `hyperframes-plugin 0.0.10` requise pour distribuer S-036/S-037 (accord
-pilote, MEMPHIS-first). **Aucune publication YouTube** dans cette session.
+pilote, workspace-bom-first). **Aucune publication YouTube** dans cette session.
 
 '''
 == Pièges

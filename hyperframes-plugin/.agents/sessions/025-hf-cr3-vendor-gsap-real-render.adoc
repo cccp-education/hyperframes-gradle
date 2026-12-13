@@ -2,7 +2,7 @@
 :session: 025
 :date: 2026-10-14
 :type: feat + ci + test
-:borough: Watts / hyperframes-gradle
+:projet: hyperframes / hyperframes-gradle
 :statut: ✅ TERMINÉ — HF-CR3-1 / HF-CR3-2 / HF-CR3-3 livrés
 :toc:
 
@@ -114,7 +114,7 @@ Le projet suit un runner **agrégé** (`CucumberRunner` sélectionnant
 dédié par feature » est appliqué **là où l'isolation est nécessaire** : le
 runner dédié `Cr3RealRenderCucumberRunner` porte le scénario d'intégration lourd,
 et `cucumberTest` est **scopé** sur le runner agrégé (`filter { includeTestsMatching(...) }`,
-patron cross-borough capsule S-082) pour ne jamais découvrir le runner
+patron cross-projet capsule S-082) pour ne jamais découvrir le runner
 d'intégration (une suite à 0 scénario lèverait `NoTestsDiscoveredException`). Le
 scénario hermétique GSAP reste couvert par l'agrégé.
 

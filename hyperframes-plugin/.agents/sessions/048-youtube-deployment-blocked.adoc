@@ -1,6 +1,6 @@
 = Rapport de session 048 — Déploiement YouTube : premier run réel (bloqué)
 :session: 048
-:borough: Watts (hyperframes)
+:projet: hyperframes
 :date: 2026-11-11
 :statut: 🟡 PARTIEL — déploiement tenté, verrou OAuth externe (~48 h)
 
@@ -22,7 +22,7 @@ hyperframes / capsule).
     `--incognito` utilisée ;
   * échecs répétés → **verrou Google ~48 h** (lien de ré-authentification).
 
-== Livré (transverse, autres boroughs)
+== Livré (transverse, autres projets)
 
 * `youtube-auth-plugin 0.0.5` (source) — `verifyYouTubeCredentials` (preflight).
 * `capsule-plugin 0.0.16` (source) — chapitres YouTube câblés + sélection vidéo

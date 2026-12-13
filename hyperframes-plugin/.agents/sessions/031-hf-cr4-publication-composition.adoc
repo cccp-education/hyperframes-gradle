@@ -2,7 +2,7 @@
 :session: 031
 :date: 2026-10-16
 :type: fix (bug de rendu de bout en bout) + mise au contrat HyperFrames 0.8.x
-:borough: Watts (hyperframes-gradle)
+:projet: hyperframes
 :epic: HF-CR4 (nouveau)
 :score: 9/10
 
@@ -108,7 +108,7 @@ opacité au lieu de `data-end`/`display`).
 * **CI** : la suite de tests a été migrée au nouveau contrat mais **n'est pas
   exécutée en local** (règle EAGER) — la CI du commit poussé fait foi.
 * **Publication** : la version reste `0.0.6` (Central). Le correctif nécessite un
-  bump (`0.0.6 → 0.0.7`) : ordre DAG MEMPHIS (catalogue/BOM) puis hyperframes.
+  bump (`0.0.6 → 0.0.7`) : ordre DAG workspace-bom (catalogue/BOM) puis hyperframes.
 * **7 warnings lint** `nested_structure_needs_subcomposition` (conseil de
   découpage en sous-compositions) — non bloquants.
 * Note dogfooding : la `0.0.6` a été **réécrite dans mavenLocal** pour le rendu réel.

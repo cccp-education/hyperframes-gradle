@@ -2,7 +2,7 @@
 :session: 032
 :date: 2026-10-16
 :type: release DAG N0→N2 (accord pilote)
-:borough: Watts (hyperframes-gradle) — pilotage cross-borough MEMPHIS
+:projet: hyperframes — pilotage cross-projet workspace-bom
 :score: 9/10
 
 == Contexte
@@ -13,12 +13,12 @@ bundle `71616cda`) ; le correctif exige `0.0.7`.
 
 == Ordre DAG N0 → N2 (règle D8 anti-ghost / MEM-CAT-ROLLOUT)
 
-La version du plugin est **dérivée du catalogue MEMPHIS** (`ws.versions.hyperframes.plugin`),
+La version du plugin est **dérivée du catalogue workspace-bom** (`ws.versions.hyperframes.plugin`),
 et la garde `HyperframesPluginPublicationTest` exige que le toml local (`hyperframes`)
 égale la version du catalogue publié. Le catalogue doit donc déclarer `0.0.7`
 **avant** la publication du plugin.
 
-. **N0 — MEMPHIS** `workspace-bom`/`workspace-catalog` `0.0.96 → 0.0.97`
+. **N0 — workspace-bom** `workspace-bom`/`workspace-catalog` `0.0.96 → 0.0.97`
   (déclare `hyperframes-plugin = "0.0.7"`, garde `PlatformCatalogAlignmentTest`
   ré-alignée). Publication Central bundle **`5bb28984-1701-43d7-b86a-da11e1e80e94`**
   (AUTOMATIC, état `PUBLISHED`), propagation repo1 HTTP 200.
@@ -40,7 +40,7 @@ Voir `.agents/sessions/031-hf-cr4-publication-composition.adoc`.
 | hyperframes `compileKotlin` (catalogue 0.0.97) | ✅ VERT
 | hyperframes `publishToMavenLocal` (0.0.7 signé) | ✅ VERT
 | POM 0.0.7 importe `workspace-bom 0.0.97` | ✅ vérifié
-| MEMPHIS `publishToMavenLocal` + Central | ✅ `PUBLISHED`, propagation repo1 200
+| workspace-bom `publishToMavenLocal` + Central | ✅ `PUBLISHED`, propagation repo1 200
 | CI `Test` du commit S-031 (`03e44fd`) | ✅ unit + functional + Cucumber + check VERT
 | zéro secret | ✅
 |===

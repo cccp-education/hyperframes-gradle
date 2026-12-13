@@ -9,7 +9,7 @@ import video.kernel.music.MusicTrack
 import java.io.File
 
 /**
- * Reads the `music-library.json` manifest produced by the `newpipe` borough
+ * Reads the `music-library.json` manifest produced by the `newpipe` project
  * (HF-MUSIC-LIBRARY US-3/US-4).
  *
  * The manifest is the **only** exchange surface between the producer and this

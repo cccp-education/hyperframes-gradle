@@ -1,4 +1,4 @@
-= CADRAGE — EPIC HF-ASCIIDOC-TEXT-CONTRACT (Watts / hyperframes-gradle)
+= CADRAGE — EPIC HF-ASCIIDOC-TEXT-CONTRACT (hyperframes / hyperframes-gradle)
 :session: 076
 :date: 2026-12-12
 :statut: 🟡 CADRAGE — US-0
@@ -109,7 +109,7 @@ structure. AsciidoctorJ reste la référence de **rendu** (HTML/PDF/EPUB) et l'o
 (asymétrie documentée) — le consommateur (hyperframes) ne consomme que `plainText()`
 des titres + le texte des blocs à rôle.
 
-== Roadmap — EPIC HF-ASCIIDOC-TEXT-CONTRACT (cross-borough kernel N1 + hyperframes N2)
+== Roadmap — EPIC HF-ASCIIDOC-TEXT-CONTRACT (cross-projet kernel N1 + hyperframes N2)
 
 [cols="1,3,1,1", options="header"]
 |===
@@ -117,7 +117,7 @@ des titres + le texte des blocs à rôle.
 | US-0 | Cadrage (ce document) + backlog/prompt-reprise | ✅ S-076 | —
 | US-1 | **kernel** — corriger le PR (`it.text` + ktlint), projeter `sourceText` au niveau feuille dans `mapInlines`, supprimer `SMART_CHARACTERS`/`sourceLike`/`mapTitle` | 🟡 À FAIRE | S
 | US-2 | **kernel** — fixture de contrat + étendre `AsciiDocEngineContractTest` (titres **et** paragraphes, guillemets littéraux, `{attr}`), nettoyage D6 (branches mortes + garde « zéro Include/ConditionalBlock ») | 🟡 À FAIRE | M
-| US-3 | **release** — kernel `0.1.2` (DAG kernel → MEMPHIS catalogue/BOM → hyperframes bump), retrait `KmpPreprocessorGuard` + KDoc stale (D7) | 🟡 À FAIRE | M
+| US-3 | **release** — kernel `0.1.2` (DAG kernel → workspace-bom catalogue/BOM → hyperframes bump), retrait `KmpPreprocessorGuard` + KDoc stale (D7) | 🟡 À FAIRE | M
 | US-4 | **hyperframes** — étendre `RealDeckReadParityTest` aux paragraphes, `doc/ASCIIDOC_ENGINE.adoc` (contrat author-text + décision attributs non résolus), dogfooding 5 decks × 2 moteurs | 🟡 À FAIRE | M
 |===
 

@@ -11,7 +11,7 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
  * - `video-en` — English video production vocabulary (render, codec, keyframe)
  *
  * The plugin is a generic AsciiDoc-to-video transformer (public OSS): domain
- * dictionaries cover video production vocabulary only. Consumer boroughs with
+ * dictionaries cover video production vocabulary only. Consumer projects with
  * a private business vocabulary (training, medical, legal...) inject their own
  * domain dictionary via configuration rather than embedding it in the plugin.
  *

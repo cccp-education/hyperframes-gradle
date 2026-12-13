@@ -2,7 +2,7 @@
 :toc:
 :_session_: S-035
 :_date_: 2026-10-16
-:_pilote_: hyperframes (Watts) · transverse video-kernel (N1) + capsule (Détroit)
+:_pilote_: hyperframes · transverse video-kernel (N1) + capsule
 :_statut_: 🟡 EN COURS — US-0→US-3 ✅, US-4 BDD ✅ (deux moteurs) ; reste US-4 dogfooding réel (accord pilote) + module partagé `PUBLISH-ADAPTER-N1`
 '''
 == 1. Objectif
@@ -194,7 +194,7 @@ de description) ; l'**adaptateur HTTP/OAuth** reste N2 (frontière noyau : pas d
   n'est pas un contrat métier i18n mais une capacité **vidéo** partagée par les
   moteurs (même logique que les ports VK-4).
 . *D2 — Port unique, adaptateurs N2.* Un seul `fun interface VideoPublisher` ;
-  chaque borough fournit son adaptateur (`hyperframes`, puis `capsule`). Le
+  chaque projet fournit son adaptateur (`hyperframes`, puis `capsule`). Le
   noyau ne connaît ni HTTP ni YouTube.
 . *D3 — Pas de SDK Google.* L'adaptateur utilise `java.net.http.HttpClient` +
   Jackson (déjà présents) : **zéro nouvelle dépendance lourde**, zéro dérive de
@@ -253,7 +253,7 @@ de description) ; l'**adaptateur HTTP/OAuth** reste N2 (frontière noyau : pas d
 | US-4 | **BDD + dogfooding** : features `@publish` (fake publisher) sur
   hyperframes + capsule ; dogfooding réel skip-gardé (accord pilote). | ✅ BDD S-035/S-036 + S-207 ; **dogfooding réel 🟡 (accord pilote)** | M
 | US-5 | **Release** `hyperframes-plugin 0.0.9` + `capsule-plugin` (contenu
-  publish) + MEMPHIS BOM/catalog. | ✅ S-035 (`capsule-plugin` non publié — accord pilote requis) | S
+  publish) + workspace-bom BOM/catalog. | ✅ S-035 (`capsule-plugin` non publié — accord pilote requis) | S
 |===
 
 '''
@@ -297,7 +297,7 @@ hyperframes {
 | R-02 | Quota 10 000/jour (≈6 uploads) | Cadence | Certaine — demande d'augmentation si besoin
 | R-03 | Scope sensible → vérification Google | Bloquant app publique | Faible (usage personnel)
 | R-04 | Upload réseau en CI (non déterministe) | Faux positifs | Levé — D11 (fake + skip)
-| R-05 | Rupture de contrat noyau | Cross-borough | Gardé — `KernelApiStabilityTest`
+| R-05 | Rupture de contrat noyau | Cross-projet | Gardé — `KernelApiStabilityTest`
 | R-06 | Secret commité par erreur | Sécurité | Levé — `youtube.yaml` gitignoré + garde secrets
 |===
 

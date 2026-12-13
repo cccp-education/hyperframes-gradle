@@ -4,7 +4,7 @@ package hyperframes.contract
  * N3 contract — context exported by hyperframes-gradle for runner-gradle.
  *
  * Single source of truth for the `metadata.json` format exchanged between
- * the N2 plugin (Watts) and the N3 orchestrator (New Jersey).
+ * the N2 plugin (hyperframes) and the N3 orchestrator (runner).
  *
  * @property plugin id of the emitting plugin (always "hyperframes-gradle")
  * @property version version of the emitting plugin

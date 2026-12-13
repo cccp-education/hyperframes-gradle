@@ -1,7 +1,7 @@
 = Session 070 — release `0.0.19` : garde KMP + `asciidoc-kernel 0.1.1`
 
 :date: 2026-12-11
-:borough: Watts
+:projet: hyperframes
 :epic: HF-ASCIIDOC-KERNEL (robustesse)
 :statut: ✅ release Central + Portal, tag `v0.0.19`
 
@@ -13,7 +13,7 @@ préprocesseur. Nouvelle release consommateur.
 
 == DAG
 
-1. **MEMPHIS** catalogue `0.0.178` : `asciidoc-kernel 0.1.1` +
+1. **workspace-bom** catalogue `0.0.178` : `asciidoc-kernel 0.1.1` +
    `hyperframes-plugin 0.0.19` (bundle `2103f484`, repo1 200).
 2. **Noyau `0.1.1`** : `api(platform(workspace-bom:0.0.178))` (POM importe le
    BOM, MEM-AK-2) + `AsciidoctorJEngine.plainTitle` (balises inline retirées,
