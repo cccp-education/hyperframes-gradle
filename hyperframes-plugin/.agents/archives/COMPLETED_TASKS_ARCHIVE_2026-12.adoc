@@ -17,3 +17,12 @@
 * Gouvernance pure : cadrage `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc`
   (3 EPICs : A catalogue ~11, B cloud ~13, C qualité ~9, pilotage hyperframes)
   + `BACKLOG.adoc`. Rapport `.agents/sessions/077-voice-provider-cadrage.adoc`.
+
+== Session 081 — 2026-12-13 — CI ktlint verte + B-3 OpenAI TTS
+
+* CI réparée (rouge depuis S-078) : `ktlintFormat` 4 fichiers voix (`8e8a55e`) →
+  run `49127122860` ✓.
+* `OpenAiTextToSpeech` (EPIC B B-3) : provider `openai`, seam N1
+  `TtsHttpTransport`, retry, dégradé, 4 tests stub (`d601d8b`) → run
+  `49127800552` ✓. YouTube gelé. Rapport
+  `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.

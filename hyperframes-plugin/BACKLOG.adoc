@@ -2,14 +2,14 @@
 :toc:
 
 _Date création_ : 2026-05-31
-_Dernière mise à jour_ : 2026-12-13 (S-077)
-_Version_ : **0.0.22** (Maven Central + Gradle Plugin Portal, tag `v0.0.22`) ;
-catalogue ws `workspace-catalog:0.0.185` (Central) ; plateforme BOM
-`education.cccp:workspace-bom:0.0.185`. Canal `jitpack` conservé mais désactivé
+_Dernière mise à jour_ : 2026-12-13 (S-081 — CI verte (ktlint) + B-3 OpenAI TTS)
+_Version_ : **0.0.24** (Maven Central + Gradle Plugin Portal, tag `v0.0.24`) ;
+catalogue ws `workspace-catalog:0.0.196` (Central) ; plateforme BOM
+`education.cccp:workspace-bom:0.0.196`. Canal `jitpack` conservé mais désactivé
 (`-Pchannel=jitpack` explicite : catalogue/BOM `0.0.136`).
 
 '''
-== 🟡 EPIC HF-VOICE-PROVIDER — voix / TTS (piloté hyperframes, 3 EPICs)
+== 🟡 EPIC HF-VOICE-PROVIDER — voix / TTS (piloté hyperframes, 3 EPICs ; A ✅)
 
 *Cadrage* : `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc` (constats : split-brain
 `TextToSpeech`/`capsule.TtsEngine`, moteurs dispersés, espeak par défaut, 0
@@ -23,13 +23,17 @@ provider cloud mainstream JVM).
   A-5 hyperframes S-078 catalogue adopté + `PiperTextToSpeech` + narration pipeline opt-in).
  * **EPIC B — HF-VOICE-CLOUD (~13 pts)** : 🟡 B-1 ✅ `ElevenLabsTextToSpeech`
    (`TtsHttpTransport` binaire, xi-api-key, retry, dégradé ; provider `elevenlabs`) ;
-   B-2 `api-key-pool` différé ; B-3 HeyGen/Azure à faire.
+   B-2 `api-key-pool` différé ; B-3 **OpenAI `OpenAiTextToSpeech` ✅ S-081**
+   (provider `openai`, Bearer, dégradé, test stub), HeyGen/Azure restant ;
+   B-4 ✅ seam N1 `TtsHttpTransport` + `JdkTtsHttpTransport` (S-079/S-213).
  * **EPIC C — HF-VOICE-QUALITY (~9 pts)** : 🟡 C-3 ✅ `VoiceQualityGate` (WER+SNR,
-   QC pur S-162, gate SNR opt-in) ; C-1 (extraction N1) reporté à la consolidation
-   `video-kernel 0.11.0` ; C-2 ASR (whisper) à faire ; C-4/C-5 à faire.
+   QC pur S-162, gate SNR opt-in) ; C-1 ✅ (extraction N1 `video.kernel.voice`
+   S-213) ; C-2 ASR (whisper) à faire ; C-4/C-5 à faire.
 
- *Statut* : EPIC A ✅ TERMINÉ ; B-1 + C-3 livrés (release `0.0.23`) ; consolidation
- N1 `video-kernel 0.11.0` = prochaine phase (VoiceMapping/QC/argv/seam).
+ *Statut* : EPIC A ✅ TERMINÉ ; consolidation N1 `video-kernel 0.11.0/0.11.1`
+ faite (S-079/S-080) ; B-1/B-3(OpenAI)/B-4 + C-1/C-3 livrés. Reste : B-3 (HeyGen/
+ Azure), B-5 (BDD stub), C-2 (ASR), C-4/C-5 (fidélité prononciation + dogfooding
+ pilote). **YouTube upload = gelé (hors backlog actif).**
 
 '''
 == ✅ Release `hyperframes-plugin 0.0.21` — maintenance (Central + Portal, S-075)

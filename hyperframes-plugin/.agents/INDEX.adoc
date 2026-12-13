@@ -1,6 +1,8 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-13 — Session **081** — **CI ktlint verte** (rouge depuis S-078, correctif `8e8a55e` → run `49127122860`) + **B-3 OpenAI TTS** (`OpenAiTextToSpeech`, provider `openai`, seam N1 `TtsHttpTransport`, 4 tests stub, `d601d8b` → run `49127800552` ✓). YouTube gelé. Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
+
  _Derniere mise a jour_ : 2026-12-13 — Session **078** — **HF-VOICE-PROVIDER A-5** ✅ (catalogue N1 adopté + `PiperTextToSpeech` + `generateHyperframesNarration` provider `espeak`/`piper`/`auto` + narration pipeline opt-in) → **EPIC A HF-VOICE-CATALOG TERMINÉ 5/5** (A-1→A-5). Rapport `.agents/sessions/078-voice-provider-a5.adoc`.
 
  _Derniere mise a jour_ : 2026-12-13 — Session **077** — **cadrage EPIC HF-VOICE-PROVIDER** (3 EPICs : catalogue de voix / provider cloud / qualité de synthèse, piloté hyperframes) → `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc`.

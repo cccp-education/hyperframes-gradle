@@ -1072,4 +1072,14 @@ Gouvernance pure : cadrage `.agents/CADRAGE_EPIC_HF_VOICE_PROVIDER.adoc`
 (3 EPICs : catalogue / cloud / qualité, pilotage hyperframes) + `BACKLOG.adoc`.
 Rapport `.agents/sessions/077-voice-provider-cadrage.adoc`.
 
+== Session 081 — CI ktlint verte + B-3 OpenAI TTS (2026-12-13)
+
+CI réparée (rouge depuis S-078 sur `:ktlintMainSourceSetCheck`) : `ktlintFormat`
+sur 4 fichiers voix (`8e8a55e`) → run `49127122860` ✓. Puis **B-3 OpenAI TTS** :
+`OpenAiTextToSpeech` (N2) derrière le seam N1 `video.kernel.voice.TtsHttpTransport`
+(Bearer, JSON `{model,input,voice,response_format}`, retry borné, dégradé
+`false`), provider `openai` + DSL `openAiApiKey`(`@Internal`)/`openAiVoice`/
+`openAiModel`, 4 tests stub hermétiques (`d601d8b`) → run `49127800552` ✓ 3m53s.
+YouTube **gelé, inchangé**. Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
+
 '''

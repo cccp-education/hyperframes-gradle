@@ -1,0 +1,51 @@
+= Session 081 — CI ktlint verte + B-3 OpenAI TTS
+:date: 2026-12-13
+:borough: hyperframes (N2)
+:score: 9/10
+
+== Mission
+
+Réparer la CI du borough (rouge depuis S-078) et continuer le backlog
+`HF-VOICE-PROVIDER` non consommé, **hors déploiement YouTube** (gelé, conservé
+en l'état sur demande pilote).
+
+== CI — cause et correctif
+
+La CI échouait à `:ktlintMainSourceSetCheck` (fail-fast avant les tests) depuis
+le début du travail voix. Correctif : `ktlintFormat` sur 4 fichiers voix
+(`GenerateHyperframesNarrationTask.kt` : 2 `function-signature` ;
+`post/ElevenLabsTextToSpeech.kt` : import mort `TtsHttpResponse` ;
+`ElevenLabsTextToSpeechTest.kt` : ordre d'imports ; `PiperTextToSpeechTest.kt` :
+wrapping). `ktlintCheck` + compiles ×3 VERTS. Commit `8e8a55e`.
+**Preuve CI** : run `49127122860` ✓ (4m12s).
+
+== B-3 — `OpenAiTextToSpeech` (HF-VOICE-PROVIDER EPIC B)
+
+Second provider cloud mainstream, **metered/opt-in**, derrière le seam N1
+`video.kernel.voice.TtsHttpTransport` (aucun réseau en N1) :
+
+. `hyperframes/post/OpenAiTextToSpeech.kt` : `POST /v1/audio/speech`,
+   `Authorization: Bearer <key>`, JSON
+   `{model,input,voice,response_format:"mp3"}`, **retry borné**, écrit les octets,
+   **ne jette jamais** (dégradé `false`). Clé `@Internal` (secret), jamais loguée.
+. DSL : `openAiApiKey` (`@Internal`), `openAiVoice` (défaut `alloy`),
+   `openAiModel` (défaut `gpt-4o-mini-tts`) ; provider `openai` dans
+   `resolveTts()` ; wiring `HyperframesPlugin` ; conventions.
+. `OpenAiTextToSpeechTest` (hermétique, transport fake) : succès + Bearer + corps,
+   clé vide → `false` sans appel, retry transitoire, retries épuisés → `false`.
+. Commit `d601d8b`. **Preuve CI** : run `49127800552` ✓ (3m53s, unit + functional
+   + Cucumber).
+
+== État du backlog HF-VOICE-PROVIDER (après S-081)
+
+* **EPIC A** ✅ TERMINÉ 5/5.
+* **EPIC B** : B-1 ✅ ElevenLabs ; B-3 OpenAI ✅ (HeyGen/Azure restant) ;
+  B-4 ✅ seam N1 ; B-2 `api-key-pool` différé ; B-5 (BDD stub) ouvert.
+* **EPIC C** : C-1 ✅ (N1 S-213) ; C-3 ✅ ; C-2 (ASR), C-4/C-5 ouverts.
+* **YouTube** (`US-3c` chapitres, `US-4b` upload) : **gelé, inchangé**.
+
+== Gates (Local = Build, Tests = CI)
+
+`compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin` + `ktlintCheck`
+VERTS ; preuve = 2 runs CI verts (`49127122860`, `49127800552`). Zéro secret,
+zéro Python, English only.

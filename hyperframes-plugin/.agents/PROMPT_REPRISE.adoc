@@ -1,11 +1,24 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 080 TERMINÉE → 081)
-:session: 81
+= PROMPT_REPRISE — HyperFrames Gradle (Session 081 TERMINÉE → 082)
+:session: 82
 :date: 2026-12-13
 :projet: hyperframes
-:session_precedente: 080 — consolidation N1 : adoption video-kernel 0.11.0 (release 0.0.24) ✅
-:etat: `0.0.24` publié (Central `3cd329a6` + Portal, tag `v0.0.24`) ; copies locales voix supprimées, `video.kernel.voice.*` consommé.
-:epic_suivant: reste l'adoption QC **capsule** (`capsule.voice.*` → `video.kernel.voice.*`, 0.0.24) ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
-:epic_suivant: consolidation **`video-kernel 0.11.0` → N1** (VoiceMapping/QC/argv/seam) puis releases consolidées ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
+:session_precedente: 081 — CI ktlint verte + B-3 OpenAI TTS ✅
+:etat: `0.0.24` publié (Central `3cd329a6` + Portal, tag `v0.0.24`) ; CI **verte** (`49127800552`) ; `OpenAiTextToSpeech` (provider `openai`) livré.
+:epic_suivant: backlog `HF-VOICE-PROVIDER` restant — B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR (whisper), C-4/C-5 (fidélité prononciation + dogfooding pilote). `HF-YOUTUBE-PUBLISH` **gelé** (ne pas toucher).
+
+== Session 081 (TERMINÉE) — CI ktlint verte + B-3 OpenAI TTS
+
+* CI réparée : `ktlintFormat` sur 4 fichiers voix (`8e8a55e`) → run `49127122860` ✓ 4m12s.
+* `OpenAiTextToSpeech` (EPIC B B-3) : provider `openai` derrière le seam N1
+  `TtsHttpTransport` (Bearer, JSON, retry, dégradé), DSL
+  `openAiApiKey`/`openAiVoice`/`openAiModel`, 4 tests stub hermétiques (`d601d8b`)
+  → run `49127800552` ✓ 3m53s.
+* YouTube **gelé, inchangé**. Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
+
+== Session 080 (TERMINÉE) — consolidation N1 (release 0.0.24)
+
+Adoption `video-kernel 0.11.0` (copies locales voix supprimées), release `0.0.24`
+(Central + Portal, tag `v0.0.24`). Rapport `.agents/sessions/080-...adoc`.
 
 == Session 079 (TERMINÉE) — release 0.0.23 (EPIC B + C)
 
