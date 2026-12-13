@@ -22,7 +22,8 @@ import java.io.File
  * virtualenv's `bin/edge-tts`) when that happens.
  *
  * @property executable the `edge-tts` executable (default: PATH).
- * @property voice      the voice short name (default `fr-FR-DeniseNeural`).
+ * @property voice      the voice short name (default `fr-FR-DeniseNeural`; the
+ *   task derives it from `ttsLanguage`, see [defaultVoiceFor]).
  * @property rate       optional speaking rate, e.g. `+5%` / `-10%` (blank → service default).
  * @property ffmpegPath the `ffmpeg` executable used for the MP3 → WAV conversion.
  */
@@ -100,7 +101,37 @@ class EdgeTextToSpeech(
         )
 
     companion object {
-        /** Default French neural voice. */
+        /** Default French neural voice (also the unknown-language fallback). */
         const val DEFAULT_VOICE: String = "fr-FR-DeniseNeural"
+
+        private val DEFAULT_VOICES =
+            mapOf(
+                "fr" to DEFAULT_VOICE,
+                "en" to "en-US-AriaNeural",
+                "es" to "es-ES-ElviraNeural",
+                "de" to "de-DE-KatjaNeural",
+                "it" to "it-IT-ElsaNeural",
+                "pt" to "pt-BR-FranciscaNeural",
+                "nl" to "nl-NL-ColetteNeural",
+                "pl" to "pl-PL-ZofiaNeural",
+                "ru" to "ru-RU-SvetlanaNeural",
+                "ar" to "ar-SA-ZariyahNeural",
+                "zh" to "zh-CN-XiaoxiaoNeural",
+                "ja" to "ja-JP-NanamiNeural",
+                "ko" to "ko-KR-SunHiNeural",
+                "tr" to "tr-TR-EmelNeural",
+                "hi" to "hi-IN-SwaraNeural",
+            )
+
+        /** The default neural voice for a language code (`fr`, `fr-FR`, `fr_FR`), French fallback. */
+        fun defaultVoiceFor(language: String): String {
+            val code =
+                language
+                    .trim()
+                    .lowercase()
+                    .substringBefore('-')
+                    .substringBefore('_')
+            return DEFAULT_VOICES[code] ?: DEFAULT_VOICE
+        }
     }
 }

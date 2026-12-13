@@ -170,7 +170,7 @@ turns those conditions into a failure. `metadata.json` exposes
 | Value | Engine
 | `espeak` (default) | Local, robotic; `ttsExecutable` / `ttsVoice`.
 | `piper` / `auto` | Local neural voice (Piper), picked from the voice catalog by `ttsLanguage`.
-| `edge` | **Free** neural voices through the `edge-tts` tool (`pip install edge-tts`); `edgeTtsVoice` (default `fr-FR-DeniseNeural`), `edgeTtsRate` (e.g. `+5%`), `edgeTtsExecutable`. The MP3 is converted to WAV with `ffmpeg`.
+| `edge` | **Free** neural voices through the `edge-tts` tool (`pip install edge-tts`); `edgeTtsVoice` (default follows `ttsLanguage`, French fallback `fr-FR-DeniseNeural`), `edgeTtsRate` (e.g. `+5%`), `edgeTtsExecutable`. The MP3 is converted to WAV with `ffmpeg`.
 | `fish` | Fish Audio (metered), best for a **cloned voice** kept across a series: `fishAudioApiKey`, `fishAudioVoiceId` (the voice model `reference_id`), `fishAudioModel` (default `speech-1.6`), optional `fishAudioTemperature` / `fishAudioTopP`. Returns WAV.
 | `elevenlabs` | ElevenLabs (metered): `elevenLabsApiKey`, `elevenLabsVoiceId`, `elevenLabsModel`, `elevenLabsOutputFormat` (default `wav_44100`, a real WAV; WAV/PCM 44.1 kHz needs the Pro tier — use `wav_16000` or `mp3_44100_128` on lower tiers).
 | `openai` | OpenAI (metered): `openAiApiKey`, `openAiVoice`, `openAiModel`. Returns WAV.

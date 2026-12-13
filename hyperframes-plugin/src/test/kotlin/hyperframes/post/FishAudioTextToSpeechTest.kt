@@ -93,8 +93,26 @@ class FishAudioTextToSpeechTest {
                 if (calls == 1) TtsHttpResponse(statusCode = 429) else TtsHttpResponse(statusCode = 200, body = ByteArray(8) { 1 })
             }
 
-        assertThat(FishAudioTextToSpeech(apiKey = "k", transport = transport).synthesize("x", tmp.resolve("c.wav").toFile())).isTrue()
+        assertThat(
+            FishAudioTextToSpeech(apiKey = "k", transport = transport, sleep = {}).synthesize("x", tmp.resolve("c.wav").toFile()),
+        ).isTrue()
         assertThat(calls).isEqualTo(2)
+    }
+
+    @Test
+    fun `transport errors are retried with exponential backoff`() {
+        var calls = 0
+        val delays = mutableListOf<Long>()
+        val transport =
+            TtsHttpTransport { _, _, _ ->
+                calls++
+                if (calls < 3) throw java.io.IOException("connection reset") else TtsHttpResponse(statusCode = 200, body = ByteArray(8) { 1 })
+            }
+        val engine = FishAudioTextToSpeech(apiKey = "k", transport = transport, sleep = { delays += it })
+
+        assertThat(engine.synthesize("x", tmp.resolve("f.wav").toFile())).isTrue()
+        assertThat(calls).isEqualTo(3)
+        assertThat(delays).containsExactly(250L, 500L)
     }
 
     @Test
@@ -122,7 +140,8 @@ class FishAudioTextToSpeechTest {
             }
 
         assertThat(
-            FishAudioTextToSpeech(apiKey = "k", transport = transport, maxAttempts = 2).synthesize("x", tmp.resolve("e.wav").toFile()),
+            FishAudioTextToSpeech(apiKey = "k", transport = transport, maxAttempts = 2, sleep = {})
+                .synthesize("x", tmp.resolve("e.wav").toFile()),
         ).isFalse()
         assertThat(calls).isEqualTo(2)
     }

@@ -2,6 +2,7 @@ package hyperframes.post
 
 import video.kernel.voice.TtsHttpTransport
 import java.io.File
+import java.util.Locale
 
 /**
  * Fish Audio cloud [video.kernel.TextToSpeech] engine (HF-VOICE-PROVIDER EPIC B)
@@ -10,11 +11,12 @@ import java.io.File
  * library), so a whole series keeps the same narrator.
  *
  * POSTs `{"text":…,"reference_id":…,"format":"wav",…}` to `…/v1/tts` with a
- * `Bearer` token and the `model` header (default `speech-1.6`), retries a bounded
- * number of times, and writes the audio **atomically** (see [AtomicAudioFile]).
- * The answer is a real WAV container, matching the `narration-<n>.wav` takes.
- * Never throws (the port contract): a blank key/text, an exhausted retry, or a
- * transport failure degrades to `false`.
+ * `Bearer` token and the `model` header (default `speech-1.6`), retries 429/5xx
+ * and transport failures with a bounded exponential backoff (250 ms, 500 ms, …;
+ * other 4xx are not retried), and writes the audio **atomically** (see
+ * [AtomicAudioFile]). The answer is a real WAV container, matching the
+ * `narration-<n>.wav` takes. Never throws (the port contract): a blank key/text,
+ * an exhausted retry, or a transport failure degrades to `false`.
  *
  * A blank `referenceId` uses Fish Audio's default voice.
  *
@@ -33,6 +35,8 @@ import java.io.File
  * @property endpoint    the synthesis endpoint (default the public API).
  * @property transport   the binary HTTP seam (a fake in tests).
  * @property maxAttempts total attempts, the first call included.
+ * @property retryBaseDelayMillis first backoff step; each retry doubles it (capped).
+ * @property sleep       test seam used to wait between attempts (no-op in tests).
  */
 class FishAudioTextToSpeech(
     private val apiKey: String,
@@ -43,6 +47,8 @@ class FishAudioTextToSpeech(
     private val endpoint: String = "https://api.fish.audio/v1/tts",
     private val transport: TtsHttpTransport = JdkTtsHttpTransport(),
     private val maxAttempts: Int = 3,
+    private val retryBaseDelayMillis: Long = 250L,
+    private val sleep: (Long) -> Unit = { Thread.sleep(it) },
 ) : video.kernel.TextToSpeech {
     /** `true` when a key is configured (the voice may fall back to the default one). */
     fun isAvailable(): Boolean = apiKey.isNotBlank()
@@ -61,19 +67,41 @@ class FishAudioTextToSpeech(
                 "content-type" to "application/json",
                 "model" to model.ifBlank { DEFAULT_MODEL },
             )
+        val attempts = maxAttempts.coerceAtLeast(1)
         var attempt = 0
-        while (attempt < maxAttempts.coerceAtLeast(1)) {
+        while (attempt < attempts) {
             attempt++
-            val response = transport.post(endpoint, headers, body)
-            if (response.isSuccess && response.body.isNotEmpty()) {
+            val response =
+                try {
+                    transport.post(endpoint, headers, body)
+                } catch (e: InterruptedException) {
+                    Thread.currentThread().interrupt()
+                    return false
+                } catch (e: Exception) {
+                    // Transport hiccup: retry as a transient failure.
+                    null
+                }
+            if (response != null && response.isSuccess && response.body.isNotEmpty()) {
                 return AtomicAudioFile.write(output, response.body)
             }
             // A 4xx other than 429 is a request/credential problem: retrying
             // the same payload would only spend more quota.
-            if (response.statusCode in CLIENT_ERRORS && response.statusCode != TOO_MANY_REQUESTS) return false
+            if (response != null && response.statusCode in CLIENT_ERRORS && response.statusCode != TOO_MANY_REQUESTS) return false
+            if (attempt < attempts) {
+                try {
+                    sleep(retryDelayMillis(attempt))
+                } catch (e: InterruptedException) {
+                    Thread.currentThread().interrupt()
+                    return false
+                }
+            }
         }
         return false
     }
+
+    /** Exponential backoff delay after [attempt] (1-based), capped at [MAX_RETRY_DELAY_MILLIS]. */
+    internal fun retryDelayMillis(attempt: Int): Long =
+        (retryBaseDelayMillis shl (attempt - 1).coerceIn(0, MAX_BACKOFF_SHIFT)).coerceAtMost(MAX_RETRY_DELAY_MILLIS)
 
     internal fun requestBody(text: String): String =
         buildString {
@@ -94,7 +122,7 @@ class FishAudioTextToSpeech(
                     c == '\n' -> append("\\n")
                     c == '\r' -> append("\\r")
                     c == '\t' -> append("\\t")
-                    c < ' ' -> append(String.format("\\u%04x", c.code))
+                    c < ' ' -> append(String.format(Locale.ROOT, "\\u%04x", c.code))
                     else -> append(c)
                 }
             }
@@ -106,5 +134,7 @@ class FishAudioTextToSpeech(
 
         private val CLIENT_ERRORS = 400..499
         private const val TOO_MANY_REQUESTS = 429
+        private const val MAX_BACKOFF_SHIFT = 6
+        private const val MAX_RETRY_DELAY_MILLIS = 4_000L
     }
 }

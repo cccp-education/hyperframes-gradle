@@ -200,7 +200,7 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
             )
         if (produced < narrations.size) {
             logger.warn(
-                "generateHyperframesNarration: {} of {} narration tracks synthesized (TTS unavailable/failed)",
+                "generateHyperframesNarration: {} of {} narration tracks available (TTS unavailable/failed)",
                 produced,
                 narrations.size,
             )
@@ -307,7 +307,7 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     private fun edgeEngine(): TextToSpeech =
         EdgeTextToSpeech(
             executable = edgeTtsExecutable.orNull?.ifBlank { null } ?: "edge-tts",
-            voice = edgeTtsVoice.orNull?.ifBlank { null } ?: EdgeTextToSpeech.DEFAULT_VOICE,
+            voice = edgeTtsVoice.orNull?.ifBlank { null } ?: EdgeTextToSpeech.defaultVoiceFor(narrationLanguage()),
             rate = edgeTtsRate.orNull ?: "",
             ffmpegPath = ffmpegExecutable.getOrElse("ffmpeg"),
         )
@@ -326,7 +326,11 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
                 "openai", "open-ai" -> listOf(openAiVoice.orNull, openAiModel.orNull)
                 "fish", "fish-audio", "fishaudio" ->
                     listOf(fishAudioVoiceId.orNull, fishAudioModel.orNull, fishAudioTemperature.orNull, fishAudioTopP.orNull)
-                "edge", "edge-tts", "edgetts" -> listOf(edgeTtsVoice.orNull, edgeTtsRate.orNull)
+                "edge", "edge-tts", "edgetts" ->
+                    listOf(
+                        edgeTtsVoice.orNull?.ifBlank { null } ?: EdgeTextToSpeech.defaultVoiceFor(narrationLanguage()),
+                        edgeTtsRate.orNull,
+                    )
                 else -> listOf(ttsExecutable.orNull, ttsVoice.orNull)
             }
         return (listOf(provider) + details.map { it?.toString() ?: "" }).joinToString("|")

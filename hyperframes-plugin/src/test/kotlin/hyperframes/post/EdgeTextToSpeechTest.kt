@@ -58,6 +58,15 @@ class EdgeTextToSpeechTest {
     }
 
     @Test
+    fun `the default voice follows the language with a French fallback`() {
+        assertThat(EdgeTextToSpeech.defaultVoiceFor("en")).isEqualTo("en-US-AriaNeural")
+        assertThat(EdgeTextToSpeech.defaultVoiceFor("en-GB")).isEqualTo("en-US-AriaNeural")
+        assertThat(EdgeTextToSpeech.defaultVoiceFor("fr-FR")).isEqualTo(EdgeTextToSpeech.DEFAULT_VOICE)
+        assertThat(EdgeTextToSpeech.defaultVoiceFor("xx")).isEqualTo(EdgeTextToSpeech.DEFAULT_VOICE)
+        assertThat(EdgeTextToSpeech.defaultVoiceFor("")).isEqualTo(EdgeTextToSpeech.DEFAULT_VOICE)
+    }
+
+    @Test
     fun `a failing edge-tts degrades to false and skips the conversion`() {
         val runner = FakeRunner(edgeExit = 1)
         val output = tmp.resolve("narration-1.wav").toFile()
