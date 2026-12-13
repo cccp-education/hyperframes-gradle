@@ -1,6 +1,15 @@
 = SESSIONS_HISTORY — hyperframes-gradle
 
 
+== Session 080 (2026-12-13) — consolidation : adoption video-kernel 0.11.0 (release 0.0.24)
+
+Copies locales voix **supprimées** (`HyperframesVoiceMapping`, `TextNormalizer`,
+`WordAligner`, `FidelityScorer`, `SnrEstimator`, `VoiceQualityGate`,
+`TtsHttpTransport`) ; imports basculés sur `video.kernel.voice.*`. `ws` `0.0.196`
+(video-kernel 0.11.0), platform BOM `0.0.196`, version `0.0.24`. Central bundle
+`3cd329a6` + Portal, tag `v0.0.24`. `compileKotlin`/`compileTestKotlin` VERTS.
+Rapport `.agents/sessions/080-release-0.0.24-consolidation.adoc`.
+
 == Session 079 (2026-12-13) — release 0.0.23 (HF-VOICE-PROVIDER B + C)
 
 **EPIC B** (voix cloud) : `TtsHttpTransport` binaire + `JdkTtsHttpTransport` ;

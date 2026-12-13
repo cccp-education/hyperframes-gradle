@@ -1,9 +1,10 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 079 TERMINÉE → 080)
-:session: 80
+= PROMPT_REPRISE — HyperFrames Gradle (Session 080 TERMINÉE → 081)
+:session: 81
 :date: 2026-12-13
 :projet: hyperframes
-:session_precedente: 079 — release 0.0.23 (EPIC B + C servis) ✅
-:etat: `0.0.23` publié (Central `ee6b222c` + Portal, tag `v0.0.23`). EPIC A terminé 5/5 ; **EPIC B (cloud ElevenLabs) + EPIC C (quality gate) livrés**.
+:session_precedente: 080 — consolidation N1 : adoption video-kernel 0.11.0 (release 0.0.24) ✅
+:etat: `0.0.24` publié (Central `3cd329a6` + Portal, tag `v0.0.24`) ; copies locales voix supprimées, `video.kernel.voice.*` consommé.
+:epic_suivant: reste l'adoption QC **capsule** (`capsule.voice.*` → `video.kernel.voice.*`, 0.0.24) ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
 :epic_suivant: consolidation **`video-kernel 0.11.0` → N1** (VoiceMapping/QC/argv/seam) puis releases consolidées ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
 
 == Session 079 (TERMINÉE) — release 0.0.23 (EPIC B + C)

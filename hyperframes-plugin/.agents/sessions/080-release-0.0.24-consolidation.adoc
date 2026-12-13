@@ -1,0 +1,36 @@
+= Session 080 — consolidation : hyperframes adopte video-kernel 0.11.0 (release 0.0.24)
+:date: 2026-12-13
+:borough: Watts (hyperframes, N2)
+:score: 9/10
+
+== Mission
+
+Aligner hyperframes sur le noyau consolidé : supprimer ses copies locales du
+code voix désormais en N1 (`video.kernel.voice`).
+
+== Livré
+
+. Copies locales **supprimées** : `HyperframesVoiceMapping`, `TextNormalizer`,
+  `WordAligner`, `FidelityScorer`, `SnrEstimator`, `VoiceQualityGate`,
+  `TtsHttpTransport`. Imports basculés sur `video.kernel.voice.*`
+  (`VoiceMapping`, QC, `TtsHttpTransport`/`TtsHttpResponse`).
+. `settings.gradle.kts` : `ws` `0.0.195 → 0.0.196` (video-kernel 0.11.0) ;
+  platform BOM `0.0.195 → 0.0.196` ; version dérivée **`0.0.24`**.
+. Central bundle `3cd329a6-...` (AUTOMATIC) + Gradle Plugin Portal ; tag
+  **`v0.0.24`**.
+. Tests adaptés (imports N1) ; `hyperframes.voice` package vidé (source).
+
+== Effet consolidation
+
+La donnée partagée (mapping langue→voix, QC WER/SNR, seam binaire) vit désormais
+**une seule fois** dans `video.kernel.voice` ; hyperframes ne garde que ses
+**engines** (process/HTTP) et les runners ffmpeg (N2, S-162).
+
+== Gates (Local = Build)
+
+`compileKotlin`/`compileTestKotlin` VERTS ; version résolue `0.0.24`.
+
+== Suite
+
+Reste l'adoption QC **capsule** (`capsule.voice.*` → `video.kernel.voice.*`),
+côté capsule (0.0.24).
