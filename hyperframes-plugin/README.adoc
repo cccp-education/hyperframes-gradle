@@ -172,7 +172,7 @@ turns those conditions into a failure. `metadata.json` exposes
 | `piper` / `auto` | Local neural voice (Piper), picked from the voice catalog by `ttsLanguage`.
 | `edge` | **Free** neural voices through the `edge-tts` tool (`pip install edge-tts`); `edgeTtsVoice` (default `fr-FR-DeniseNeural`), `edgeTtsRate` (e.g. `+5%`), `edgeTtsExecutable`. The MP3 is converted to WAV with `ffmpeg`.
 | `fish` | Fish Audio (metered), best for a **cloned voice** kept across a series: `fishAudioApiKey`, `fishAudioVoiceId` (the voice model `reference_id`), `fishAudioModel` (default `speech-1.6`), optional `fishAudioTemperature` / `fishAudioTopP`. Returns WAV.
-| `elevenlabs` | ElevenLabs (metered): `elevenLabsApiKey`, `elevenLabsVoiceId`, `elevenLabsModel`.
+| `elevenlabs` | ElevenLabs (metered): `elevenLabsApiKey`, `elevenLabsVoiceId`, `elevenLabsModel`, `elevenLabsOutputFormat` (default `wav_44100`, a real WAV; WAV/PCM 44.1 kHz needs the Pro tier — use `wav_16000` or `mp3_44100_128` on lower tiers).
 | `openai` | OpenAI (metered): `openAiApiKey`, `openAiVoice`, `openAiModel`. Returns WAV.
 |===
 
@@ -198,7 +198,9 @@ leaves it behind. Generated takes left over from a longer previous document are
 removed. A `narration-<n>.wav` **without** sidecar is treated as a hand-made
 recording and is never overwritten (delete it to synthesize it). Cloud takes
 are written to a `.part` file and moved into place, so no task ever reads a
-half-written take.
+half-written take. To migrate after an upgrade, set `narrationForce.set(true)`
+once: every take is regenerated, including the sidecar-less takes left by an
+older plugin version (turn it back off afterwards).
 
 '''
 == Documentation

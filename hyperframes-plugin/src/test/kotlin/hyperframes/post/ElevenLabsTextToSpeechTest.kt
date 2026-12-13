@@ -28,14 +28,31 @@ class ElevenLabsTextToSpeechTest {
                 TtsHttpResponse(statusCode = 200, body = ByteArray(16) { 7 })
             }
         val engine = ElevenLabsTextToSpeech(apiKey = "sk-x", voiceId = "voice-1", transport = transport)
-        val output = tmp.resolve("narration-1.mp3").toFile()
+        val output = tmp.resolve("narration-1.wav").toFile()
 
         assertThat(engine.synthesize("Bonjour le monde", output)).isTrue()
         assertThat(output).exists()
-        assertThat(capturedUrl).isEqualTo("https://api.elevenlabs.io/v1/text-to-speech/voice-1")
+        assertThat(capturedUrl).isEqualTo("https://api.elevenlabs.io/v1/text-to-speech/voice-1?output_format=wav_44100")
         assertThat(capturedKey).isEqualTo("sk-x")
         assertThat(capturedBody).contains("\"text\":\"Bonjour le monde\"")
         assertThat(capturedBody).contains("\"model_id\":\"eleven_multilingual_v2\"")
+    }
+
+    @Test
+    fun `an mp3 output format keeps the mpeg accept header`() {
+        var capturedUrl = ""
+        var capturedAccept = ""
+        val transport =
+            TtsHttpTransport { url, headers, _ ->
+                capturedUrl = url
+                capturedAccept = headers["accept"] ?: ""
+                TtsHttpResponse(statusCode = 200, body = ByteArray(8) { 1 })
+            }
+        val engine = ElevenLabsTextToSpeech(apiKey = "k", voiceId = "v", outputFormat = "mp3_44100_128", transport = transport)
+
+        assertThat(engine.synthesize("x", tmp.resolve("a.wav").toFile())).isTrue()
+        assertThat(capturedUrl).endsWith("?output_format=mp3_44100_128")
+        assertThat(capturedAccept).isEqualTo("audio/mpeg")
     }
 
     @Test

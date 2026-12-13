@@ -2,6 +2,7 @@ package hyperframes.post
 
 import java.io.File
 import java.security.MessageDigest
+import java.util.Locale
 
 /**
  * Keeps a synthesized take only while it still matches what it was made from.
@@ -20,6 +21,7 @@ import java.security.MessageDigest
  * A take **without** a sidecar was not produced by this cache: it is a
  * hand-made recording dropped in by the author (or a take from an older plugin
  * version). It is kept as-is, never overwritten — delete it to re-synthesize.
+ * Set `force = true` for a one-shot migration that regenerates those takes too.
  */
 object NarrationTakeCache {
     private val TAKE_NAME = Regex("""narration-(\d+)\.wav""")
@@ -31,6 +33,9 @@ object NarrationTakeCache {
      * (they would otherwise be muxed after the last scene). Hand-made takes are
      * never deleted.
      *
+     * @param force regenerate every take, including hand-made/sidecar-less
+     *   takes (one-shot migration after an upgrade); a failed synthesis still
+     *   leaves no take behind.
      * @return the number of takes available, and how many of them were reused.
      */
     fun synthesizeAll(
@@ -38,22 +43,27 @@ object NarrationTakeCache {
         outDir: File,
         engineSignature: String,
         tts: video.kernel.TextToSpeech,
+        force: Boolean = false,
     ): Pair<Int, Int> {
         var produced = 0
         var reused = 0
         narrations.forEachIndexed { index, text ->
             val take = File(outDir, "narration-${index + 1}.wav")
             val key = keyFor(engineSignature, text)
-            if (isFresh(take, key) || isHandMade(take)) {
+            if (!force && (isFresh(take, key) || isHandMade(take))) {
                 produced++
                 reused++
             } else {
                 // Text or voice changed: never keep the old take, even if the
                 // new synthesis fails.
                 invalidate(take)
-                if (tts.synthesize(text, take)) {
-                    record(take, key)
+                val synthesized = AtomicAudioFile.publish(take) { part -> tts.synthesize(text, part) }
+                if (synthesized && record(take, key)) {
                     produced++
+                } else {
+                    // A partial take without a sidecar would be mistaken for a
+                    // hand-made recording on the next run: remove it.
+                    invalidate(take)
                 }
             }
         }
@@ -73,7 +83,7 @@ object NarrationTakeCache {
         digest.update(engineSignature.toByteArray(Charsets.UTF_8))
         digest.update(0)
         digest.update(text.toByteArray(Charsets.UTF_8))
-        return digest.digest().joinToString("") { "%02x".format(it) }
+        return digest.digest().joinToString("") { String.format(Locale.ROOT, "%02x", it) }
     }
 
     /** The sidecar file of [take]. */
@@ -98,11 +108,13 @@ object NarrationTakeCache {
         sidecarOf(take).delete()
     }
 
-    /** Records that [take] was produced for [key]. Never throws. */
+    /** Records that [take] was produced for [key]; `false` when it cannot be persisted. Never throws. */
     fun record(
         take: File,
         key: String,
-    ) {
-        runCatching { sidecarOf(take).writeText(key + "\n") }
-    }
+    ): Boolean =
+        AtomicAudioFile.publish(sidecarOf(take)) { part ->
+            part.writeText(key + "\n", Charsets.UTF_8)
+            true
+        }
 }

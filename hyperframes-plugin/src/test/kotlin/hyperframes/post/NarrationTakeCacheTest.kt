@@ -66,6 +66,61 @@ class NarrationTakeCacheTest {
     }
 
     @Test
+    fun `a producer that reports failure discards its partial file`() {
+        val take = tmp.resolve("narration-1.wav").toFile().apply { writeText("old") }
+
+        assertThat(
+            AtomicAudioFile.publish(take) { part ->
+                part.writeText("partial")
+                false
+            },
+        ).isFalse()
+        assertThat(take).hasContent("old")
+        assertThat(AtomicAudioFile.partFileFor(take)).doesNotExist()
+    }
+
+    @Test
+    fun `a failed synthesis leaves no partial take that would look hand-made`() {
+        val dir = tmp.toFile()
+        val tts =
+            object : video.kernel.TextToSpeech {
+                override fun synthesize(
+                    text: String,
+                    output: java.io.File,
+                ): Boolean {
+                    output.writeText("partial")
+                    return false
+                }
+            }
+
+        assertThat(NarrationTakeCache.synthesizeAll(listOf("A"), dir, "sig", tts)).isEqualTo(0 to 0)
+        val take = java.io.File(dir, "narration-1.wav")
+        assertThat(take).doesNotExist()
+        assertThat(AtomicAudioFile.partFileFor(take)).doesNotExist()
+        assertThat(NarrationTakeCache.isHandMade(take)).isFalse()
+    }
+
+    @Test
+    fun `force regenerates a sidecar-less take`() {
+        val dir = tmp.toFile()
+        val take = java.io.File(dir, "narration-1.wav").apply { writeText("hand-made") }
+        val tts =
+            object : video.kernel.TextToSpeech {
+                override fun synthesize(
+                    text: String,
+                    output: java.io.File,
+                ): Boolean {
+                    output.writeText("take:$text")
+                    return true
+                }
+            }
+
+        assertThat(NarrationTakeCache.synthesizeAll(listOf("A"), dir, "sig", tts, force = true)).isEqualTo(1 to 0)
+        assertThat(take).hasContent("take:A")
+        assertThat(NarrationTakeCache.isFresh(take, NarrationTakeCache.keyFor("sig", "A"))).isTrue()
+    }
+
+    @Test
     fun `synthesizeAll reuses unchanged takes, redoes changed ones, keeps hand-made ones and drops leftovers`() {
         val dir = tmp.toFile()
         val spoken = mutableListOf<String>()

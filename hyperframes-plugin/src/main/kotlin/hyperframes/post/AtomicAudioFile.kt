@@ -24,24 +24,28 @@ internal object AtomicAudioFile {
         bytes: ByteArray,
     ): Boolean {
         if (bytes.isEmpty()) return false
-        return publish(output) { part -> part.writeBytes(bytes) }
+        return publish(output) { part ->
+            part.writeBytes(bytes)
+            true
+        }
     }
 
     /**
      * Runs [producer] against a temporary `.part` file, then moves it onto
-     * [output]. The producer must fill the file it is given; an empty or missing
-     * result is discarded.
+     * [output] only when the producer reports success and actually wrote a
+     * non-empty file. A failing producer (or an empty/missing result) discards
+     * the temporary file and leaves [output] untouched.
      */
     fun publish(
         output: File,
-        producer: (File) -> Unit,
+        producer: (File) -> Boolean,
     ): Boolean {
         val part = partFileFor(output)
         return runCatching {
             output.parentFile?.mkdirs()
             part.delete()
-            producer(part)
-            if (!part.isFile || part.length() == 0L) {
+            val produced = producer(part)
+            if (!produced || !part.isFile || part.length() == 0L) {
                 part.delete()
                 return false
             }

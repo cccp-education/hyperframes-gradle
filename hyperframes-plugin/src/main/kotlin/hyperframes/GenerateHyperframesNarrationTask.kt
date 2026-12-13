@@ -44,11 +44,11 @@ import java.io.File
  * the narration is the notes, one take per **scene** (their order matches the
  * scene order); a historical document keeps narrating its explicit tracks.
  *
- * Economy of ink (AGENT.adoc): an already-produced narration file is reused
- * (skip), and a synthesis that degrades (engine absent/failure) is logged,
- * never fatal — this task is opt-in and never blocks the pipeline.
+ * Economy of ink (AGENT.adoc): a take is reused when its content key (text +
+ * voice) still matches, and a synthesis that degrades (engine absent/failure)
+ * is logged, never fatal — this task is opt-in and never blocks the pipeline.
  */
-@DisableCachingByDefault(because = "External process-bound: calls a TTS binary (espeak)")
+@DisableCachingByDefault(because = "External process/network-bound: calls TTS engines (espeak/piper/cloud/edge)")
 abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     /** Generated HyperFrames HTML directory (contains `index.html`). */
     @get:InputDirectory
@@ -103,6 +103,11 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     @get:Input
     @get:Optional
     abstract val elevenLabsModel: Property<String>
+
+    /** B — ElevenLabs `output_format` (default `wav_44100`, a real WAV; WAV 44.1 kHz needs the Pro tier). */
+    @get:Input
+    @get:Optional
+    abstract val elevenLabsOutputFormat: Property<String>
 
     /** B-3 — OpenAI API key (secret: `@Internal`, never cached or logged). */
     @get:Internal
@@ -166,6 +171,10 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     @get:Input
     abstract val voiceQualityEnabled: Property<Boolean>
 
+    /** Regenerate every take, including sidecar-less takes from an older plugin version (one-shot migration). */
+    @get:Input
+    abstract val narrationForce: Property<Boolean>
+
     @TaskAction
     fun synthesizeNarration() {
         val htmlFile = File(htmlDir.asFile.get(), "index.html")
@@ -181,7 +190,14 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
 
         val tts: TextToSpeech = resolveTts()
 
-        val (produced, reused) = NarrationTakeCache.synthesizeAll(narrations, outDir, engineSignature(), tts)
+        val (produced, reused) =
+            NarrationTakeCache.synthesizeAll(
+                narrations,
+                outDir,
+                engineSignature(),
+                tts,
+                force = narrationForce.getOrElse(false),
+            )
         if (produced < narrations.size) {
             logger.warn(
                 "generateHyperframesNarration: {} of {} narration tracks synthesized (TTS unavailable/failed)",
@@ -269,6 +285,7 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
             apiKey = elevenLabsApiKey.orNull ?: "",
             voiceId = elevenLabsVoiceId.orNull ?: "",
             modelId = elevenLabsModel.orNull ?: "eleven_multilingual_v2",
+            outputFormat = elevenLabsOutputFormat.orNull?.ifBlank { null } ?: ElevenLabsTextToSpeech.DEFAULT_OUTPUT_FORMAT,
         )
 
     private fun openAiEngine(): TextToSpeech =
@@ -304,7 +321,8 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
         val details =
             when (provider) {
                 "piper", "auto" -> listOf(narrationLanguage(), piperExecutable.orNull)
-                "elevenlabs", "eleven-labs" -> listOf(elevenLabsVoiceId.orNull, elevenLabsModel.orNull)
+                "elevenlabs", "eleven-labs" ->
+                    listOf(elevenLabsVoiceId.orNull, elevenLabsModel.orNull, elevenLabsOutputFormat.orNull)
                 "openai", "open-ai" -> listOf(openAiVoice.orNull, openAiModel.orNull)
                 "fish", "fish-audio", "fishaudio" ->
                     listOf(fishAudioVoiceId.orNull, fishAudioModel.orNull, fishAudioTemperature.orNull, fishAudioTopP.orNull)

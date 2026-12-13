@@ -198,6 +198,10 @@ abstract class HyperframesExtension {
     @get:Input
     abstract val voiceQualityEnabled: Property<Boolean>
 
+    /** Regenerate every narration take, including sidecar-less takes from an older plugin version (one-shot migration). */
+    @get:Input
+    abstract val narrationForce: Property<Boolean>
+
     /** B — ElevenLabs API key (secret: env / git-ignored; never logged or cached). */
     @get:Internal
     abstract val elevenLabsApiKey: Property<String>
@@ -211,6 +215,11 @@ abstract class HyperframesExtension {
     @get:Input
     @get:Optional
     abstract val elevenLabsModel: Property<String>
+
+    /** B — ElevenLabs `output_format` (default `wav_44100`; WAV 44.1 kHz needs the Pro tier). */
+    @get:Input
+    @get:Optional
+    abstract val elevenLabsOutputFormat: Property<String>
 
     /** B-3 — OpenAI API key (secret: env / git-ignored; never logged or cached). */
     @get:Internal
@@ -414,7 +423,9 @@ abstract class HyperframesExtension {
         ttsProvider.convention("espeak")
         narrationEnabled.convention(false)
         voiceQualityEnabled.convention(false)
+        narrationForce.convention(false)
         elevenLabsModel.convention("eleven_multilingual_v2")
+        elevenLabsOutputFormat.convention("wav_44100")
         openAiModel.convention("gpt-4o-mini-tts")
         openAiVoice.convention("alloy")
         chromeEnabled.convention(false)

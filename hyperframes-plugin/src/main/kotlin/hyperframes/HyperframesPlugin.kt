@@ -136,6 +136,7 @@ class HyperframesPlugin : Plugin<Project> {
             task.elevenLabsApiKey.set(extension.elevenLabsApiKey)
             task.elevenLabsVoiceId.set(extension.elevenLabsVoiceId)
             task.elevenLabsModel.set(extension.elevenLabsModel)
+            task.elevenLabsOutputFormat.set(extension.elevenLabsOutputFormat)
             task.openAiApiKey.set(extension.openAiApiKey)
             task.openAiVoice.set(extension.openAiVoice)
             task.openAiModel.set(extension.openAiModel)
@@ -148,6 +149,7 @@ class HyperframesPlugin : Plugin<Project> {
             task.edgeTtsVoice.set(extension.edgeTtsVoice)
             task.edgeTtsRate.set(extension.edgeTtsRate)
             task.voiceQualityEnabled.set(extension.voiceQualityEnabled)
+            task.narrationForce.set(extension.narrationForce)
             task.ffmpegExecutable.set(extension.ffmpegExecutable)
         }
         target.tasks.named("generateHyperframesNarration") { it.mustRunAfter("generateHyperframesHtml") }

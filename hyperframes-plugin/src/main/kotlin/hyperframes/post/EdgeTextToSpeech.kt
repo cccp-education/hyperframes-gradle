@@ -52,7 +52,7 @@ class EdgeTextToSpeech(
             if (tts.exitCode != 0 || !mp3.isFile || mp3.length() == 0L) return false
             AtomicAudioFile.publish(output) { part ->
                 val conversion = runner.run(buildConvertArgv(mp3, part), workDir, timeoutMillis)
-                if (conversion.exitCode != 0) part.delete()
+                conversion.exitCode == 0
             }
         } catch (e: Exception) {
             false
