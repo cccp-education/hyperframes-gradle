@@ -49,11 +49,19 @@ class VerbatimBlocksTest {
     }
 
     @Test
-    fun `a block closes only on its own delimiter and open blocks are kept`() {
-        val source = listOf("------", "----", "inside", "------", "--", "note body", "--").joinToString("\n")
+    fun `a delimited block closes on any four-or-more run of its character and open blocks are kept`() {
+        val source = listOf("------", "inside", "----", "--", "note body", "--").joinToString("\n")
 
         assertThat(VerbatimBlocks.mask(source).lines())
-            .containsExactly("------", "", "", "------", "--", "note body", "--")
+            .containsExactly("------", "", "----", "--", "note body", "--")
+    }
+
+    @Test
+    fun `a fence opened with four backticks closes on the three-backtick fence Asciidoctor uses`() {
+        val source = listOf("````kotlin", "== fake", "```", "== real").joinToString("\n")
+
+        assertThat(VerbatimBlocks.mask(source).lines())
+            .containsExactly("````kotlin", "", "```", "== real")
     }
 
     @Test

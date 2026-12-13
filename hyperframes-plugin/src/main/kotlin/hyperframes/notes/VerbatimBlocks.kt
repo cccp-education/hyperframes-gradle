@@ -12,10 +12,12 @@ package hyperframes.notes
  *
  * Delimited blocks whose content is never prose are blanked: listing (`----`),
  * literal (`....`), passthrough (`++++`), comment (`////`) and fenced code
- * (```` ``` ````). A block closes on the same delimiter line it opened with.
- * Delimiters and line count are kept, so positions stay stable; an unclosed
- * block blanks up to the end, as Asciidoctor renders it. Open blocks (`--`) and
- * example blocks are **not** blanked: speaker notes live in them.
+ * (```` ``` ````). As Asciidoctor does, a delimited block closes on a line of at
+ * least four of its delimiter character (the opener may be longer), while a
+ * fenced code block is normalized to three backticks and closes on exactly that
+ * fence. Delimiters and line count are kept, so positions stay stable; an
+ * unclosed block blanks up to the end, as Asciidoctor renders it. Open blocks
+ * (`--`) and example blocks are **not** blanked: speaker notes live in them.
  *
  * Pure.
  */
@@ -46,5 +48,11 @@ object VerbatimBlocks {
     private fun closes(
         delimiter: String,
         line: String,
-    ): Boolean = if (delimiter == "```") line == "```" else line == delimiter
+    ): Boolean =
+        when (delimiter) {
+            "```" -> line == "```"
+            else -> line.length >= MIN_DELIMITER && line.all { it == delimiter[0] }
+        }
+
+    private const val MIN_DELIMITER = 4
 }
