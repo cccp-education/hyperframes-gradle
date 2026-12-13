@@ -176,7 +176,7 @@ abstract class HyperframesExtension {
     @get:Optional
     abstract val ttsVoice: Property<String>
 
-    /** A-5 — narration engine: `espeak` (default) / `piper` / `auto` (catalog selection). */
+    /** A-5 — narration engine: `espeak` (default) / `piper` / `auto` (catalog selection) / `elevenlabs` / `openai`. */
     @get:Input
     abstract val ttsProvider: Property<String>
 
@@ -211,6 +211,20 @@ abstract class HyperframesExtension {
     @get:Input
     @get:Optional
     abstract val elevenLabsModel: Property<String>
+
+    /** B-3 — OpenAI API key (secret: env / git-ignored; never logged or cached). */
+    @get:Internal
+    abstract val openAiApiKey: Property<String>
+
+    /** B-3 — OpenAI TTS voice (used by the `openai` narration provider, default `alloy`). */
+    @get:Input
+    @get:Optional
+    abstract val openAiVoice: Property<String>
+
+    /** B-3 — OpenAI TTS model id (default `gpt-4o-mini-tts`). */
+    @get:Input
+    @get:Optional
+    abstract val openAiModel: Property<String>
 
     // ── HF-DEMO-QUALITY US-4 — studio chrome + typography ─────────────────────
 
@@ -362,6 +376,8 @@ abstract class HyperframesExtension {
         narrationEnabled.convention(false)
         voiceQualityEnabled.convention(false)
         elevenLabsModel.convention("eleven_multilingual_v2")
+        openAiModel.convention("gpt-4o-mini-tts")
+        openAiVoice.convention("alloy")
         chromeEnabled.convention(false)
         chromeTimecode.convention(true)
         chromeCornerMarks.convention(true)

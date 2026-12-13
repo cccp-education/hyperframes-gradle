@@ -5,6 +5,7 @@ import hyperframes.post.ElevenLabsTextToSpeech
 import hyperframes.post.EspeakTextToSpeech
 import hyperframes.post.NarrationSilenceCheck
 import hyperframes.post.NarrationTrackExtractor
+import hyperframes.post.OpenAiTextToSpeech
 import hyperframes.post.PiperTextToSpeech
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
@@ -67,8 +68,9 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
 
     /**
      * A-5 — narration provider: `espeak` (default, backward compatible), `piper`
-     * (neural, local) or `auto` (the N1 [VoiceSelector] over the catalog, Piper
-     * preferred). An unknown value degrades to espeak.
+     * (neural, local), `auto` (the N1 [VoiceSelector] over the catalog, Piper
+     * preferred), `elevenlabs` or `openai` (cloud, metered, opt-in). An unknown
+     * value degrades to espeak.
      */
     @get:Input
     @get:Optional
@@ -97,6 +99,20 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     @get:Input
     @get:Optional
     abstract val elevenLabsModel: Property<String>
+
+    /** B-3 — OpenAI API key (secret: `@Internal`, never cached or logged). */
+    @get:Internal
+    abstract val openAiApiKey: Property<String>
+
+    /** B-3 — OpenAI TTS voice (used by the `openai` narration provider, default `alloy`). */
+    @get:Input
+    @get:Optional
+    abstract val openAiVoice: Property<String>
+
+    /** B-3 — OpenAI TTS model id (default `gpt-4o-mini-tts`). */
+    @get:Input
+    @get:Optional
+    abstract val openAiModel: Property<String>
 
     /** Optional `ffmpeg` executable used to probe the narration envelope (default: PATH). */
     @get:Input
@@ -188,6 +204,7 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
         when (ttsProvider.orNull?.ifBlank { null }?.lowercase()) {
             "piper" -> piperEngine(narrationLanguage())
             "elevenlabs", "eleven-labs" -> elevenLabsEngine()
+            "openai", "open-ai" -> openAiEngine()
             "auto" -> selectFromCatalog(narrationLanguage())
             else -> espeakEngine()
         }
@@ -214,6 +231,13 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
             apiKey = elevenLabsApiKey.orNull ?: "",
             voiceId = elevenLabsVoiceId.orNull ?: "",
             modelId = elevenLabsModel.orNull ?: "eleven_multilingual_v2",
+        )
+
+    private fun openAiEngine(): TextToSpeech =
+        OpenAiTextToSpeech(
+            apiKey = openAiApiKey.orNull ?: "",
+            voice = openAiVoice.orNull ?: "alloy",
+            model = openAiModel.orNull ?: "gpt-4o-mini-tts",
         )
 
     private fun selectFromCatalog(languageCode: String): TextToSpeech =

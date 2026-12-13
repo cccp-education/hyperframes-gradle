@@ -136,6 +136,9 @@ class HyperframesPlugin : Plugin<Project> {
             task.elevenLabsApiKey.set(extension.elevenLabsApiKey)
             task.elevenLabsVoiceId.set(extension.elevenLabsVoiceId)
             task.elevenLabsModel.set(extension.elevenLabsModel)
+            task.openAiApiKey.set(extension.openAiApiKey)
+            task.openAiVoice.set(extension.openAiVoice)
+            task.openAiModel.set(extension.openAiModel)
             task.voiceQualityEnabled.set(extension.voiceQualityEnabled)
             task.ffmpegExecutable.set(extension.ffmpegExecutable)
         }
