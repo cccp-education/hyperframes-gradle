@@ -73,7 +73,7 @@ object SpeakerNotesExtractor {
         headingLevel: Int,
         noteMarker: String,
     ): SpeakerNotesDocument {
-        val blocks = SpeakerNoteBlockParser.parse(source, headingLevel, noteMarker)
+        val blocks = SpeakerNoteBlockParser.parse(VerbatimBlocks.mask(source), headingLevel, noteMarker)
 
         var cursor = 0
         val notes = mutableListOf<SpeakerNote>()
@@ -127,7 +127,8 @@ object SpeakerNotesExtractor {
     ): List<String> {
         require(headingLevel >= 1) { "headingLevel must be >= 1 (was $headingLevel)" }
         val prefix = "=".repeat(headingLevel) + " "
-        return source
+        return VerbatimBlocks
+            .mask(source)
             .lines()
             .filter { it.startsWith(prefix) }
             .map { it.removePrefix(prefix).trim() }

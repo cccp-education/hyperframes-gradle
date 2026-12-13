@@ -1,0 +1,34 @@
+= Demo — « Un document. Une vidéo. » produced by the Gradle plugin
+
+Unlike `demo-video/` (a hand-written HyperFrames composition, the quality
+target), this demo is **produced end to end by the plugin** from a single
+AsciiDoc file, `src/docs/index.adoc`: 8 scenes, ~2 minutes, 1920 × 1080,
+30 fps, with a voice-over read from the speaker notes, background images,
+background music and transitions.
+
+== Run
+
+[source,shell]
+----
+npm install                       # the HyperFrames CLI
+./gradlew generateHyperframesHtml generateHyperframesNarration renderHyperframes muxHyperframesNarration
+----
+
+The video with its voice-over: `build/hyperframes/narration-mux/un-document-une-video.mp4`.
+
+The voice-over uses:
+
+* **Fish Audio** when `FISH_API_KEY` is set (`FISH_VOICE_ID` = a voice model, e.g. a cloned voice);
+* otherwise the free **edge-tts** voices (`pip install edge-tts`; `EDGE_TTS` = path of an up-to-date executable if the one on the `PATH` is old).
+
+If HyperFrames cannot download its headless browser, point it at an installed one:
+`export HYPERFRAMES_BROWSER_PATH=/path/to/chrome-headless-shell`.
+
+== What it exercises
+
+* scene durations (`data-duration`), transitions (`hf-transition-*`), studio chrome and entrances;
+* `[.hyperframes-background]` images and `[.hyperframes-audio]` music;
+* speaker notes as narration, **including a scene that displays AsciiDoc (a heading and a `[NOTE.speaker]`) inside a listing** — it stays on screen and is not read as a scene;
+* the narration take cache: edit one note, run again, only that take is synthesized.
+
+Media: public-domain / CC0 images and a locally generated music bed, the same files as `demo-video/` (see `demo-video/ATTRIBUTIONS.md`).

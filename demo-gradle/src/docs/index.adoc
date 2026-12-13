@@ -1,0 +1,142 @@
+= Un document. Une vidéo.
+:hyperframes-width: 1920
+:hyperframes-height: 1080
+:hyperframes-fps: 30
+
+[.hyperframes-audio]
+----
+bgm: assets/audio/bgm.mp3 volume=0.12
+----
+
+[#hook.hyperframes-composition.hf-transition-grid]
+== Un document. Une vidéo.
+
+pass:[<span data-duration="11"></span>]
+
+[.hyperframes-background]
+----
+file: assets/img/hexagon.webp
+opacity: 0.45
+scrim: true
+----
+
+Pas de logiciel de montage. Juste du texte.
+
+[NOTE.speaker]
+--
+Un document. Une vidéo. Et rien entre les deux : pas de logiciel de montage, pas de timeline à la souris. Juste du texte.
+--
+
+[#probleme.hyperframes-composition.hf-transition-blur-crossfade]
+== Le montage, c'est long
+
+pass:[<span data-duration="17"></span>]
+
+* Des heures à caler titres, images et voix
+* La moindre correction : tout reprendre à la main
+* Ici, *le document est la source de vérité*
+
+[NOTE.speaker]
+--
+Monter une vidéo explicative, c'est des heures à caler des titres, des images et une voix. Et à la moindre correction, il faut tout reprendre à la main. Ce plugin Gradle part d'une autre idée : le document est la source de vérité.
+--
+
+[#chaine.hyperframes-composition.hf-transition-vertical-push]
+== La chaîne
+
+pass:[<span data-duration="19"></span>]
+
+[.hyperframes-background]
+----
+file: assets/img/fiber.jpg
+opacity: 0.35
+scrim: true
+----
+
+----
+AsciiDoc  →  HTML animé  →  HyperFrames  →  MP4
+ (texte)      (Gradle)      (navigateur)    (1080p)
+----
+
+[NOTE.speaker]
+--
+La chaîne tient en quatre étapes. On écrit en AsciiDoc. Gradle le transforme en page HTML animée. Le moteur HyperFrames l'ouvre dans un navigateur sans écran, et l'enregistre image par image. On obtient un fichier MP4, identique à chaque rendu.
+--
+
+[#document.hyperframes-composition.hf-transition-shutter]
+== Le document pilote tout
+
+pass:[<span data-duration="19"></span>]
+
+[source,asciidoc]
+----
+[#intro.hyperframes-composition.hf-transition-grid]
+== Un titre = une scène
+
+[NOTE.speaker]
+--
+Ce texte devient la voix off.
+--
+----
+
+[NOTE.speaker]
+--
+Chaque titre du document devient une scène. Un rôle sur le titre choisit la transition : grille, volet, fondu. Et les notes d'orateur deviennent la voix off. Elles ne s'affichent jamais à l'écran : elles sont lues, scène par scène.
+--
+
+[#voix.hyperframes-composition.hf-transition-blur-crossfade]
+== La voix, en une ligne
+
+pass:[<span data-duration="22"></span>]
+
+[source,kotlin]
+----
+hyperframes {
+    ttsProvider.set("fish")   // espeak · piper · edge · openai · elevenlabs
+    fishAudioVoiceId.set("…") // une voix clonée
+}
+----
+
+Une phrase corrigée ? *Seule cette phrase* est régénérée.
+
+[NOTE.speaker]
+--
+Pour la voix, on choisit le moteur dans une seule ligne de configuration. Espeak ou Piper en local, edge-tts gratuitement, ou Fish Audio, avec une voix clonée. Et si je corrige une phrase, seule cette phrase est régénérée : le reste est réutilisé.
+--
+
+[#rendu.hyperframes-composition.hf-transition-fade]
+== Son et rendu
+
+pass:[<span data-duration="15"></span>]
+
+[.hyperframes-background]
+----
+file: assets/img/datacenter.jpg
+opacity: 0.35
+scrim: true
+----
+
+* Musique de fond déclarée dans le document
+* 1920 × 1080 · 30 images/s
+* Aucun appel réseau pendant l'enregistrement
+
+[NOTE.speaker]
+--
+La musique de fond se déclare aussi dans le document. Le rendu sort en mille neuf cent vingt par mille quatre-vingts, à trente images par seconde, sans aucun appel réseau pendant l'enregistrement.
+--
+
+[#fin.hyperframes-composition]
+== Un fichier texte. Une commande.
+
+pass:[<span data-duration="12"></span>]
+
+----
+./gradlew renderHyperframes
+----
+
+Cette vidéo a été faite ainsi.
+
+[NOTE.speaker]
+--
+Cette vidéo de deux minutes a été produite exactement comme ça : un fichier texte, une commande Gradle. Un document. Une vidéo.
+--

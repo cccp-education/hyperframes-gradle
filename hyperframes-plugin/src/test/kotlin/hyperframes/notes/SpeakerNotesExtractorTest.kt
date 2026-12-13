@@ -186,4 +186,44 @@ class SpeakerNotesExtractorTest {
         assertThat(document.notes)
             .containsExactly(SpeakerNote(sceneIndex = 1, title = "Deep scene", text = "Custom grammar."))
     }
+
+    @Test
+    fun `a listing that shows AsciiDoc headings and notes is not read as scenes`() {
+        val source =
+            """
+            = Demo document
+
+            == How a scene is written
+
+            [source,asciidoc]
+            ----
+            == An example heading
+
+            [NOTE.speaker]
+            --
+            Example note, displayed on screen only.
+            --
+            ----
+
+            [NOTE.speaker]
+            --
+            Each heading becomes a scene.
+            --
+
+            == Next scene
+
+            [NOTE.speaker]
+            --
+            This note belongs to the next scene.
+            --
+            """.trimIndent()
+
+        val document = SpeakerNotesExtractor.extract(source)
+
+        assertThat(document.notes)
+            .containsExactly(
+                SpeakerNote(sceneIndex = 1, title = "How a scene is written", text = "Each heading becomes a scene."),
+                SpeakerNote(sceneIndex = 2, title = "Next scene", text = "This note belongs to the next scene."),
+            )
+    }
 }
