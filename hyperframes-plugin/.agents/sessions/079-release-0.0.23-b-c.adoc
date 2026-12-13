@@ -1,0 +1,41 @@
+= Session 079 — release 0.0.23 (HF-VOICE-PROVIDER B + C)
+:date: 2026-12-13
+:borough: Watts (hyperframes, N2)
+:score: 9/10
+
+== Mission
+
+Servir en release ce qui a été livré dans la vague voix : EPIC A (catalogue),
+EPIC B (voix cloud ElevenLabs), EPIC C (qualité).
+
+== Livré (contenu release 0.0.23)
+
+. **EPIC B** — `TtsHttpTransport` (seam binaire) + `JdkTtsHttpTransport` ;
+  `ElevenLabsTextToSpeech` (xi-api-key, retry borné, dégradation `false`, clé
+  config, zéro secret) ; provider `elevenlabs` câblé dans la narration.
+. **EPIC C** — QC pur (`TextNormalizer`, `WordAligner`, `FidelityScorer`,
+  `SnrEstimator`) + `VoiceQualityGate`/`VoiceQualityVerdict` (Pass/Fail/Degraded) ;
+  gate SNR opt-in dans la narration (WER = US-C-2, ASR).
+. Duplication N2 assumée (S-162) : le noyau porte les contrats, chaque moteur son
+  QC/engine — candidat à une consolidation N1 `video-kernel 0.11.0` (prochaine phase).
+
+== Release `hyperframes-plugin 0.0.23`
+
+. `ws` catalogue `0.0.195` (déclare `hyperframes-plugin 0.0.23`) ; version dérivée
+  0.0.23 ; platform BOM alignée `0.0.186 → 0.0.195` (**corrige la dérive latente
+  du garde de publication A-5** : platform ≠ `ws.versions.workspace.bom`).
+. Attente propagation repo1 `workspace-bom 0.0.195` (HTTP 200) avant publication
+  (leçon S-305 : Central rejette un POM dont la BOM amont n'est pas indexée).
+. Central bundle `ee6b222c-3286-4650-9e72-250eeb9066d3` (AUTOMATIC) + Gradle
+  Plugin Portal (`publishPlugins`) ; tag annoté **`v0.0.23`**.
+
+== Gates (Local = Build)
+
+`compileKotlin`/`compileTestKotlin` VERTS ; version résolue `0.0.23` vérifiée.
+Tests en CI (commit `7e5621e`).
+
+== Suite (phase 2, différée)
+
+Consolidation **`video-kernel 0.11.0` → N1** : `VoiceMapping`, QC, argv builders,
+seam HTTP binaire remontés au noyau ; capsule + hyperframes suppriment leurs
+copies. Puis DAG catalogue + releases consolidées.

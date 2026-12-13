@@ -1,6 +1,17 @@
 = SESSIONS_HISTORY — hyperframes-gradle
 
 
+== Session 079 (2026-12-13) — release 0.0.23 (HF-VOICE-PROVIDER B + C)
+
+**EPIC B** (voix cloud) : `TtsHttpTransport` binaire + `JdkTtsHttpTransport` ;
+`ElevenLabsTextToSpeech` (xi-api-key, retry borné, dégradé, clé config, zéro
+secret) ; provider `elevenlabs`. **EPIC C** (qualité) : QC pur (`TextNormalizer`,
+`WordAligner`, `FidelityScorer`, `SnrEstimator`) + `VoiceQualityGate`/`VoiceQualityVerdict` ;
+gate SNR opt-in dans la narration (WER = US-C-2 ASR). **Release `0.0.23`** : ws `0.0.195`,
+platform BOM `0.0.186 → 0.0.195` (fix dérive latente A-5), Central bundle `ee6b222c` +
+Gradle Plugin Portal, tag `v0.0.23`. `compileKotlin`/`compileTestKotlin` VERTS, version
+résolue `0.0.23`. Rapport `.agents/sessions/079-release-0.0.23-b-c.adoc`.
+
 == Session 078 (2026-12-13) — HF-VOICE-PROVIDER A-5 (catalogue N1 + Piper)
 
 `ws` catalogue `0.0.186 → 0.0.190` (video-kernel 0.10.0, `video.kernel.voice`).

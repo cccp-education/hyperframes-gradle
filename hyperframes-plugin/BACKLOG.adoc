@@ -21,12 +21,15 @@ provider cloud mainstream JVM).
   A-3 capsule S-234 `VoiceMapping.voiceCatalog()` ;
   A-4 capsule S-234 `resolveTtsEngine(voice)` ;
   A-5 hyperframes S-078 catalogue adopté + `PiperTextToSpeech` + narration pipeline opt-in).
-* **EPIC B — HF-VOICE-CLOUD (~13 pts)** : 🟡 `ElevenLabsTtsEngine` (+ HeyGen/Azure),
-  clés `api-key-pool`.
-* **EPIC C — HF-VOICE-QUALITY (~9 pts)** : 🟡 QC pur → N1 `video.kernel.voice`,
-  ASR narration, gate WER/SNR, fidélité `hf:pron`.
+ * **EPIC B — HF-VOICE-CLOUD (~13 pts)** : 🟡 B-1 ✅ `ElevenLabsTextToSpeech`
+   (`TtsHttpTransport` binaire, xi-api-key, retry, dégradé ; provider `elevenlabs`) ;
+   B-2 `api-key-pool` différé ; B-3 HeyGen/Azure à faire.
+ * **EPIC C — HF-VOICE-QUALITY (~9 pts)** : 🟡 C-3 ✅ `VoiceQualityGate` (WER+SNR,
+   QC pur S-162, gate SNR opt-in) ; C-1 (extraction N1) reporté à la consolidation
+   `video-kernel 0.11.0` ; C-2 ASR (whisper) à faire ; C-4/C-5 à faire.
 
-*Statut* : EPIC A ✅ TERMINÉ ; EPICs B/C à prioriser (recommandation C → B).
+ *Statut* : EPIC A ✅ TERMINÉ ; B-1 + C-3 livrés (release `0.0.23`) ; consolidation
+ N1 `video-kernel 0.11.0` = prochaine phase (VoiceMapping/QC/argv/seam).
 
 '''
 == ✅ Release `hyperframes-plugin 0.0.21` — maintenance (Central + Portal, S-075)

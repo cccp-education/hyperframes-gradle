@@ -1,29 +1,31 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 078 TERMINÉE → 079)
-:session: 79
+= PROMPT_REPRISE — HyperFrames Gradle (Session 079 TERMINÉE → 080)
+:session: 80
 :date: 2026-12-13
 :projet: hyperframes
-:session_precedente: 078 — HF-VOICE-PROVIDER A-5 (catalogue + Piper) ✅
-:etat: `0.0.22` publié ; **EPIC A (HF-VOICE-CATALOG) TERMINÉ 5/5** (A-1→A-5) ; source non bumpée.
-:epic_suivant: release `hyperframes-plugin 0.0.23` (servir A-5) ; EPIC B (`HF-VOICE-CLOUD`) ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
+:session_precedente: 079 — release 0.0.23 (EPIC B + C servis) ✅
+:etat: `0.0.23` publié (Central `ee6b222c` + Portal, tag `v0.0.23`). EPIC A terminé 5/5 ; **EPIC B (cloud ElevenLabs) + EPIC C (quality gate) livrés**.
+:epic_suivant: consolidation **`video-kernel 0.11.0` → N1** (VoiceMapping/QC/argv/seam) puis releases consolidées ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
 
-== Session 078 (TERMINÉE) — HF-VOICE-PROVIDER A-5
+== Session 079 (TERMINÉE) — release 0.0.23 (EPIC B + C)
 
-* `ws` catalogue `0.0.186 → 0.0.190` (video-kernel 0.10.0, `video.kernel.voice`).
-* `HyperframesVoiceMapping` (Piper 22 NEURAL + espeak 22 FORMANT, duplication N2
-  S-162) + `voiceCatalog()`.
-* `PiperTextToSpeech` (neural, stdin via `CommandRunner.runWithStdin`).
-* `GenerateHyperframesNarrationTask` : `ttsProvider` espeak(défaut, rétro-compat)
-  / piper / auto (`VoiceSelector`, Piper préféré) + `ttsLanguage`/`piperExecutable`.
-* `hyperframesPipeline` : narration sur opt-in (`narrationEnabled`).
-* Rapport `.agents/sessions/078-voice-provider-a5.adoc`.
+* **EPIC B** : `TtsHttpTransport` (seam binaire) + `JdkTtsHttpTransport` ;
+  `ElevenLabsTextToSpeech` (xi-api-key, retry borné, dégradé `false`, clé config) ;
+  provider `elevenlabs`.
+* **EPIC C** : QC pur + `VoiceQualityGate`/`VoiceQualityVerdict` (SNR opt-in ;
+  WER = US-C-2 ASR).
+* Release : ws `0.0.195`, platform BOM `0.0.186 → 0.0.195` (fix dérive A-5),
+  Central `ee6b222c` + Portal, tag `v0.0.23`.
+* Rapport `.agents/sessions/079-release-0.0.23-b-c.adoc`.
 
-== Mission Session 079
+== Mission Session 080
 
-1. Release `hyperframes-plugin 0.0.23` (DAG MEMPHIS → servir A-5).
-2. EPIC B `HF-VOICE-CLOUD` (ElevenLabs…) ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
+1. Consolidation N1 `video-kernel 0.11.0` : `VoiceMapping`, QC, argv builders,
+   seam HTTP binaire → supprimer les copies hyperframes/capsule (S-195 seuil 2).
+2. DAG catalogue + releases consolidées ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
 
 == Points d'attention
 
 * Local = Build, Tests = CI ; accords pilote/publication/bump/git accordés.
 * Zéro secret ; zéro Python ; English only code/tests/features.
 * Texte du modèle = author text ; `asciidoc-kmp 0.2.0` gère includes/conditionnels.
+* Frontière N1 : pas de `processbuilder`/réseau — les engines restent N2.
