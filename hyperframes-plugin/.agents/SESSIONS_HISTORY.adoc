@@ -1,6 +1,22 @@
 = SESSIONS_HISTORY — hyperframes-gradle
 
 
+== Session 082 (2026-12-13) — intégration PR #4/#5 + release 0.0.25
+
+PR #4 (`a984c02`) : Fish Audio + edge-tts, cache de prises par contenu,
+`narrationForce`, WAV ElevenLabs, écritures atomiques. PR #5 (`749b471`) :
+blocs verbatim, drain CLI + kill d'arbre, ordre narration→render,
+`demo-gradle`, closing Asciidoctor des delimited blocks. Release : catalogue/BOM
+`0.0.207` (bundle `bbf42789`) → `hyperframes-plugin 0.0.25` (Central bundle
+`65f501bf` + Portal, tag `v0.0.25`), propagation POM/JAR/module/marker 200.
+CI `main` `49164726545` verte. Rapport `.agents/sessions/082-release-0.0.25-pr-integration.adoc`.
+
+== Session 081 (2026-12-13) — CI ktlint verte + B-3 OpenAI TTS
+
+CI réparée (`8e8a55e`, run `49127122860`) ; `OpenAiTextToSpeech` provider
+`openai` (`d601d8b`, run `49127800552`), seam N1 `TtsHttpTransport`, 4 tests
+stub. Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
+
 == Session 080 (2026-12-13) — consolidation : adoption video-kernel 0.11.0 (release 0.0.24)
 
 Copies locales voix **supprimées** (`HyperframesVoiceMapping`, `TextNormalizer`,

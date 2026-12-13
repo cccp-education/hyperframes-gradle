@@ -1,45 +1,48 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 081 TERMINÉE → 082)
-:session: 82
+= PROMPT_REPRISE — HyperFrames Gradle (Session 082 TERMINÉE → 083)
+:session: 83
 :date: 2026-12-13
 :projet: hyperframes
-:session_precedente: 081 — CI ktlint verte + B-3 OpenAI TTS ✅
-:etat: `0.0.24` publié (Central `3cd329a6` + Portal, tag `v0.0.24`) ; CI **verte** (`49127800552`) ; `OpenAiTextToSpeech` (provider `openai`) livré.
-:epic_suivant: backlog `HF-VOICE-PROVIDER` restant — B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR (whisper), C-4/C-5 (fidélité prononciation + dogfooding pilote). `HF-YOUTUBE-PUBLISH` **gelé** (ne pas toucher).
+:session_precedente: 082 — intégration PR #4/#5 + release 0.0.25 ✅
+:etat: `0.0.25` publié (Central `65f501bf` + Portal, tag `v0.0.25`) ; catalogue/BOM `0.0.207` ; CI `main` `49164726545` verte.
+:epic_suivant: backlog `HF-VOICE-PROVIDER` restant — B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR (whisper), C-4/C-5 (fidélité prononciation + dogfooding pilote). `HF-YOUTUBE-PUBLISH` **gelé**.
+
+== Session 082 (TERMINÉE) — intégration PR + release 0.0.25
+
+* PR #4 (`a984c02`) : Fish Audio + edge-tts, cache de prises par contenu,
+  `narrationForce`, WAV ElevenLabs, écritures atomiques.
+* PR #5 (`749b471`) : blocs verbatim masqués (notes/scènes), drain CLI +
+  kill de l'arbre, ordre narration→render, `demo-gradle/`, règle de closing
+  Asciidoctor des delimited blocks.
+* Release : BOM/catalogue `0.0.207` (bundle `bbf42789`) → `hyperframes-plugin
+  0.0.25` (bundle `65f501bf`, tag `v0.0.25`), POM/JAR/module/marker 200 +
+  marker Portal 200.
+* Nettoyage des branches/worktrees de review.
 
 == Session 081 (TERMINÉE) — CI ktlint verte + B-3 OpenAI TTS
 
-* CI réparée : `ktlintFormat` sur 4 fichiers voix (`8e8a55e`) → run `49127122860` ✓ 4m12s.
-* `OpenAiTextToSpeech` (EPIC B B-3) : provider `openai` derrière le seam N1
-  `TtsHttpTransport` (Bearer, JSON, retry, dégradé), DSL
-  `openAiApiKey`/`openAiVoice`/`openAiModel`, 4 tests stub hermétiques (`d601d8b`)
-  → run `49127800552` ✓ 3m53s.
-* YouTube **gelé, inchangé**. Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
+* CI réparée (`8e8a55e`) ; `OpenAiTextToSpeech` provider `openai`
+  (`d601d8b`), seam N1 `TtsHttpTransport`, 4 tests stub.
+* Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
 
 == Session 080 (TERMINÉE) — consolidation N1 (release 0.0.24)
 
-Adoption `video-kernel 0.11.0` (copies locales voix supprimées), release `0.0.24`
-(Central + Portal, tag `v0.0.24`). Rapport `.agents/sessions/080-...adoc`.
+Adoption `video-kernel 0.11.0`, suppression des copies voix, release
+`0.0.24`. Rapport `.agents/sessions/080-release-0.0.24-consolidation.adoc`.
 
-== Session 079 (TERMINÉE) — release 0.0.23 (EPIC B + C)
+== Backlog restant
 
-* **EPIC B** : `TtsHttpTransport` (seam binaire) + `JdkTtsHttpTransport` ;
-  `ElevenLabsTextToSpeech` (xi-api-key, retry borné, dégradé `false`, clé config) ;
-  provider `elevenlabs`.
-* **EPIC C** : QC pur + `VoiceQualityGate`/`VoiceQualityVerdict` (SNR opt-in ;
-  WER = US-C-2 ASR).
-* Release : ws `0.0.195`, platform BOM `0.0.186 → 0.0.195` (fix dérive A-5),
-  Central `ee6b222c` + Portal, tag `v0.0.23`.
-* Rapport `.agents/sessions/079-release-0.0.23-b-c.adoc`.
-
-== Mission Session 080
-
-1. Consolidation N1 `video-kernel 0.11.0` : `VoiceMapping`, QC, argv builders,
-   seam HTTP binaire → supprimer les copies hyperframes/capsule (S-195 seuil 2).
-2. DAG catalogue + releases consolidées ; `GBL-002` ; `HF-YOUTUBE-PUBLISH` (gelé).
+* `HF-VOICE-PROVIDER` : B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR whisper,
+  C-4/C-5 (fidélité prononciation + dogfooding pilote).
+* Dettes P3 : `process.descendants()` non fermé ; `renderHyperframes`
+  `@OutputDirectory` trop large ; `FISH_API_KEY` lue à la configuration dans
+  `demo-gradle` ; `package-lock.json` ignoré ; dogfooding Fish réel.
+* YouTube upload **gelé**.
 
 == Points d'attention
 
-* Local = Build, Tests = CI ; accords pilote/publication/bump/git accordés.
+* Local = Build, Tests = CI ; accords publication/bump/git accordés.
 * Zéro secret ; zéro Python ; English only code/tests/features.
-* Texte du modèle = author text ; `asciidoc-kmp 0.2.0` gère includes/conditionnels.
-* Frontière N1 : pas de `processbuilder`/réseau — les engines restent N2.
+* Version du plugin dérivée du catalogue publié (`ws.versions.hyperframes.plugin`).
+* DAG release : bump `workspace-bom`/catalogue (amont) → propager repo1 200 →
+  publier hyperframes (Central nmcp + Portal) → tag `vX.Y.Z`.
+* Frontière N1 : pas de ProcessBuilder/réseau ; les engines restent N2.

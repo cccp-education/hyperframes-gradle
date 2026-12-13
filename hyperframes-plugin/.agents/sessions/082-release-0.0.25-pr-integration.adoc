@@ -1,0 +1,67 @@
+= Session 082 — intégration PR #4/#5 + release 0.0.25
+:session: 82
+:date: 2026-12-13
+:projet: hyperframes
+:version: 0.0.25
+
+== Contexte
+
+Deux PR externes (lion92) ont été revues, corrigées et intégrées :
+PR #4 (Fish Audio + edge-tts, cache de prises par contenu, WAV réel) et
+PR #5 (notes d'orateur dans les blocs verbatim, drain de la CLI, ordre
+narration→render, demo-gradle). Les deux ont été mergées via des PR de
+consolidation (#4 puis #5) après CI verte.
+
+== Intégration
+
+* PR #4 → `a984c02` (merge) ; CI `49159214291` ✓ 4m11s.
+* PR #5 → `749b471` (merge) ; CI `49162709736` ✓ 4m13s.
+* Contenu : Fish Audio (`fish`), edge-tts (`edge`), cache par contenu
+  (`narration-<n>.wav.key`), `narrationForce`, WAV `wav_44100` ElevenLabs,
+  écritures atomiques, masquage des blocs verbatim, drain de sortie CLI,
+  kill de l'arbre de processus au timeout, ordre narration→render,
+  `demo-gradle/`.
+
+== Release `0.0.25` (canal Central + Portal)
+
+* DAG amont : `workspace-bom`/`workspace-catalog` **0.0.207** (déclare
+  `hyperframes-plugin 0.0.25`), Central bundle `bbf42789-9edb-4f41-814f-633348ef99eb`.
+  Propagation repo1 200 (BOM + catalogue).
+* Consumer : re-pin catalogue/BOM `0.0.207`, version `0.0.25`, commit
+  `f98d90a`, tag annoté `v0.0.25`.
+* Central bundle `65f501bf-7f63-4f24-8219-d0c782870d91` (AUTOMATIC) ;
+  POM/JAR/module/marker **200** ; POM importe `workspace-bom:0.0.207`.
+* Gradle Plugin Portal : `publishPlugins` ✓, marker Portal **200**.
+* CI `main` `f98d90a` : run `49164726545` ✓.
+
+== Vérifications
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck` VERTS avec catalogue 0.0.207 (résolution mavenLocal puis Central).
+* Aucun test local (règle Local = Build, Tests = CI) ; la preuve est la CI.
+* Zéro secret commité ; YouTube toujours gelé.
+
+== Point workspace-bom
+
+La CI `workspace-bom` du commit `76f5e63` (catalogue 0.0.207) est rouge sur
+deux jobs **préexistants** au commit précédent `984a3be` : `N0 · contracts`
+(`pipeline-contracts`, 2 tests) et `Check · slider` (`Task 'check' not found`).
+Ils sont indépendants du bump de versions ; la publication 0.0.207 est valide.
+
+== Nettoyage
+
+Branches `review/*`/`review-pr-*` mergées supprimées ; worktrees
+`/tmp/opencode/hyperframes-pr2` et `-pr3` retirés ; refs `origin/review/*`
+purgées.
+
+== Reste backlog
+
+`HF-VOICE-PROVIDER` : B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR whisper,
+C-4/C-5 (fidélité prononciation + dogfooding pilote). YouTube gelé.
+Dettes P3 : stream `process.descendants()` non fermé ; `renderHyperframes`
+`@OutputDirectory` trop large ; clé `FISH_API_KEY` lue à la configuration
+dans la démo ; `package-lock.json` ignoré ; dogfooding Fish réel.
+
+== Prochaine session
+
+083 — backlog `HF-VOICE-PROVIDER` restant ou P3, sur demande pilote.

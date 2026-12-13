@@ -2,11 +2,29 @@
 :toc:
 
 _Date création_ : 2026-05-31
-_Dernière mise à jour_ : 2026-12-13 (S-081 — CI verte (ktlint) + B-3 OpenAI TTS)
-_Version_ : **0.0.24** (Maven Central + Gradle Plugin Portal, tag `v0.0.24`) ;
-catalogue ws `workspace-catalog:0.0.196` (Central) ; plateforme BOM
-`education.cccp:workspace-bom:0.0.196`. Canal `jitpack` conservé mais désactivé
+_Dernière mise à jour_ : 2026-12-13 (S-082 — intégration PR #4/#5 + release `0.0.25`)
+_Version_ : **0.0.25** (Maven Central + Gradle Plugin Portal, tag `v0.0.25`) ;
+catalogue ws `workspace-catalog:0.0.207` (Central) ; plateforme BOM
+`education.cccp:workspace-bom:0.0.207`. Canal `jitpack` conservé mais désactivé
 (`-Pchannel=jitpack` explicite : catalogue/BOM `0.0.136`).
+
+'''
+== ✅ Release `hyperframes-plugin 0.0.25` — intégration PR #4/#5 (S-082)
+
+* **DAG N0→N2** : workspace-bom/catalogue `0.0.207` (bundle Central
+  `bbf42789-9edb-4f41-814f-633348ef99eb`, déclare `hyperframes-plugin 0.0.25`,
+  propagation repo1 200) → hyperframes re-pin catalogue/BOM `0.0.207` + version
+  `0.0.25` → **Central bundle `65f501bf-7f63-4f24-8219-d0c782870d91`**
+  (AUTOMATIC) + **Gradle Plugin Portal**, tag annoté `v0.0.25`.
+* Propagation vérifiée : POM/JAR/module/marker Central **200**, marker Portal
+  **200** ; POM importe `workspace-bom:0.0.207`.
+* Contenu : Fish Audio (`fish`), edge-tts (`edge`), cache de prises par contenu
+  (`narration-<n>.wav.key`), `narrationForce`, WAV ElevenLabs `wav_44100`,
+  écritures atomiques ; masquage des blocs verbatim (notes/scènes), drain de la
+  sortie CLI + kill de l'arbre, ordre narration→render, `demo-gradle/` et
+  correctif du closing des delimited blocks (Asciidoctor).
+* Source : PR #4 (`a984c02`) + PR #5 (`749b471`) ; CI `main` `49164726545` verte.
+  Rapport `.agents/sessions/082-release-0.0.25-pr-integration.adoc`.
 
 '''
 == 🟡 EPIC HF-VOICE-PROVIDER — voix / TTS (piloté hyperframes, 3 EPICs ; A ✅)
@@ -25,7 +43,9 @@ provider cloud mainstream JVM).
    (`TtsHttpTransport` binaire, xi-api-key, retry, dégradé ; provider `elevenlabs`) ;
    B-2 `api-key-pool` différé ; B-3 **OpenAI `OpenAiTextToSpeech` ✅ S-081**
    (provider `openai`, Bearer, dégradé, test stub), HeyGen/Azure restant ;
-   B-4 ✅ seam N1 `TtsHttpTransport` + `JdkTtsHttpTransport` (S-079/S-213).
+   B-4 ✅ seam N1 `TtsHttpTransport` + `JdkTtsHttpTransport` (S-079/S-213) ;
+   **livrés hors cadrage initial (S-082, PR #4)** : Fish Audio (`fish`) +
+   edge-tts (`edge`), cache par contenu, `narrationForce`, WAV ElevenLabs.
  * **EPIC C — HF-VOICE-QUALITY (~9 pts)** : 🟡 C-3 ✅ `VoiceQualityGate` (WER+SNR,
    QC pur S-162, gate SNR opt-in) ; C-1 ✅ (extraction N1 `video.kernel.voice`
    S-213) ; C-2 ASR (whisper) à faire ; C-4/C-5 à faire.

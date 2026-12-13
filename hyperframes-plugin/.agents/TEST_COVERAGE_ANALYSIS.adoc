@@ -1,5 +1,24 @@
 = Test Coverage Analysis — hyperframes-gradle
 
+_Dernière mise à jour_ : 2026-12-13 (Session 082 — intégration PR #4/#5 + release 0.0.25)
+
+== Couverture — 13 décembre 2026 (après session 082)
+
+.PR #4/#5 — voix, cache, verbatim, runner, démo
+|===
+| Élément | Nature | Tests
+
+| `FishAudioTextToSpeech` | JSON, Bearer, modèle, retry 429/5xx/transport + backoff borné, 4xx sans retry, WAV atomique | `FishAudioTextToSpeechTest` (8)
+| `EdgeTextToSpeech` | texte via `--file`, conversion ffmpeg, publication atomique, dégradations, mapping langue→voix | `EdgeTextToSpeechTest` (5)
+| `NarrationTakeCache` | clé de contenu, réutilisation, force, take partiel non conservé, leftovers, sidecar atomique | `NarrationTakeCacheTest` (9)
+| `VerbatimBlocks` + `SpeakerNotesExtractor` | listing/literal/pass/comment/fence (3 backticks), closing 4+ du même caractère, notes/scènes après un listing | `VerbatimBlocksTest` (5) + `SpeakerNotesExtractorTest` (+2)
+| `ProcessBuilderHyperFramesRunner` | drain >128 KiB, timeout + kill | `ProcessBuilderHyperFramesRunnerTest` (2)
+| `OpenAiTextToSpeech` / `ElevenLabsTextToSpeech` | format WAV, URL `output_format`, accept MP3/WAV, atomicité | tests existants étendus
+| `demo-gradle` | run réel end-to-end (edge-tts, 7/7 takes, 146 s) | dogfooding harnais (non CI)
+|===
+
+_Herméticité_ : transports/CLI fake pour les unit/functional ; la démo réelle est hors CI.
+
 _Dernière mise à jour_ : 2026-12-12 (Session 076 — release 0.0.22, author text)
 
 == Couverture — 12 décembre 2026 (après session 076)

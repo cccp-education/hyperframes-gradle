@@ -1,6 +1,8 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-13 — Session **082** — **intégration PR #4/#5 + release `0.0.25`** ✅ : Fish/edge TTS, cache de prises failure-safe, WAV ElevenLabs/OpenAI, blocs verbatim, drain CLI + ordre narration→render, `demo-gradle`. DAG catalogue/BOM `0.0.207` (bundle `bbf42789`) → `hyperframes-plugin 0.0.25` (Central bundle `65f501bf` + Portal, tag `v0.0.25`), POM/JAR/module/marker 200. CI `main` `49164726545` verte. Rapport `.agents/sessions/082-release-0.0.25-pr-integration.adoc`.
+
  _Derniere mise a jour_ : 2026-12-13 — Session **081** — **CI ktlint verte** (rouge depuis S-078, correctif `8e8a55e` → run `49127122860`) + **B-3 OpenAI TTS** (`OpenAiTextToSpeech`, provider `openai`, seam N1 `TtsHttpTransport`, 4 tests stub, `d601d8b` → run `49127800552` ✓). YouTube gelé. Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
 
  _Derniere mise a jour_ : 2026-12-13 — Session **078** — **HF-VOICE-PROVIDER A-5** ✅ (catalogue N1 adopté + `PiperTextToSpeech` + `generateHyperframesNarration` provider `espeak`/`piper`/`auto` + narration pipeline opt-in) → **EPIC A HF-VOICE-CATALOG TERMINÉ 5/5** (A-1→A-5). Rapport `.agents/sessions/078-voice-provider-a5.adoc`.
@@ -44,9 +46,9 @@ _DAG_ : N2 — Plugin Gradle de transformation documentaire AsciiDoc → vidéo 
 _Dépendance N2_ : codex-gradle (compileOnly, AsciidoctorJ partagé)
 _Bridge externe_ : HyperFrames CLI via le noyau `VideoEngine` (`node <cliScript> render <dir> --output <mp4>`)
 
-_Dernière session terminée_ : 075 — release `0.0.21` (maintenance, Central + Portal, tag `v0.0.21`).
-_Prochaine session_ : 076 — maintenance / `HF-YOUTUBE-PUBLISH` gelé / `GBL-002` sur demande pilote.
-_Version publiée_ : **0.0.21** (Central + Plugin Portal, tag `v0.0.21`). Catalogue `ws` `0.0.185` (Central) ; plateforme BOM **`0.0.185`** ; noyau **`asciidoc-kernel 0.1.1`** + `video-kernel 0.9.2`.
+_Dernière session terminée_ : 082 — intégration PR #4/#5 + release `0.0.25` (Central + Portal, tag `v0.0.25`).
+_Prochaine session_ : 083 — backlog `HF-VOICE-PROVIDER` restant (B-3 HeyGen/Azure, B-5, C-2 ASR, C-4/C-5) ou dettes P3 ; YouTube gelé.
+_Version publiée_ : **0.0.25** (Central + Plugin Portal, tag `v0.0.25`). Catalogue `ws` `0.0.207` (Central) ; plateforme BOM **`0.0.207`** ; noyau **`asciidoc-kernel 0.1.2`** + `video-kernel 0.11.1`.
 
 '''
 == RÈGLES ABSOLUES (résumé)
