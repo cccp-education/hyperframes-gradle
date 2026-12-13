@@ -161,6 +161,47 @@ rendered MP4 carries the previous file through with a warning; `strict = true`
 turns those conditions into a failure. `metadata.json` exposes
 `speakerNotes: [{sceneId, title}]` for the augmented context.
 
+=== Voice engines
+
+`ttsProvider` picks the engine that speaks the takes:
+
+[cols="1,3",options="header"]
+|===
+| Value | Engine
+| `espeak` (default) | Local, robotic; `ttsExecutable` / `ttsVoice`.
+| `piper` / `auto` | Local neural voice (Piper), picked from the voice catalog by `ttsLanguage`.
+| `edge` | **Free** neural voices through the `edge-tts` tool (`pip install edge-tts`); `edgeTtsVoice` (default follows `ttsLanguage`, French fallback `fr-FR-DeniseNeural`), `edgeTtsRate` (e.g. `+5%`), `edgeTtsExecutable`. The MP3 is converted to WAV with `ffmpeg`.
+| `fish` | Fish Audio (metered), best for a **cloned voice** kept across a series: `fishAudioApiKey`, `fishAudioVoiceId` (the voice model `reference_id`), `fishAudioModel` (default `speech-1.6`), optional `fishAudioTemperature` / `fishAudioTopP`. Returns WAV.
+| `elevenlabs` | ElevenLabs (metered): `elevenLabsApiKey`, `elevenLabsVoiceId`, `elevenLabsModel`, `elevenLabsOutputFormat` (default `wav_44100`, a real WAV; WAV/PCM 44.1 kHz needs the Pro tier — use `wav_16000` or `mp3_44100_128` on lower tiers).
+| `openai` | OpenAI (metered): `openAiApiKey`, `openAiVoice`, `openAiModel`. Returns WAV.
+|===
+
+[source,kotlin]
+----
+hyperframes {
+    ttsProvider.set("fish")
+    fishAudioApiKey.set(providers.environmentVariable("FISH_API_KEY"))
+    fishAudioVoiceId.set("<voice model id>")
+}
+----
+
+API keys are secrets: read them from the environment or a git-ignored file,
+never commit them. In French, write decimals with a comma (`1,5`): cloud voices
+may read `1.5` as two numbers.
+
+*Takes are cached by content.* Each generated `narration-<n>.wav` gets a
+`narration-<n>.wav.key` sidecar (a SHA-256 of the text and of the voice
+settings — never the key). A take is reused only while the sidecar matches:
+correct a sentence or change the voice and that take, and only that one, is
+synthesized again; the old audio is removed first, so a failed synthesis never
+leaves it behind. Generated takes left over from a longer previous document are
+removed. A `narration-<n>.wav` **without** sidecar is treated as a hand-made
+recording and is never overwritten (delete it to synthesize it). Cloud takes
+are written to a `.part` file and moved into place, so no task ever reads a
+half-written take. To migrate after an upgrade, set `narrationForce.set(true)`
+once: every take is regenerated, including the sidecar-less takes left by an
+older plugin version (turn it back off afterwards).
+
 '''
 == Documentation
 

@@ -176,7 +176,7 @@ abstract class HyperframesExtension {
     @get:Optional
     abstract val ttsVoice: Property<String>
 
-    /** A-5 — narration engine: `espeak` (default) / `piper` / `auto` (catalog selection) / `elevenlabs` / `openai`. */
+    /** A-5 — narration engine: `espeak` (default) / `piper` / `auto` (catalog selection) / `elevenlabs` / `openai` / `fish` / `edge`. */
     @get:Input
     abstract val ttsProvider: Property<String>
 
@@ -198,6 +198,10 @@ abstract class HyperframesExtension {
     @get:Input
     abstract val voiceQualityEnabled: Property<Boolean>
 
+    /** Regenerate every narration take, including sidecar-less takes from an older plugin version (one-shot migration). */
+    @get:Input
+    abstract val narrationForce: Property<Boolean>
+
     /** B — ElevenLabs API key (secret: env / git-ignored; never logged or cached). */
     @get:Internal
     abstract val elevenLabsApiKey: Property<String>
@@ -212,6 +216,11 @@ abstract class HyperframesExtension {
     @get:Optional
     abstract val elevenLabsModel: Property<String>
 
+    /** B — ElevenLabs `output_format` (default `wav_44100`; WAV 44.1 kHz needs the Pro tier). */
+    @get:Input
+    @get:Optional
+    abstract val elevenLabsOutputFormat: Property<String>
+
     /** B-3 — OpenAI API key (secret: env / git-ignored; never logged or cached). */
     @get:Internal
     abstract val openAiApiKey: Property<String>
@@ -225,6 +234,45 @@ abstract class HyperframesExtension {
     @get:Input
     @get:Optional
     abstract val openAiModel: Property<String>
+
+    /** Fish Audio API key (secret: env / git-ignored; never logged or cached). */
+    @get:Internal
+    abstract val fishAudioApiKey: Property<String>
+
+    /** Fish Audio voice model id (`reference_id`, e.g. a cloned voice); blank = default voice. */
+    @get:Input
+    @get:Optional
+    abstract val fishAudioVoiceId: Property<String>
+
+    /** Fish Audio model (default `speech-1.6`). */
+    @get:Input
+    @get:Optional
+    abstract val fishAudioModel: Property<String>
+
+    /** Fish Audio sampling temperature (optional). */
+    @get:Input
+    @get:Optional
+    abstract val fishAudioTemperature: Property<Double>
+
+    /** Fish Audio nucleus sampling `top_p` (optional). */
+    @get:Input
+    @get:Optional
+    abstract val fishAudioTopP: Property<Double>
+
+    /** `edge-tts` executable (default `edge-tts`, resolved on the `PATH`). */
+    @get:Input
+    @get:Optional
+    abstract val edgeTtsExecutable: Property<String>
+
+    /** `edge-tts` voice (default `fr-FR-DeniseNeural`). */
+    @get:Input
+    @get:Optional
+    abstract val edgeTtsVoice: Property<String>
+
+    /** `edge-tts` speaking rate, e.g. `+5%` (optional). */
+    @get:Input
+    @get:Optional
+    abstract val edgeTtsRate: Property<String>
 
     // ── HF-DEMO-QUALITY US-4 — studio chrome + typography ─────────────────────
 
@@ -375,7 +423,9 @@ abstract class HyperframesExtension {
         ttsProvider.convention("espeak")
         narrationEnabled.convention(false)
         voiceQualityEnabled.convention(false)
+        narrationForce.convention(false)
         elevenLabsModel.convention("eleven_multilingual_v2")
+        elevenLabsOutputFormat.convention("wav_44100")
         openAiModel.convention("gpt-4o-mini-tts")
         openAiVoice.convention("alloy")
         chromeEnabled.convention(false)

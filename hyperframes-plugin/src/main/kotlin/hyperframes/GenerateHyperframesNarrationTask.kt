@@ -1,9 +1,12 @@
 package hyperframes
 
 import hyperframes.post.AudioEnvelopeProbe
+import hyperframes.post.EdgeTextToSpeech
 import hyperframes.post.ElevenLabsTextToSpeech
 import hyperframes.post.EspeakTextToSpeech
+import hyperframes.post.FishAudioTextToSpeech
 import hyperframes.post.NarrationSilenceCheck
+import hyperframes.post.NarrationTakeCache
 import hyperframes.post.NarrationTrackExtractor
 import hyperframes.post.OpenAiTextToSpeech
 import hyperframes.post.PiperTextToSpeech
@@ -41,11 +44,11 @@ import java.io.File
  * the narration is the notes, one take per **scene** (their order matches the
  * scene order); a historical document keeps narrating its explicit tracks.
  *
- * Economy of ink (AGENT.adoc): an already-produced narration file is reused
- * (skip), and a synthesis that degrades (engine absent/failure) is logged,
- * never fatal — this task is opt-in and never blocks the pipeline.
+ * Economy of ink (AGENT.adoc): a take is reused when its content key (text +
+ * voice) still matches, and a synthesis that degrades (engine absent/failure)
+ * is logged, never fatal — this task is opt-in and never blocks the pipeline.
  */
-@DisableCachingByDefault(because = "External process-bound: calls a TTS binary (espeak)")
+@DisableCachingByDefault(because = "External process/network-bound: calls TTS engines (espeak/piper/cloud/edge)")
 abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     /** Generated HyperFrames HTML directory (contains `index.html`). */
     @get:InputDirectory
@@ -69,7 +72,8 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     /**
      * A-5 — narration provider: `espeak` (default, backward compatible), `piper`
      * (neural, local), `auto` (the N1 [VoiceSelector] over the catalog, Piper
-     * preferred), `elevenlabs` or `openai` (cloud, metered, opt-in). An unknown
+     * preferred), `elevenlabs`, `openai` or `fish` (cloud, metered, opt-in),
+     * `edge` (free neural voices through the `edge-tts` tool). An unknown
      * value degrades to espeak.
      */
     @get:Input
@@ -100,6 +104,11 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     @get:Optional
     abstract val elevenLabsModel: Property<String>
 
+    /** B — ElevenLabs `output_format` (default `wav_44100`, a real WAV; WAV 44.1 kHz needs the Pro tier). */
+    @get:Input
+    @get:Optional
+    abstract val elevenLabsOutputFormat: Property<String>
+
     /** B-3 — OpenAI API key (secret: `@Internal`, never cached or logged). */
     @get:Internal
     abstract val openAiApiKey: Property<String>
@@ -114,6 +123,45 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     @get:Optional
     abstract val openAiModel: Property<String>
 
+    /** Fish Audio API key (secret: `@Internal`, never cached or logged). */
+    @get:Internal
+    abstract val fishAudioApiKey: Property<String>
+
+    /** Fish Audio voice model id (`reference_id`, e.g. a cloned voice); blank = default voice. */
+    @get:Input
+    @get:Optional
+    abstract val fishAudioVoiceId: Property<String>
+
+    /** Fish Audio model (sent in the `model` header, default `speech-1.6`). */
+    @get:Input
+    @get:Optional
+    abstract val fishAudioModel: Property<String>
+
+    /** Fish Audio sampling temperature (optional, service default when absent). */
+    @get:Input
+    @get:Optional
+    abstract val fishAudioTemperature: Property<Double>
+
+    /** Fish Audio nucleus sampling `top_p` (optional, service default when absent). */
+    @get:Input
+    @get:Optional
+    abstract val fishAudioTopP: Property<Double>
+
+    /** `edge-tts` executable (default `edge-tts`, resolved on the `PATH`). */
+    @get:Input
+    @get:Optional
+    abstract val edgeTtsExecutable: Property<String>
+
+    /** `edge-tts` voice (default `fr-FR-DeniseNeural`). */
+    @get:Input
+    @get:Optional
+    abstract val edgeTtsVoice: Property<String>
+
+    /** `edge-tts` speaking rate, e.g. `+5%` (optional). */
+    @get:Input
+    @get:Optional
+    abstract val edgeTtsRate: Property<String>
+
     /** Optional `ffmpeg` executable used to probe the narration envelope (default: PATH). */
     @get:Input
     @get:Optional
@@ -122,6 +170,10 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     /** C-3 — run the SNR quality gate on the produced takes (opt-in, default false). */
     @get:Input
     abstract val voiceQualityEnabled: Property<Boolean>
+
+    /** Regenerate every take, including sidecar-less takes from an older plugin version (one-shot migration). */
+    @get:Input
+    abstract val narrationForce: Property<Boolean>
 
     @TaskAction
     fun synthesizeNarration() {
@@ -138,18 +190,17 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
 
         val tts: TextToSpeech = resolveTts()
 
-        var produced = 0
-        narrations.forEachIndexed { index, text ->
-            val output = File(outDir, "narration-${index + 1}.wav")
-            if (output.exists() && output.length() > 0L) {
-                produced++ // economy of ink
-                return@forEachIndexed
-            }
-            if (tts.synthesize(text, output)) produced++
-        }
+        val (produced, reused) =
+            NarrationTakeCache.synthesizeAll(
+                narrations,
+                outDir,
+                engineSignature(),
+                tts,
+                force = narrationForce.getOrElse(false),
+            )
         if (produced < narrations.size) {
             logger.warn(
-                "generateHyperframesNarration: {} of {} narration tracks synthesized (TTS unavailable/failed)",
+                "generateHyperframesNarration: {} of {} narration tracks available (TTS unavailable/failed)",
                 produced,
                 narrations.size,
             )
@@ -187,9 +238,10 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
         }
 
         logger.lifecycle(
-            "generateHyperframesNarration: {} narration file(s) in {}, {} silent",
+            "generateHyperframesNarration: {} narration file(s) in {} ({} reused), {} silent",
             produced,
             outDir.absolutePath,
+            reused,
             silent.size,
         )
     }
@@ -205,6 +257,8 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
             "piper" -> piperEngine(narrationLanguage())
             "elevenlabs", "eleven-labs" -> elevenLabsEngine()
             "openai", "open-ai" -> openAiEngine()
+            "fish", "fish-audio", "fishaudio" -> fishAudioEngine()
+            "edge", "edge-tts", "edgetts" -> edgeEngine()
             "auto" -> selectFromCatalog(narrationLanguage())
             else -> espeakEngine()
         }
@@ -231,6 +285,7 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
             apiKey = elevenLabsApiKey.orNull ?: "",
             voiceId = elevenLabsVoiceId.orNull ?: "",
             modelId = elevenLabsModel.orNull ?: "eleven_multilingual_v2",
+            outputFormat = elevenLabsOutputFormat.orNull?.ifBlank { null } ?: ElevenLabsTextToSpeech.DEFAULT_OUTPUT_FORMAT,
         )
 
     private fun openAiEngine(): TextToSpeech =
@@ -239,6 +294,47 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
             voice = openAiVoice.orNull ?: "alloy",
             model = openAiModel.orNull ?: "gpt-4o-mini-tts",
         )
+
+    private fun fishAudioEngine(): TextToSpeech =
+        FishAudioTextToSpeech(
+            apiKey = fishAudioApiKey.orNull ?: "",
+            referenceId = fishAudioVoiceId.orNull ?: "",
+            model = fishAudioModel.orNull?.ifBlank { null } ?: FishAudioTextToSpeech.DEFAULT_MODEL,
+            temperature = fishAudioTemperature.orNull,
+            topP = fishAudioTopP.orNull,
+        )
+
+    private fun edgeEngine(): TextToSpeech =
+        EdgeTextToSpeech(
+            executable = edgeTtsExecutable.orNull?.ifBlank { null } ?: "edge-tts",
+            voice = edgeTtsVoice.orNull?.ifBlank { null } ?: EdgeTextToSpeech.defaultVoiceFor(narrationLanguage()),
+            rate = edgeTtsRate.orNull ?: "",
+            ffmpegPath = ffmpegExecutable.getOrElse("ffmpeg"),
+        )
+
+    /**
+     * Describes the voice that produced a take (never a secret), so a change of
+     * provider, voice or model invalidates the cached takes.
+     */
+    private fun engineSignature(): String {
+        val provider = ttsProvider.orNull?.ifBlank { null }?.lowercase() ?: "espeak"
+        val details =
+            when (provider) {
+                "piper", "auto" -> listOf(narrationLanguage(), piperExecutable.orNull)
+                "elevenlabs", "eleven-labs" ->
+                    listOf(elevenLabsVoiceId.orNull, elevenLabsModel.orNull, elevenLabsOutputFormat.orNull)
+                "openai", "open-ai" -> listOf(openAiVoice.orNull, openAiModel.orNull)
+                "fish", "fish-audio", "fishaudio" ->
+                    listOf(fishAudioVoiceId.orNull, fishAudioModel.orNull, fishAudioTemperature.orNull, fishAudioTopP.orNull)
+                "edge", "edge-tts", "edgetts" ->
+                    listOf(
+                        edgeTtsVoice.orNull?.ifBlank { null } ?: EdgeTextToSpeech.defaultVoiceFor(narrationLanguage()),
+                        edgeTtsRate.orNull,
+                    )
+                else -> listOf(ttsExecutable.orNull, ttsVoice.orNull)
+            }
+        return (listOf(provider) + details.map { it?.toString() ?: "" }).joinToString("|")
+    }
 
     private fun selectFromCatalog(languageCode: String): TextToSpeech =
         when (val selection = VoiceSelector.select(VoiceMapping.voiceCatalog(), languageCode = languageCode)) {
