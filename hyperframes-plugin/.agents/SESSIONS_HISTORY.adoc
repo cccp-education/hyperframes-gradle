@@ -1099,3 +1099,9 @@ sur 4 fichiers voix (`8e8a55e`) → run `49127122860` ✓. Puis **B-3 OpenAI TTS
 YouTube **gelé, inchangé**. Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
 
 '''
+
+== Session 084 (2026-12-16) — Hygiène AsciiDoc
+
+`.agents/INDEX.adoc` réparé (structure AsciiDoc), chargement
+**0 ERROR / 0 WARNING**. Aucun code/test/build. Commit `61022d2`.
+Rapport `.agents/sessions/084-hygiene-asciidoc.adoc`.

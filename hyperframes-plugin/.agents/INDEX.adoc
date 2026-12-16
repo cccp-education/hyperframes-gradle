@@ -1,6 +1,7 @@
 = INDEX — HyperFrames Gradle
 :toc:
 
+ _Derniere mise a jour_ : 2026-12-16 — Session **084** — hygiène AsciiDoc (0 ERROR/0 WARNING sur `INDEX.adoc`)._
  _Derniere mise a jour_ : 2026-12-13 — Session **082** — **intégration PR #4/#5 + release `0.0.25`** ✅ : Fish/edge TTS, cache de prises failure-safe, WAV ElevenLabs/OpenAI, blocs verbatim, drain CLI + ordre narration→render, `demo-gradle`. DAG catalogue/BOM `0.0.207` (bundle `bbf42789`) → `hyperframes-plugin 0.0.25` (Central bundle `65f501bf` + Portal, tag `v0.0.25`), POM/JAR/module/marker 200. CI `main` `49164726545` verte. Rapport `.agents/sessions/082-release-0.0.25-pr-integration.adoc`.
 
  _Derniere mise a jour_ : 2026-12-13 — Session **081** — **CI ktlint verte** (rouge depuis S-078, correctif `8e8a55e` → run `49127122860`) + **B-3 OpenAI TTS** (`OpenAiTextToSpeech`, provider `openai`, seam N1 `TtsHttpTransport`, 4 tests stub, `d601d8b` → run `49127800552` ✓). YouTube gelé. Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
