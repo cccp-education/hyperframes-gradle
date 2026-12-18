@@ -33,7 +33,7 @@ dependencies {
     if (centralChannel) {
         implementation(platform("education.cccp:workspace-bom:0.0.248"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.207"))
+        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
     }
 
     implementation(kotlin("stdlib-jdk8"))
