@@ -1,0 +1,26 @@
+= Session 086 — Issue #5 : frontière kotlin-stdlib
+:session: 86
+:borough: Watts — hyperframes-gradle
+:date: 2026-12-18
+:commit: 95b41c7
+
+== Mission
+Rollout issue #5. `hyperframes-plugin` publiait la plateforme BOM (contrainte
+`kotlin-stdlib 2.5.0`), un `kotlin-stdlib-jdk8` direct, et les stdlib transitifs
+de `video-kernel` / `asciidoc-kernel`. Développement **sans publication**.
+
+== Correctif
+* BOM → `compileOnly(platform(...))` + `testImplementation(platform(...))`.
+* `implementation(kotlin("stdlib-jdk8"))` → `compileOnly(...)`.
+* Exclusions stdlib sur `video-kernel` et `asciidoc-kernel`.
+* Jackson (versionless via la BOM) **épinglé** (`version.ref = "jackson"`, 2.21.2).
+* Garde `hyperframes.PublishedKotlinStdBoundaryTest`.
+
+== Vérifications
+* POM : exclusions seulement (aucune dépendance `kotlin-stdlib`, aucun
+  `dependencyManagement`). Compiles VERTS.
+* CI `test-hyperframes.yml` `50243891505` : **success**.
+* Zéro test local, zéro publication.
+
+== Suites
+Release au train `0.0.249`.
