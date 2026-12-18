@@ -50,3 +50,7 @@ Adoption `video-kernel 0.11.0`, suppression des copies voix, release
 * DAG release : bump `workspace-bom`/catalogue (amont) → propager repo1 200 →
   publier hyperframes (Central nmcp + Portal) → tag `vX.Y.Z`.
 * Frontière N1 : pas de ProcessBuilder/réseau ; les engines restent N2.
+
+== Cloture session — catalogue 0.0.249 (2026-12-18)
+* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `7132db7`), CI verte. Surface consommateur modifiee ? oui (build pin).
+* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
