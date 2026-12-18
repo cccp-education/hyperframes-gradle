@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — HyperFrames Gradle (Session 075 TERMINÉE → 076)
-:session: 076
+:session: 087
 :date: 2026-12-12
 :status: PRET — maintenance ; release 0.0.21 publiée
 
@@ -61,3 +61,8 @@ Maintenance, à la demande du pilote :
 | Docs utilisateur | `doc/PILOTAGE_HYPERFRAMES.adoc` · `README.adoc`
 | Noyaux N1 | `../asciidoc-kernel-gradle/` · `../video-kernel-gradle/`
 |===
+
+== Clôture S-087 — Release 0.0.26 (train 0.0.250)
+
+Correctif issue #5 publié Central + Portal (bundle e42a5ca8), tag v0.0.26 ; CI 50277495972 verte.
+Rapport : `.agents/sessions/087-release-0.0.26-train-0.0.250.adoc`.

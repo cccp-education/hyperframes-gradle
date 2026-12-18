@@ -1,0 +1,18 @@
+= Session 087 — Release 0.0.26 (train 0.0.250)
+:session: 087
+:borough: Watts — hyperframes-gradle
+:date: 2026-12-18
+
+== Mission
+Publier le correctif issue #5 (frontière `kotlin-stdlib`) au train `0.0.250`.
+
+== Livré
+* Re-pin catalogue `0.0.249 → 0.0.250`, BOM (deux canaux) `0.0.249 → 0.0.250` ;
+  toml local `hyperframes 0.0.25 → 0.0.26`.
+* `hyperframes-plugin 0.0.26` publié **Central** (bundle `e42a5ca8`) + **Portal**,
+  tag `v0.0.26`.
+* POM : exclusions seulement, aucune dépendance `kotlin-stdlib`.
+
+== Preuves
+* `compileKotlin`/`compileTestKotlin` VERTS.
+* CI `test-hyperframes.yml` `50277495972` ✅.

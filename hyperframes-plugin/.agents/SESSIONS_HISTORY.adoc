@@ -1,5 +1,10 @@
 = SESSIONS_HISTORY — hyperframes-gradle
 
+== Session 087 — 2026-12-18
+
+Titre:: Release 0.0.26 (train 0.0.250)
+Correctif issue #5 publié Central + Portal (bundle e42a5ca8), tag v0.0.26 ; CI 50277495972 verte.
+
 
 == Session 082 (2026-12-13) — intégration PR #4/#5 + release 0.0.25
 

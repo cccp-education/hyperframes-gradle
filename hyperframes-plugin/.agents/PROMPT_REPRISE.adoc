@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — HyperFrames Gradle (Session 082 TERMINÉE → 083)
-:session: 84
+:session: 087
 :date: 2026-12-16
 :projet: hyperframes
 :session_precedente: 082 — intégration PR #4/#5 + release 0.0.25 ✅
@@ -54,3 +54,8 @@ Adoption `video-kernel 0.11.0`, suppression des copies voix, release
 == Cloture session — catalogue 0.0.249 (2026-12-18)
 * Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `7132db7`), CI verte. Surface consommateur modifiee ? oui (build pin).
 * Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
+
+== Clôture S-087 — Release 0.0.26 (train 0.0.250)
+
+Correctif issue #5 publié Central + Portal (bundle e42a5ca8), tag v0.0.26 ; CI 50277495972 verte.
+Rapport : `.agents/sessions/087-release-0.0.26-train-0.0.250.adoc`.
