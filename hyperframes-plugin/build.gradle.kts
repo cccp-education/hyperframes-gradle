@@ -29,22 +29,36 @@ val centralChannel = providers.gradleProperty("channel").getOrElse("central") ==
 // The literal below is the drift guard's contract (the injected value must equal it).
 
 dependencies {
-    // GBL-014 — channel-projected platform (Central = real platform, JitPack = POM-only).
+    // Issue #5 — build-time only: publishing the platform pushed its
+    // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.248"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.248"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.248"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.248"))
     }
 
-    implementation(kotlin("stdlib-jdk8"))
+    // Issue #5 — the stdlib is provided by the Gradle runtime; never publish it.
+    compileOnly(kotlin("stdlib-jdk8"))
     // N1 shared engine-neutral video kernel (spike — 2nd engine adapter).
     // CNV-16 — resolved from the JitPack tag `v0.9.1` (the kernel ships the
     // speaker-note grammar `video.kernel.notes.SpeakerNoteBlockParser`).
-    implementation(ws.video.kernel)
+    implementation(ws.video.kernel) {
+        // Issue #5 — video-kernel publishes kotlin-stdlib-jdk8:2.5.0; exclude it.
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
     // N1 engine-neutral AsciiDoc reader (HF-ASCIIDOC-KERNEL, US-5): the neutral
     // model is the source of truth for the source readers; AsciidoctorJ remains
     // both the default reader engine and the renderer.
-    implementation(libs.asciidoc.kernel)
+    implementation(libs.asciidoc.kernel) {
+        // Issue #5 — asciidoc-kernel publishes kotlin-stdlib:2.5.0; exclude it.
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
     implementation(libs.asciidoctorj)
     implementation(libs.jackson.databind)
     implementation(libs.jackson.module.kotlin)

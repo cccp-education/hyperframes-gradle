@@ -8,6 +8,7 @@ video-kernel = "0.9.2"
 # N1 engine-neutral AsciiDoc reader (HF-ASCIIDOC-KERNEL, US-5).
 asciidoc-kernel = "0.1.2"
 kotlin = "2.5.0"
+jackson = "2.21.2"
 asciidoctorj = "3.0.1"
 plugin-publish = "2.2.1"
 
@@ -22,8 +23,8 @@ junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher
 junit-platform-suite = { module = "org.junit.platform:junit-platform-suite" }
 slf4j-api = { module = "org.slf4j:slf4j-api" }
 logback-classic = { module = "ch.qos.logback:logback-classic" }
-jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin" }
-jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind" }
+jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
 cucumber-java = { module = "io.cucumber:cucumber-java" }
 cucumber-junit-platform-engine = { module = "io.cucumber:cucumber-junit-platform-engine" }
 cucumber-picocontainer = { module = "io.cucumber:cucumber-picocontainer" }
