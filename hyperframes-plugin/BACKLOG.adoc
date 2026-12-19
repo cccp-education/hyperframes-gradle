@@ -1144,3 +1144,5 @@ Version du plugin depuis la source unique de vérité (`ws.versions.*`)
 - [x] Garde `HyperframesPluginPublicationTest` 3/3 (RED → GREEN, pattern Document S-244)
 - [x] Gate : `./gradlew check` VERT — 214 tests 0 FAIL
 - [x] `publishToMavenLocal` VERT — POM `0.0.3` + platform `0.0.30` vérifiés
+
+* [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-088.

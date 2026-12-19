@@ -1,9 +1,9 @@
 = PROMPT_REPRISE — HyperFrames Gradle (Session 082 TERMINÉE → 083)
-:session: 087
-:date: 2026-12-16
+:session: 089
+:date: 2026-12-19
 :projet: hyperframes
 :session_precedente: 082 — intégration PR #4/#5 + release 0.0.25 ✅
-:etat: ✅ S-084 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc). `0.0.25` publié (Central `65f501bf` + Portal, tag `v0.0.25`) ; catalogue/BOM `0.0.207` ; CI `main` `49164726545` verte.
+:etat: ✅ S-088 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
 :epic_suivant: backlog `HF-VOICE-PROVIDER` restant — B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR (whisper), C-4/C-5 (fidélité prononciation + dogfooding pilote). `HF-YOUTUBE-PUBLISH` **gelé**.
 
 == Session 084 — Hygiène AsciiDoc (2026-12-16)

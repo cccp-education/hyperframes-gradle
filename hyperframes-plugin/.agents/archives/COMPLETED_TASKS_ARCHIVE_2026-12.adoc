@@ -1,4 +1,12 @@
 
+
+== Session 088 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
+
+=== Fait
+* Catalogue/BOM `0.0.250 → 0.0.251` (train bakery `0.0.85`) ; `help` VERT.
+
+=== Prochaine session
+* Suivre le prochain delta bakery (`0.0.86`) si la surface change.
 == Session 082 — 2026-12-13 — intégration PR #4/#5 + release 0.0.25
 
 * PR #4 (`a984c02`) : Fish Audio + edge-tts, cache par contenu, `narrationForce`,
