@@ -1,10 +1,21 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 082 TERMINÉE → 083)
+= PROMPT_REPRISE — HyperFrames Gradle (Session 089 TERMINÉE → 090)
 :session: 089
-:date: 2026-12-19
+:date: 2026-12-29
 :projet: hyperframes
-:session_precedente: 082 — intégration PR #4/#5 + release 0.0.25 ✅
-:etat: ✅ S-088 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
+:session_precedente: 089 — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace` ✅
+:etat: ✅ S-089 — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version ; compiles ×3 + ktlint + validatePlugins VERTS ; CI `52464799196` verte ; surface consommateur modifiée ? non.
 :epic_suivant: backlog `HF-VOICE-PROVIDER` restant — B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR (whisper), C-4/C-5 (fidélité prononciation + dogfooding pilote). `HF-YOUTUBE-PUBLISH` **gelé**.
+
+== Session 089 (TERMINÉE) — CNV-21-5 conventions 0.0.57
+
+* `settings.gradle.kts` : `education.cccp.build.workspace` 0.0.57 + `workspaceConventions`
+  (`0.0.268` / JitPack `0.0.136` / conventions `0.0.19`, `projectName = "hyperframes-plugin"`).
+* `build.gradle.kts` : plugins conventions + `org.jetbrains.kotlin.jvm` sans version ;
+  plateforme BOM `0.0.268` (branche JitPack conservée).
+* Vérifs locales : compiles ×3, `ktlintCheck`, `validatePlugins`, `verifyChannel`,
+  `verifyNoDeprecatedBuildScripts`, `verifyGradleWrapper`, `verifyPluginCompatibility` VERTS.
+* CI manuelle `test-hyperframes.yml` run `52464799196` : success (3m55s).
+* Rapport `.agents/sessions/089-cnv-21-5-conventions-0.0.57.adoc`.
 
 == Session 084 — Hygiène AsciiDoc (2026-12-16)
 * Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`).

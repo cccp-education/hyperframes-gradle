@@ -45,3 +45,8 @@
   `TtsHttpTransport`, retry, dégradé, 4 tests stub (`d601d8b`) → run
   `49127800552` ✓. YouTube gelé. Rapport
   `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
+
+== Session 089 — 2026-12-29 — CNV-21-5 conventions 0.0.57
+
+* Settings plugin `education.cccp.build.workspace` 0.0.57 ; catalogue/BOM `0.0.268` ; ids conventions sans version ; CI `52464799196` verte.
+* Étapes 1-8 closes ; surface consommateur modifiée ? non.

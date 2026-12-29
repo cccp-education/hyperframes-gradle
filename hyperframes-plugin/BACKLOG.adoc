@@ -2,7 +2,7 @@
 :toc:
 
 _Date création_ : 2026-05-31
-_Dernière mise à jour_ : 2026-12-13 (S-082 — intégration PR #4/#5 + release `0.0.25`)
+_Dernière mise à jour_ : 2026-12-29 (S-089 — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace`)
 _Version_ : **0.0.25** (Maven Central + Gradle Plugin Portal, tag `v0.0.25`) ;
 catalogue ws `workspace-catalog:0.0.207` (Central) ; plateforme BOM
 `education.cccp:workspace-bom:0.0.207`. Canal `jitpack` conservé mais désactivé
@@ -1147,8 +1147,8 @@ Version du plugin depuis la source unique de vérité (`ws.versions.*`)
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-088.
 
-== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+== ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (TERMINÉ S-089)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
 * Périmètre : `hyperframes-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
-* Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
+* ✅ **TERMINÉ (S-089)** : `settings.gradle.kts` migré (`workspaceConventions` 0.0.268/0.0.136/0.0.19, `projectName = "hyperframes-plugin"`) ; ids `education.cccp.build.*` et `org.jetbrains.kotlin.jvm` sans version ; plateforme `workspace-bom` `0.0.251 → 0.0.268` ; compiles ×3 + `ktlintCheck` + `validatePlugins` + gardes VERTS ; CI manuelle `52464799196` verte. Surface consommateur modifiée ? non. Rapport `.agents/sessions/089-cnv-21-5-conventions-0.0.57.adoc`.

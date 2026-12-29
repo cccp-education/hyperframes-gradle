@@ -1,0 +1,59 @@
+= Session 089 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`
+
+:date: 2026-12-29
+:session: 089
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: hyperframes-gradle
+
+== Mission
+
+Migrer `hyperframes-plugin/settings.gradle.kts` vers le settings plugin
+`education.cccp.build.workspace` 0.0.57 (cadrage
+`.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`), aligner les pins
+`education.cccp.build.*` et le catalogue/BOM workspace `0.0.268`, déclarer les
+plugins conventions sans version, vérifier localement (Local = Build) et
+déclencher la CI manuelle.
+
+== Réalisé
+
+* `hyperframes-plugin/settings.gradle.kts` :
+  * bootstrap `pluginManagement` (`mavenLocal`, `mavenCentral`, `gradlePluginPortal`) ;
+  * `plugins` : `foojay` 1.0.0, `nmcp.settings` 1.5.0, `education.cccp.build.workspace` 0.0.57 ;
+  * `nmcpSettings` tolérant conservé (`ossrhUsername`/`ossrhPassword` `?: ""`, `AUTOMATIC`) ;
+  * bloc `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "hyperframes-plugin" }` ;
+  * suppressions déléguées au plugin : canal `publicationChannel`, dépôts DRM/`ws`,
+    catalogue `ws`, shim `useModule`, `rootProject.name`.
+  * aucun dépôt tiers requis en données (node-gradle retiré S-017, aucun dépôt projet).
+* `hyperframes-plugin/build.gradle.kts` :
+  * `education.cccp.build.{gradle-plugin,publishing,functional-test,lint}` sans version ;
+  * `org.jetbrains.kotlin.jvm` sans version (embarqué sur le classpath settings) ;
+  * `plugin-publish` et `youtube-auth` restent versionnés (absents du classpath) ;
+  * plateforme `workspace-bom` `0.0.251 → 0.0.268` (`compileOnly`/`testImplementation`),
+    branche JitPack conservée en donnée (alignée `0.0.268`).
+* Gardes : `HyperframesPluginPublicationTest` ne lit pas le texte de
+  `settings.gradle.kts` (versions injectées par Gradle depuis le catalogue `ws`) —
+  aucune adaptation nécessaire ; la garde reste satisfaite (BOM `0.0.268`).
+* `settings.gradle.kts` racine non migré : racine conteneur sans `include` ni
+  logique build (`build.gradle.kts` vide), hors périmètre multi-projet.
+
+== Vérifications locales (Local = Build)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins --no-daemon` → **BUILD SUCCESSFUL** (1m07s).
+* `./gradlew verifyChannel verifyNoDeprecatedBuildScripts verifyGradleWrapper verifyPluginCompatibility --no-daemon` → **BUILD SUCCESSFUL** (`CHANNEL OK`, `PLUGIN COMPATIBILITY OK`).
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+* Zéro secret ; zéro Python.
+
+== CI manuelle
+
+* Workflow `test-hyperframes.yml` (`workflow_dispatch`) déclenché :
+  run **52464799196** — **success** (3m55s).
+* Commit du correctif : `50ace04`.
+
+== Clôture
+
+* Surface consommateur modifiée ? **non** (build settings/pins uniquement, aucune
+  API de plugin ni artefact consommateur modifié ; pas de bump de version).
+* Étapes 1-8 exécutées : rapport, `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc` sans objet
+  (aucun test modifié), archive `COMPLETED_TASKS_ARCHIVE_2026-12.adoc`,
+  `BACKLOG.adoc` synchronisé (CNV-21-5 ✅ TERMINÉ).

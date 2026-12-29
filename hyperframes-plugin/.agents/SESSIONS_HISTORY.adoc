@@ -1112,3 +1112,5 @@ YouTube **gelé, inchangé**. Rapport `.agents/sessions/081-ci-ktlint-and-b3-ope
 Rapport `.agents/sessions/084-hygiene-asciidoc.adoc`.
 
 [2026-12-19] Session 088 — **Re-pin catalogue/BOM 0.0.251** (train bakery 0.0.85) : `workspace-catalog` et `workspace-bom` 0.0.250 → 0.0.251 ; `help` VERT ; aucun code modifié. Rapport `.agents/sessions/088-catalog-0.0.251.adoc`.
+
+[2026-12-29] Session 089 — **CNV-21-5 adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`** : `settings.gradle.kts` migré (catalogue/BOM `0.0.268`, JitPack `0.0.136`, conventions `0.0.19`), ids conventions + `org.jetbrains.kotlin.jvm` sans version ; compiles ×3 + ktlint + validatePlugins + gardes VERTS ; CI manuelle `52464799196` verte ; surface consommateur modifiée ? non. Rapport `.agents/sessions/089-cnv-21-5-conventions-0.0.57.adoc`.
