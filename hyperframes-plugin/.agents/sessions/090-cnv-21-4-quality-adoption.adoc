@@ -54,7 +54,7 @@ au build autonome `hyperframes-plugin`, selon le patron pilote
 == CI manuelle
 
 * Workflow `test-hyperframes.yml` (`workflow_dispatch`) déclenché :
-  CI_PENDING
+  run **52470549980** — **success** (4m12s), commit `7d37123`.
 
 == Clôture
 
