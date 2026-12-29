@@ -1,6 +1,17 @@
 = Test Coverage Analysis — hyperframes-gradle
 
-_Dernière mise à jour_ : 2026-12-29 (Session 090 — CNV-21-4 convention `quality`)
+_Dernière mise à jour_ : 2026-12-29 (Session 091 — GBL-030 bump Jackson)
+
+== Couverture — 29 décembre 2026 (après session 091)
+
+.Aucun test ajouté — bump de dépendance `jackson 2.21.2 → 2.21.10`
+|===
+| Élément | Nature | Tests
+
+| `gradle/libs.versions.toml` (`jackson`) | `2.21.2` → `2.21.10` | zéro test ajouté/modifié
+| `gradle.lockfile` | `jackson-core`/`databind`/`module-kotlin`/`bom` `2.21.10` (`annotations` `2.21`) | suites existantes inchangées, preuve = CI
+| `build.gradle.kts` / `src` | aucun changement de code | ABI inchangée (`checkKotlinAbi` VERT)
+|===
 
 == Couverture — 29 décembre 2026 (après session 090)
 

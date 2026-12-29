@@ -2,7 +2,7 @@
 :toc:
 
 _Date création_ : 2026-05-31
-_Dernière mise à jour_ : 2026-12-29 (S-089 — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace`)
+_Dernière mise à jour_ : 2026-12-29 (S-091 — GBL-030 bump Jackson `2.21.2` → `2.21.10`)
 _Version_ : **0.0.25** (Maven Central + Gradle Plugin Portal, tag `v0.0.25`) ;
 catalogue ws `workspace-catalog:0.0.207` (Central) ; plateforme BOM
 `education.cccp:workspace-bom:0.0.207`. Canal `jitpack` conservé mais désactivé
@@ -1162,3 +1162,18 @@ Version du plugin depuis la source unique de vérité (`ws.versions.*`)
   (`api/*.api`), verrouillage des dépendances (`gradle.lockfile`,
   `settings-gradle.lockfile`). Comportement identique, zéro bump/publication/tag.
 * ✅ **TERMINÉ (S-090)** : convention `education.cccp.build.quality` appliquée (`allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`, `abiValidation()`, `dependencyLocking`) ; 465 visibilités `public` + 6 types de retour explicites + 3 warnings corrigés (2 main, 1 test) ; `api/hyperframes-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile` versionnés ; compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` + gardes VERTS ; CI manuelle `52470549980` verte (4m12s) ; surface consommateur modifiée ? non. Rapport `.agents/sessions/090-cnv-21-4-quality-adoption.adoc`.
+
+== ✅ GBL-030 — remédiation CVE transverse : bump Jackson (TERMINÉ S-091)
+
+* Périmètre : `hyperframes-plugin` — `jackson = "2.21.2"` → `"2.21.10"`
+  (`gradle/libs.versions.toml`), `gradle.lockfile` régénéré
+  (`jackson-core`/`jackson-databind`/`jackson-module-kotlin`/`jackson-bom`
+  `2.21.10`, `jackson-annotations` `2.21`). Aucun autre littéral `2.21.2` ;
+  versions plugins `education.cccp` et `workspace-bom` `0.0.268` inchangées.
+* Advisories couverts : `jackson-databind 2.21.2` (16 GHSA, correctif
+  `2.21.7+`, référence `workspace-bom/release/cve-allowlist.txt` / S-464).
+* ✅ **TERMINÉ (S-091)** : compiles ×3 + `ktlintCheck` + `validatePlugins` +
+  `checkKotlinAbi` VERTS (ABI inchangée) ; Local = Build, aucun test local,
+  aucun bump/publication/tag. Surface consommateur modifiée ? **oui (POM
+  jackson) → candidat release + train MEMPHIS**. Rapport
+  `.agents/sessions/091-gbl-030-cve-bump-jackson.adoc`.

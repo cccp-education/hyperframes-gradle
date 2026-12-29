@@ -1,22 +1,22 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 090 TERMINÉE → 091)
-:session: 090
+= PROMPT_REPRISE — HyperFrames Gradle (Session 091 TERMINÉE → 092)
+:session: 091
 :date: 2026-12-29
-:status: PRET — convention `quality` adoptée ; prochaine session sur backlog
+:status: PRET — bump Jackson GBL-030 appliqué ; prochaine session release + train MEMPHIS
 
-== Dernière session (090) — CNV-21-4 convention `quality` ✅
+== Dernière session (091) — GBL-030 remédiation CVE, bump Jackson ✅
 
-* `id("education.cccp.build.quality")` ajouté (conventions 0.0.57) :
-  `allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
-  `abiValidation()`, `dependencyLocking { lockAllConfigurations() }`.
-* API explicite : 465 visibilités `public` + 6 types de retour explicites
-  (66 fichiers `src/main/kotlin`, comportement identique).
-* Warnings : 3 corrigés (2 main, 1 test).
-* Versionnés : `api/hyperframes-plugin.api`, `gradle.lockfile`,
-  `settings-gradle.lockfile`.
-* Vérifs locales (Local = Build) : compiles ×3, `ktlintCheck`,
-  `validatePlugins`, `checkKotlinAbi`, gardes VERTS.
-* Surface consommateur modifiée ? non. Aucun bump/publication/tag.
-* Rapport `.agents/sessions/090-cnv-21-4-quality-adoption.adoc`.
+* `gradle/libs.versions.toml` : `jackson = "2.21.2"` → `"2.21.10"`.
+* `gradle.lockfile` régénéré (`dependencies --write-locks`) : `jackson-core`,
+  `jackson-databind`, `jackson-module-kotlin`, `jackson-bom` = `2.21.10`
+  (`jackson-annotations` = `2.21`).
+* Aucun autre littéral `2.21.2` (build.gradle.kts/src/racine) ; versions de
+  plugins `education.cccp` et `workspace-bom` `0.0.268` inchangées.
+* Vérifs locales (Local = Build) : `compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi` VERTS (ABI inchangée).
+* Surface consommateur modifiée ? **oui (POM jackson) → candidat release +
+  train MEMPHIS**. Aucun bump/publication/tag ; aucun test local.
+* Rapport `.agents/sessions/091-gbl-030-cve-bump-jackson.adoc`.
 
 == État réel
 
@@ -24,13 +24,17 @@
 * **Conventions** : `education.cccp.build.*` `0.0.57` ; settings plugin
   `education.cccp.build.workspace` ; catalogue/BOM `0.0.268`.
 * **Noyaux N1** : `asciidoc-kernel 0.1.2`, `video-kernel 0.9.2`.
-* **Backlog** : tous les EPICs cadrés sont clos ; `HF-YOUTUBE-PUBLISH` gelé
+* **Jackson** : `2.21.10` (catalogue + lockfile).
+* **Backlog** : GBL-030 Jackson clos côté code ; `HF-YOUTUBE-PUBLISH` gelé
   (mock offline `publish.platform="mock"`).
 
-== Mission Session 091
+== Mission Session 092
 
 Au choix du pilote :
 
+. Release `hyperframes-plugin 0.0.27` (bump version → tag → Central/Portal) +
+   train MEMPHIS (catalogue/BOM déclarant la nouvelle version), puis retrait
+   des IDs Jackson `2.21.2` de `release/cve-allowlist.txt` (MEMPHIS).
 . Backlog `HF-VOICE-PROVIDER` restant : B-3 (HeyGen/Azure), B-5 (BDD stub),
    C-2 (ASR whisper), C-4/C-5 (fidélité prononciation + dogfooding pilote).
 . Maintenance / veille de version (catalogue/BOM, conventions) sur demande.
@@ -56,7 +60,7 @@ Au choix du pilote :
 
 | Backlog / roadmap | `BACKLOG.adoc` · `.agents/INDEX.adoc`
 | Historique | `.agents/SESSIONS_HISTORY.adoc`
-| Rapports sessions | `.agents/sessions/090-*.adoc`
+| Rapports sessions | `.agents/sessions/091-*.adoc`
 | Cadrages | `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` · `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`
 | Docs utilisateur | `doc/PILOTAGE_HYPERFRAMES.adoc` · `README.adoc`
 | ABI | `api/hyperframes-plugin.api`

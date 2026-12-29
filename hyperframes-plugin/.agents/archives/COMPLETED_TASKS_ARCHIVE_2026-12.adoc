@@ -58,3 +58,11 @@
 * `api/hyperframes-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile` versionnés.
 * Compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` + gardes VERTS ; surface consommateur modifiée ? non.
 * Rapport `.agents/sessions/090-cnv-21-4-quality-adoption.adoc`.
+
+== Session 091 — 2026-12-29 — GBL-030 remédiation CVE, bump Jackson
+
+* `gradle/libs.versions.toml` : `jackson = "2.21.2"` → `"2.21.10"`.
+* `gradle.lockfile` régénéré : `jackson-core`/`databind`/`module-kotlin`/`bom` `2.21.10`, `annotations` `2.21`.
+* Compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS (ABI inchangée) ; Local = Build, aucun test local.
+* Surface consommateur modifiée ? oui (POM jackson) → candidat release + train MEMPHIS.
+* Rapport `.agents/sessions/091-gbl-030-cve-bump-jackson.adoc`.
