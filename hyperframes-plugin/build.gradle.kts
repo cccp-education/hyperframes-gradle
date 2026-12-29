@@ -1,13 +1,13 @@
 
 plugins {
     `java-library`
-    alias(libs.plugins.kotlin.jvm)
+    id("org.jetbrains.kotlin.jvm")
     alias(libs.plugins.plugin.publish)
     alias(libs.plugins.youtube.auth)
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.functional-test") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
+    id("education.cccp.build.gradle-plugin")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.functional-test")
+    id("education.cccp.build.lint")
 }
 
 group = "education.cccp"
@@ -32,11 +32,11 @@ dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.251"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.251"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.268"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.268"))
     } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.251"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.251"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.268"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.268"))
     }
 
     // Issue #5 — the stdlib is provided by the Gradle runtime; never publish it.
