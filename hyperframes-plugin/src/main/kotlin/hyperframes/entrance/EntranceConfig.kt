@@ -18,7 +18,7 @@ package hyperframes.entrance
  * @property offsetSeconds     delay before the first atom (default `0.10`)
  * @property yOffset           initial vertical offset in pixels (default `30`)
  */
-data class EntranceConfig(
+public data class EntranceConfig(
     val enabled: Boolean = false,
     val staggerSeconds: Double = 0.12,
     val durationSeconds: Double = 0.55,

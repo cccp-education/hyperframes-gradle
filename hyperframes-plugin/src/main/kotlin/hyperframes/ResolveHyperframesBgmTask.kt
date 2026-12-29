@@ -39,33 +39,33 @@ import java.security.MessageDigest
  * Gradle's input snapshot.
  */
 @DisableCachingByDefault(because = "copies audio from the gitignored library store; the copy is local, not a build output to share")
-abstract class ResolveHyperframesBgmTask : DefaultTask() {
+public abstract class ResolveHyperframesBgmTask : DefaultTask() {
     /** `music-library.json` (unset = no library configured). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val musicLibraryFiles: ConfigurableFileCollection
+    public abstract val musicLibraryFiles: ConfigurableFileCollection
 
     /** Directory holding the library audio (default: the manifest directory). */
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val audioDir: DirectoryProperty
+    public abstract val audioDir: DirectoryProperty
 
     /** The composition HTML emitted by `generateHyperframesHtml`. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val compositionHtml: ConfigurableFileCollection
+    public abstract val compositionHtml: ConfigurableFileCollection
 
     /** Promote a missing asset to a build failure. */
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     /** Directory receiving the resolved assets (`<outputDir>/assets/audio`). */
     @get:OutputDirectory
-    abstract val assetsDir: DirectoryProperty
+    public abstract val assetsDir: DirectoryProperty
 
     @TaskAction
-    fun resolve() {
+    public fun resolve() {
         val manifest = musicLibraryFiles.files.filter { it.isFile }.minByOrNull { it.path }
         if (manifest == null) {
             logger.lifecycle("No music library configured — music cues must declare an explicit file")

@@ -1,10 +1,23 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 089 TERMINÉE → 090)
-:session: 089
+= PROMPT_REPRISE — HyperFrames Gradle (Session 090 TERMINÉE → 091)
+:session: 090
 :date: 2026-12-29
 :projet: hyperframes
-:session_precedente: 089 — CNV-21-5 adoption conventions 0.0.57 + settings plugin `build.workspace` ✅
-:etat: ✅ S-089 — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version ; compiles ×3 + ktlint + validatePlugins VERTS ; CI `52464799196` verte ; surface consommateur modifiée ? non.
+:session_precedente: 090 — CNV-21-4 adoption convention `quality` ✅
+:etat: ✅ S-090 — `education.cccp.build.quality` 0.0.57 appliquée (allWarningsAsErrors, API explicite stricte, ABI, lockfiles) ; 465 visibilités + 6 types + 3 warnings ; compiles ×3 + ktlint + validatePlugins + checkKotlinAbi VERTS ; surface consommateur modifiée ? non.
 :epic_suivant: backlog `HF-VOICE-PROVIDER` restant — B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR (whisper), C-4/C-5 (fidélité prononciation + dogfooding pilote). `HF-YOUTUBE-PUBLISH` **gelé**.
+
+== Session 090 (TERMINÉE) — CNV-21-4 convention `quality`
+
+* `build.gradle.kts` : `id("education.cccp.build.quality")` (conventions 0.0.57) —
+  `allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
+  `abiValidation()`, `dependencyLocking`.
+* API explicite : 465 visibilités `public` + 6 types de retour explicites
+  (66 fichiers `src/main/kotlin`) ; 3 warnings corrigés (2 main, 1 test).
+* Versionnés : `api/hyperframes-plugin.api`, `gradle.lockfile`,
+  `settings-gradle.lockfile`.
+* Vérifs locales : compiles ×3, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi`, gardes VERTS ; aucun test local.
+* Rapport `.agents/sessions/090-cnv-21-4-quality-adoption.adoc`.
 
 == Session 089 (TERMINÉE) — CNV-21-5 conventions 0.0.57
 
@@ -12,61 +25,4 @@
   (`0.0.268` / JitPack `0.0.136` / conventions `0.0.19`, `projectName = "hyperframes-plugin"`).
 * `build.gradle.kts` : plugins conventions + `org.jetbrains.kotlin.jvm` sans version ;
   plateforme BOM `0.0.268` (branche JitPack conservée).
-* Vérifs locales : compiles ×3, `ktlintCheck`, `validatePlugins`, `verifyChannel`,
-  `verifyNoDeprecatedBuildScripts`, `verifyGradleWrapper`, `verifyPluginCompatibility` VERTS.
 * CI manuelle `test-hyperframes.yml` run `52464799196` : success (3m55s).
-* Rapport `.agents/sessions/089-cnv-21-5-conventions-0.0.57.adoc`.
-
-== Session 084 — Hygiène AsciiDoc (2026-12-16)
-* Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`).
-* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
-
-== Session 082 (TERMINÉE) — intégration PR + release 0.0.25
-
-* PR #4 (`a984c02`) : Fish Audio + edge-tts, cache de prises par contenu,
-  `narrationForce`, WAV ElevenLabs, écritures atomiques.
-* PR #5 (`749b471`) : blocs verbatim masqués (notes/scènes), drain CLI +
-  kill de l'arbre, ordre narration→render, `demo-gradle/`, règle de closing
-  Asciidoctor des delimited blocks.
-* Release : BOM/catalogue `0.0.207` (bundle `bbf42789`) → `hyperframes-plugin
-  0.0.25` (bundle `65f501bf`, tag `v0.0.25`), POM/JAR/module/marker 200 +
-  marker Portal 200.
-* Nettoyage des branches/worktrees de review.
-
-== Session 081 (TERMINÉE) — CI ktlint verte + B-3 OpenAI TTS
-
-* CI réparée (`8e8a55e`) ; `OpenAiTextToSpeech` provider `openai`
-  (`d601d8b`), seam N1 `TtsHttpTransport`, 4 tests stub.
-* Rapport `.agents/sessions/081-ci-ktlint-and-b3-openai.adoc`.
-
-== Session 080 (TERMINÉE) — consolidation N1 (release 0.0.24)
-
-Adoption `video-kernel 0.11.0`, suppression des copies voix, release
-`0.0.24`. Rapport `.agents/sessions/080-release-0.0.24-consolidation.adoc`.
-
-== Backlog restant
-
-* `HF-VOICE-PROVIDER` : B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR whisper,
-  C-4/C-5 (fidélité prononciation + dogfooding pilote).
-* Dettes P3 : `process.descendants()` non fermé ; `renderHyperframes`
-  `@OutputDirectory` trop large ; `FISH_API_KEY` lue à la configuration dans
-  `demo-gradle` ; `package-lock.json` ignoré ; dogfooding Fish réel.
-* YouTube upload **gelé**.
-
-== Points d'attention
-
-* Local = Build, Tests = CI ; accords publication/bump/git accordés.
-* Zéro secret ; zéro Python ; English only code/tests/features.
-* Version du plugin dérivée du catalogue publié (`ws.versions.hyperframes.plugin`).
-* DAG release : bump `workspace-bom`/catalogue (amont) → propager repo1 200 →
-  publier hyperframes (Central nmcp + Portal) → tag `vX.Y.Z`.
-* Frontière N1 : pas de ProcessBuilder/réseau ; les engines restent N2.
-
-== Cloture session — catalogue 0.0.249 (2026-12-18)
-* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `7132db7`), CI verte. Surface consommateur modifiee ? oui (build pin).
-* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
-
-== Clôture S-087 — Release 0.0.26 (train 0.0.250)
-
-Correctif issue #5 publié Central + Portal (bundle e42a5ca8), tag v0.0.26 ; CI 50277495972 verte.
-Rapport : `.agents/sessions/087-release-0.0.26-train-0.0.250.adoc`.

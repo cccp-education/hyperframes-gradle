@@ -9,7 +9,7 @@ package hyperframes.sound
  * @property music music declaration attached to the scene, or `null`.
  * @property sfx one-shot effects anchored to the scene.
  */
-data class SceneSoundInput(
+public data class SceneSoundInput(
     val sceneId: String,
     val startSeconds: Double,
     val music: MusicDeclaration? = null,
@@ -32,7 +32,7 @@ data class SceneSoundInput(
  *   composition end; `0.0` for a stop marker).
  * @property declaration the authored intent.
  */
-data class SoundPlacement(
+public data class SoundPlacement(
     val sceneId: String,
     val startSeconds: Double,
     val durationSeconds: Double,
@@ -46,7 +46,7 @@ data class SoundPlacement(
  * @property startSeconds absolute start (scene start + declared offset).
  * @property declaration the authored intent.
  */
-data class SfxPlacement(
+public data class SfxPlacement(
     val sceneId: String,
     val startSeconds: Double,
     val declaration: SfxDeclaration,
@@ -55,11 +55,11 @@ data class SfxPlacement(
 /**
  * The placed sound layer of a composition (HF-MUSIC-LIBRARY US-3).
  */
-data class SoundPlan(
+public data class SoundPlan(
     val music: List<SoundPlacement> = emptyList(),
     val sfx: List<SfxPlacement> = emptyList(),
 ) {
-    fun isEmpty(): Boolean = music.isEmpty() && sfx.isEmpty()
+    public fun isEmpty(): Boolean = music.isEmpty() && sfx.isEmpty()
 }
 
 /**
@@ -81,8 +81,8 @@ data class SoundPlan(
  *
  * Pure and deterministic — no I/O, no library, no LLM.
  */
-object SoundSequencePlanner {
-    fun plan(
+public object SoundSequencePlanner {
+    public fun plan(
         scenes: List<SceneSoundInput>,
         totalSeconds: Double,
     ): SoundPlan {

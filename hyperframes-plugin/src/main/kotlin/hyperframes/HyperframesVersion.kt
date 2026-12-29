@@ -10,8 +10,8 @@ package hyperframes
  * Falls back to `"unspecified"` when the manifest attribute is absent (e.g. running
  * from a classes directory under TestKit).
  */
-object HyperframesVersion {
+public object HyperframesVersion {
     /** The plugin artefact version, or `"unspecified"` when unknown. */
-    val value: String =
+    public val value: String =
         HyperframesVersion::class.java.`package`?.implementationVersion ?: "unspecified"
 }

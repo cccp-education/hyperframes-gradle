@@ -18,7 +18,7 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
  * A domain dictionary can be merged with an author dictionary so that
  * author hints override domain hints on conflict (word + language).
  */
-object PronunciationDomainLoader {
+public object PronunciationDomainLoader {
     private val mapper = jacksonObjectMapper()
 
     /**
@@ -29,7 +29,7 @@ object PronunciationDomainLoader {
      * @throws IllegalArgumentException when the domain is unknown or the resource
      *         is missing or unreadable
      */
-    fun load(name: String): PronunciationDictionary {
+    public fun load(name: String): PronunciationDictionary {
         val resourcePath = "domain/$name.json"
         val resource =
             PronunciationDomainLoader::class.java

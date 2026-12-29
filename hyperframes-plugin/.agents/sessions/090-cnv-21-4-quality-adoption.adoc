@@ -1,0 +1,66 @@
+= Session 090 — CNV-21-4 : adoption de la convention `quality` (conventions 0.0.57)
+
+:date: 2026-12-29
+:session: 090
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: hyperframes-gradle
+:plugin: hyperframes-plugin
+
+== Mission
+
+Appliquer la convention gelée `education.cccp.build.quality` (conventions 0.0.57)
+au build autonome `hyperframes-plugin`, selon le patron pilote
+(`document-gradle` S-347, `bureau-gradle`). Cadrage
+`.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+
+== Réalisé
+
+* `hyperframes-plugin/build.gradle.kts` : ajout de
+  `id("education.cccp.build.quality")` (changement minimal, aucun bouton par build).
+  La convention gèle `allWarningsAsErrors`, API explicite stricte
+  (`-Xexplicit-api=strict` sur `compileKotlin`), `abiValidation()` et
+  `dependencyLocking { lockAllConfigurations() }`.
+* **API explicite stricte** (`src/main/kotlin`, 66 fichiers) :
+  * 465 visibilités `public` ajoutées sur les déclarations publiques
+    (classes, objets, interfaces, `data class`, `fun`, `val`/`var`, constantes
+    de `companion object`, propriétés abstraites de tâches Gradle) ;
+  * 6 types de retour explicites sur des `const val` (`GsapLibrary.VERSION`,
+    `FILE_NAME` ; `HyperframesParseContext.PLUGIN_ID`, `ENGINE` ;
+    `TypographyConfig.DEFAULT_DISPLAY_FONT`, `DEFAULT_MONO_FONT`).
+  * Comportement identique (aucune signature changée, uniquement visibilité/type).
+* **Warnings = erreurs** (`allWarningsAsErrors`, toutes compilations) :
+  * `main` (2) : `HyperframesHtmlProcessor.kt` — `getOrNull` à valeur de retour
+    inutilisée remplacé par `index + 1 >= scenes.size` (équivalent) ;
+    `HyperFramesEngine.kt` — `runCatching` non consommé remplacé par
+    `try { … } catch (_: Throwable) { }` (même capture, drain non fatal).
+  * `test` (1) : `FfmpegAudioPostProductionIntegrationTest.kt` — `readText()`
+    inutilisé remplacé par un drain explicite `while (readLine() != null)`.
+  * `functionalTest` : 0 warning.
+* **ABI Kotlin** : `./gradlew updateKotlinAbi` → `api/hyperframes-plugin.api`
+  versionné (87 Ko).
+* **Verrouillage des dépendances** : `./gradlew dependencies --write-locks` →
+  `gradle.lockfile` (271 lignes) et `settings-gradle.lockfile` (5 lignes)
+  versionnés.
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin --no-daemon --rerun-tasks` → **BUILD SUCCESSFUL** (0 warning).
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon` → **BUILD SUCCESSFUL**.
+* `./gradlew verifyChannel verifyNoDeprecatedBuildScripts verifyGradleWrapper verifyPluginCompatibility --no-daemon` → **BUILD SUCCESSFUL** (`CHANNEL OK`, `PLUGIN COMPATIBILITY OK`).
+* Aucun `test`/`check`/`build`/`functionalTest`/`cucumberTest` local, aucune
+  publication, aucun tag, aucun bump de version.
+* Zéro secret ; zéro Python.
+
+== CI manuelle
+
+* Workflow `test-hyperframes.yml` (`workflow_dispatch`) déclenché :
+  CI_PENDING
+
+== Clôture
+
+* Surface consommateur modifiée ? **non** (convention de build, visibilité
+  explicite sans changement de signature ni de comportement ; aucun bump).
+* Étapes 1-8 exécutées : rapport, `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`,
+  archive `COMPLETED_TASKS_ARCHIVE_2026-12.adoc`, `BACKLOG.adoc` synchronisé
+  (CNV-21-4 ✅ TERMINÉ).

@@ -23,25 +23,25 @@ import org.asciidoctor.Asciidoctor
  * The port re-exposes the N1 contract (`AsciiDocEngine`) without leaking the
  * engine types into callers; adapters live in this package.
  */
-fun interface AsciiDocReader {
-    fun read(
+public fun interface AsciiDocReader {
+    public fun read(
         source: AsciiDocSource,
         options: AsciiDocReadOptions,
     ): AsciiDocResult
 }
 
 /** Convenience overload: reads with the engine defaults. */
-fun AsciiDocReader.read(source: AsciiDocSource): AsciiDocResult = read(source, AsciiDocReadOptions())
+public fun AsciiDocReader.read(source: AsciiDocSource): AsciiDocResult = read(source, AsciiDocReadOptions())
 
 /**
  * Adapter from an N1 [AsciiDocEngine] to the HyperFrames reader port.
  *
  * The engine id is kept for diagnostics; callers never depend on it.
  */
-class KernelAsciiDocReader(
+public class KernelAsciiDocReader(
     private val engine: AsciiDocEngine,
 ) : AsciiDocReader {
-    val engineId: String get() = engine.id
+    public val engineId: String get() = engine.id
 
     override fun read(
         source: AsciiDocSource,
@@ -55,15 +55,15 @@ class KernelAsciiDocReader(
  * Selection is explicit: an unknown id is rejected by the N1 resolver, never
  * silently degraded to the default.
  */
-object AsciiDocReaders {
+public object AsciiDocReaders {
     /** Reference engine — the workspace default. */
-    const val DEFAULT_ENGINE_ID: String = "asciidoctorj"
+    public const val DEFAULT_ENGINE_ID: String = "asciidoctorj"
 
     /** Opt-in engine (`-Pasciidoc.engine=kmp`). */
-    const val KMP_ENGINE_ID: String = "asciidoc-kmp"
+    public const val KMP_ENGINE_ID: String = "asciidoc-kmp"
 
     /** Engine ids accepted by [create], in canonical form. */
-    fun availableEngineIds(): Set<String> = setOf(DEFAULT_ENGINE_ID, KMP_ENGINE_ID)
+    public fun availableEngineIds(): Set<String> = setOf(DEFAULT_ENGINE_ID, KMP_ENGINE_ID)
 
     /**
      * The effective engine for a request.
@@ -71,7 +71,7 @@ object AsciiDocReaders {
      * @property requestedId the caller/CLI selection, canonicalised.
      * @property engineId    the engine that will be used (equal to [requestedId]).
      */
-    data class EngineSelection(
+    public data class EngineSelection(
         val requestedId: String,
         val engineId: String,
     )
@@ -83,13 +83,13 @@ object AsciiDocReaders {
      * request is honoured directly (no fallback). The default remains the
      * AsciidoctorJ reference.
      */
-    fun select(requestedEngineId: String?): EngineSelection {
+    public fun select(requestedEngineId: String?): EngineSelection {
         val requested = canonical(requestedEngineId)
         return EngineSelection(requestedId = requested, engineId = requested)
     }
 
     /** A resolver wired with both adapters, defaulting to the reference engine. */
-    fun resolver(defaultId: String = DEFAULT_ENGINE_ID): AsciiDocEngineResolver =
+    public fun resolver(defaultId: String = DEFAULT_ENGINE_ID): AsciiDocEngineResolver =
         AsciiDocEngineResolver(
             engines = listOf(AsciidoctorJEngine(), AsciidocKmpEngine()),
             defaultId = canonical(defaultId),
@@ -104,7 +104,7 @@ object AsciiDocReaders {
      *
      * @throws asciidoc.kernel.AsciiDocEngineException when the id is unknown.
      */
-    fun create(
+    public fun create(
         engineId: String?,
         asciidoctor: Asciidoctor? = null,
     ): AsciiDocReader {
@@ -130,7 +130,7 @@ object AsciiDocReaders {
      * engine id. Unknown values are returned lowercased so the resolver can
      * reject them with an actionable message.
      */
-    fun canonical(engineId: String?): String =
+    public fun canonical(engineId: String?): String =
         when (val id = engineId?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }) {
             null -> DEFAULT_ENGINE_ID
             "kmp", "asciidoc-kmp", "asciidoc.kmp" -> KMP_ENGINE_ID

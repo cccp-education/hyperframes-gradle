@@ -1,53 +1,53 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 075 TERMINÉE → 076)
-:session: 087
-:date: 2026-12-12
-:status: PRET — maintenance ; release 0.0.21 publiée
+= PROMPT_REPRISE — HyperFrames Gradle (Session 090 TERMINÉE → 091)
+:session: 090
+:date: 2026-12-29
+:status: PRET — convention `quality` adoptée ; prochaine session sur backlog
 
-'''
+== Dernière session (090) — CNV-21-4 convention `quality` ✅
 
-== Sessions 067→075 (TERMINÉES)
+* `id("education.cccp.build.quality")` ajouté (conventions 0.0.57) :
+  `allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
+  `abiValidation()`, `dependencyLocking { lockAllConfigurations() }`.
+* API explicite : 465 visibilités `public` + 6 types de retour explicites
+  (66 fichiers `src/main/kotlin`, comportement identique).
+* Warnings : 3 corrigés (2 main, 1 test).
+* Versionnés : `api/hyperframes-plugin.api`, `gradle.lockfile`,
+  `settings-gradle.lockfile`.
+* Vérifs locales (Local = Build) : compiles ×3, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi`, gardes VERTS.
+* Surface consommateur modifiée ? non. Aucun bump/publication/tag.
+* Rapport `.agents/sessions/090-cnv-21-4-quality-adoption.adoc`.
 
-* **S-067→068** — HF-ASCIIDOC-KERNEL : `AsciiDocReader`, `HyperframesSource`, 5
-  decks × 2 moteurs, `withSource` byte-identique. **EPIC 4/4.**
-* **S-069→070** — releases `0.0.18`/`0.0.19` (`asciidoc-kernel`, garde KMP).
-* **S-071** — HF-SPEAKER-NOTES US-7 (dogfooding FPA, MP4 50 s).
-* **S-072** — audit vision + 3 EPICs cadrés ; RENAME-12 CADUQUE ; mock YouTube.
-* **S-073** — `HF-DOC-ALIGN` ✅, `HF-MEDIA-VIDEO` ✅, `HF-TEMPLATES-GOLDEN` ✅.
-* **S-074** — release **`0.0.20`** (Central `a550c5fc` + Portal, tag `v0.0.20`).
-* **S-075** — release **`0.0.21`** (maintenance : Central `4ee30a8d` + Portal,
-  tag `v0.0.21`) ; DAG workspace-bom catalogue/BOM `0.0.185`, Gradle 9.9.4,
-  conventions 0.0.29 — zéro changement fonctionnel.
+== État réel
 
-== État réel (2026-12-12)
-
-* **Version** : `0.0.21` (Central + Portal, tag `v0.0.21`).
-* **Catalogue `ws`** : `workspace-catalog:0.0.185` (Central) ; BOM `0.0.185`.
-* **Conventions** : `education.cccp.build.*` `0.0.29` (Kotlin 2.5.0, Gradle 9.9.4).
-* **Noyaux N1** : `asciidoc-kernel 0.1.1`, `video-kernel 0.9.2`.
-* **Canal** : défaut `central` ; `-Pchannel=jitpack` désactivé. Un artefact = un
-  commit = un tag ; ne jamais republier.
+* **Version** : `0.0.26` (Central + Portal, tag `v0.0.26`).
+* **Conventions** : `education.cccp.build.*` `0.0.57` ; settings plugin
+  `education.cccp.build.workspace` ; catalogue/BOM `0.0.268`.
+* **Noyaux N1** : `asciidoc-kernel 0.1.2`, `video-kernel 0.9.2`.
 * **Backlog** : tous les EPICs cadrés sont clos ; `HF-YOUTUBE-PUBLISH` gelé
   (mock offline `publish.platform="mock"`).
 
-== Mission Session 076
+== Mission Session 091
 
-Maintenance, à la demande du pilote :
+Au choix du pilote :
 
-. `HF-YOUTUBE-PUBLISH` **gelé** — ne pas rouvrir sans décision pilote (upload
-   réel US-4b ; mock offline disponible).
-. **`GBL-002`** (transverse : TikTok / calendrier / analytics) sur demande.
-. Vérifier qu'aucun pin résiduel `education.cccp:*` ne subsiste (grep + gardes).
+. Backlog `HF-VOICE-PROVIDER` restant : B-3 (HeyGen/Azure), B-5 (BDD stub),
+   C-2 (ASR whisper), C-4/C-5 (fidélité prononciation + dogfooding pilote).
+. Maintenance / veille de version (catalogue/BOM, conventions) sur demande.
+. `HF-YOUTUBE-PUBLISH` gelé — ne pas rouvrir sans décision pilote.
 
 == Points d'attention
 
 * **Local = Build, Tests = CI** : jamais `test`/`functionalTest`/`cucumberTest`/
   `check` en local ; la preuve est le run CI du commit poussé.
-* Publication : ordre DAG N0 → N1 → N2 ; **attendre la propagation N0**
-  (HTTP 200) avant de publier N2 (sinon « version information missing »).
-* Fond vidéo : `BackgroundImage` image **XOR** vidéo ; `video` prime sur `file` ;
-  `ReferencedAssets` copie `<video src>` et `poster`.
-* Une note d'orateur ne s'affiche jamais (`display:none`) ; mux borné (`apad` +
-  `-shortest`). Zéro secret ; zéro Python ; English only.
+* Toute nouvelle déclaration publique dans `src/main/kotlin` doit porter une
+  visibilité explicite et un type de retour/propriété explicite (API stricte) ;
+  tout warning échoue la compilation (`allWarningsAsErrors`).
+* Toute dépendance nouvelle modifie `gradle.lockfile` (relancer
+  `./gradlew dependencies --write-locks`) ; toute surface publique modifiée
+  impose `./gradlew updateKotlinAbi`.
+* Publication : ordre DAG N0 → N1 → N2 ; vérifier la propagation N0 avant N2.
+* Zéro secret ; zéro Python ; English only.
 
 == Documents clés
 
@@ -56,13 +56,8 @@ Maintenance, à la demande du pilote :
 
 | Backlog / roadmap | `BACKLOG.adoc` · `.agents/INDEX.adoc`
 | Historique | `.agents/SESSIONS_HISTORY.adoc`
-| Rapports S-067→075 | `.agents/sessions/067…075-*.adoc`
-| Exemples templates | `examples/` · `examples/README.adoc`
+| Rapports sessions | `.agents/sessions/090-*.adoc`
+| Cadrages | `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` · `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`
 | Docs utilisateur | `doc/PILOTAGE_HYPERFRAMES.adoc` · `README.adoc`
-| Noyaux N1 | `../asciidoc-kernel-gradle/` · `../video-kernel-gradle/`
+| ABI | `api/hyperframes-plugin.api`
 |===
-
-== Clôture S-087 — Release 0.0.26 (train 0.0.250)
-
-Correctif issue #5 publié Central + Portal (bundle e42a5ca8), tag v0.0.26 ; CI 50277495972 verte.
-Rapport : `.agents/sessions/087-release-0.0.26-train-0.0.250.adoc`.

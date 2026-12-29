@@ -29,7 +29,7 @@ import java.net.URLEncoder
  * @property transport  the binary HTTP seam (a fake in tests).
  * @property maxAttempts total attempts, the first call included.
  */
-class ElevenLabsTextToSpeech(
+public class ElevenLabsTextToSpeech(
     private val apiKey: String,
     private val voiceId: String,
     private val modelId: String = "eleven_multilingual_v2",
@@ -39,9 +39,9 @@ class ElevenLabsTextToSpeech(
     private val maxAttempts: Int = 3,
 ) : video.kernel.TextToSpeech {
     /** `true` when a key and a voice are configured. */
-    fun isAvailable(): Boolean = apiKey.isNotBlank() && voiceId.isNotBlank()
+    public fun isAvailable(): Boolean = apiKey.isNotBlank() && voiceId.isNotBlank()
 
-    fun name(): String = "elevenlabs"
+    public fun name(): String = "elevenlabs"
 
     override fun synthesize(
         text: String,
@@ -81,8 +81,8 @@ class ElevenLabsTextToSpeech(
             .replace("\n", "\\n")
             .replace("\r", "\\r")
 
-    companion object {
+    public companion object {
         /** ElevenLabs output format that yields a real WAV take. */
-        const val DEFAULT_OUTPUT_FORMAT: String = "wav_44100"
+        public const val DEFAULT_OUTPUT_FORMAT: String = "wav_44100"
     }
 }

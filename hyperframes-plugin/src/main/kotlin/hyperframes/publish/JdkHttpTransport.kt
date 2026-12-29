@@ -25,7 +25,7 @@ import java.net.http.HttpResponse as JdkHttpResponse
  * Never throws: any I/O failure yields a synthetic `-1` status so the caller
  * degrades instead of crashing the build.
  */
-class JdkHttpTransport(
+public class JdkHttpTransport(
     private val timeout: Duration = ofMinutes(5),
 ) : HttpTransport {
     private val client: HttpClient =

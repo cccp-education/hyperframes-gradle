@@ -11,8 +11,8 @@ import java.util.concurrent.TimeUnit
 /**
  * Seam over the external HyperFrames CLI process (test-injectable).
  */
-fun interface HyperFramesRenderRunner {
-    fun run(
+public fun interface HyperFramesRenderRunner {
+    public fun run(
         argv: List<String>,
         workingDir: File,
         timeoutMillis: Long,
@@ -20,7 +20,7 @@ fun interface HyperFramesRenderRunner {
 }
 
 /** Outcome of an external CLI invocation. */
-data class HyperFramesProcessResult(
+public data class HyperFramesProcessResult(
     val exitCode: Int,
     val output: String = "",
     val timedOut: Boolean = false,
@@ -38,7 +38,7 @@ data class HyperFramesProcessResult(
  *                          port ([VideoDurationProbe]); defaults to unknown
  *                          (`0.0`).
  */
-data class HyperFramesEngineConfig(
+public data class HyperFramesEngineConfig(
     val nodeExecutable: String,
     val cliScript: String,
     val timeoutMillis: Long = 300_000L,
@@ -55,7 +55,7 @@ data class HyperFramesEngineConfig(
  * (exit code / timeout / output) so a Gradle task can turn it into an actionable
  * failure message while the shared port stays contract-pure.
  */
-data class HyperFramesRenderOutcome(
+public data class HyperFramesRenderOutcome(
     val result: VideoRenderResult,
     val process: HyperFramesProcessResult,
 )
@@ -73,7 +73,7 @@ data class HyperFramesRenderOutcome(
  * `RenderHyperframesTask` delegates to [renderDetailed] instead of running the
  * CLI itself (no duplicated CLI code).
  */
-open class HyperFramesEngine(
+public open class HyperFramesEngine(
     private val config: HyperFramesEngineConfig,
     private val runner: HyperFramesRenderRunner = ProcessBuilderHyperFramesRunner(),
 ) : VideoEngine {
@@ -92,7 +92,7 @@ open class HyperFramesEngine(
      * outcome for adapter-level diagnostics (the Gradle task maps it to
      * actionable messages: timeout, non-zero exit, output).
      */
-    fun renderDetailed(request: VideoRenderRequest): HyperFramesRenderOutcome {
+    public fun renderDetailed(request: VideoRenderRequest): HyperFramesRenderOutcome {
         val htmlFile = request.visual.file
         val outputDir = request.outputDir.apply { mkdirs() }
         val outputMp4 = outputDir.resolve("${request.name}.mp4")
@@ -150,7 +150,7 @@ open class HyperFramesEngine(
  * the MP4 is already written. On timeout the whole process tree is killed
  * (the CLI spawns helper processes).
  */
-class ProcessBuilderHyperFramesRunner : HyperFramesRenderRunner {
+public class ProcessBuilderHyperFramesRunner : HyperFramesRenderRunner {
     override fun run(
         argv: List<String>,
         workingDir: File,
@@ -164,7 +164,7 @@ class ProcessBuilderHyperFramesRunner : HyperFramesRenderRunner {
         val output = StringBuilder()
         val drain =
             Thread {
-                runCatching {
+                try {
                     process.inputStream.bufferedReader().use { reader ->
                         val buffer = CharArray(DRAIN_BUFFER)
                         while (true) {
@@ -173,6 +173,8 @@ class ProcessBuilderHyperFramesRunner : HyperFramesRenderRunner {
                             synchronized(output) { output.append(buffer, 0, read) }
                         }
                     }
+                } catch (_: Throwable) {
+                    // Drain failures are non-fatal: the process exit code decides.
                 }
             }.apply {
                 isDaemon = true

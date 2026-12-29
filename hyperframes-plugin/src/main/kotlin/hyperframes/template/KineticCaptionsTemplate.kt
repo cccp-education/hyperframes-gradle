@@ -13,7 +13,7 @@ package hyperframes.template
  * @property captions the timed captions of the track
  * @property durationSeconds track duration in seconds (default: 5.0)
  */
-data class KineticCaptionsTemplate(
+public data class KineticCaptionsTemplate(
     val id: String,
     val captions: List<Caption>,
     val durationSeconds: Double = 5.0,
@@ -27,7 +27,7 @@ data class KineticCaptionsTemplate(
      * via `display:none`), and a GSAP timeline that fades each caption in
      * at its start time and out at its end time.
      */
-    fun render(): String =
+    public fun render(): String =
         buildString {
             val durationInt = durationSeconds.toInt()
             appendLine("<div class=\"sect1 hyperframes-composition\" data-composition-id=\"$id\">")
@@ -68,7 +68,7 @@ data class KineticCaptionsTemplate(
  * @property end the time in seconds at which the caption disappears (>= start)
  * @property text the caption text displayed on screen (non-blank)
  */
-data class Caption(
+public data class Caption(
     val start: Double,
     val end: Double,
     val text: String,

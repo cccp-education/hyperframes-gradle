@@ -40,48 +40,48 @@ import java.io.File
  *   historical document keeps its exact historical pipeline.
  */
 @DisableCachingByDefault(because = "External process-bound: calls FFmpeg to mux narration")
-abstract class MuxHyperframesNarrationTask : DefaultTask() {
+public abstract class MuxHyperframesNarrationTask : DefaultTask() {
     /** Render output directory (contains `<outputName>.mp4`). */
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val renderDir: DirectoryProperty
+    public abstract val renderDir: DirectoryProperty
 
     /** Composition directory (contains the anchored `index.html`). */
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val htmlDir: DirectoryProperty
+    public abstract val htmlDir: DirectoryProperty
 
     /** Synthesized takes (`narration-<n>.wav`), produced by the narration task. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val narrationFiles: ConfigurableFileCollection
+    public abstract val narrationFiles: ConfigurableFileCollection
 
     /** Mux output directory (receives `<outputName>.mp4`). */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val outputName: Property<String>
+    public abstract val outputName: Property<String>
 
     /** Optional `ffmpeg` executable (defaults to `ffmpeg` on the `PATH`). */
     @get:Input
     @get:Optional
-    abstract val ffmpegExecutable: Property<String>
+    public abstract val ffmpegExecutable: Property<String>
 
     /** Promote an absent artifact / failed mux to a build failure. */
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     /** Command timeout (defaults to 300 s). */
     @get:Input
-    abstract val timeoutMillis: Property<Long>
+    public abstract val timeoutMillis: Property<Long>
 
     /** Seam over the external process — test-injectable. */
     @get:Internal
-    var commandRunner: CommandRunner = ProcessBuilderCommandRunner()
+    public var commandRunner: CommandRunner = ProcessBuilderCommandRunner()
 
     @TaskAction
-    fun muxNarration() {
+    public fun muxNarration() {
         val name = outputName.get()
         val video = File(renderDir.asFile.get(), "$name.mp4")
         val outDir = outputDir.asFile.get().apply { mkdirs() }

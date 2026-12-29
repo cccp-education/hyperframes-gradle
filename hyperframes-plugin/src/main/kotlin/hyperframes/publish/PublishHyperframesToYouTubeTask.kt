@@ -47,101 +47,101 @@ import java.io.File
  * traceability.
  */
 @DisableCachingByDefault(because = "Publishes over the network (side effect): never cacheable")
-abstract class PublishHyperframesToYouTubeTask : DefaultTask() {
+public abstract class PublishHyperframesToYouTubeTask : DefaultTask() {
     /** The rendered MP4 to publish. Tolerant: a missing file degrades, never fails validation. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val videoFiles: ConfigurableFileCollection
+    public abstract val videoFiles: ConfigurableFileCollection
 
     /** Report directory (receives `publication.json`). */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val publishEnabled: Property<Boolean>
+    public abstract val publishEnabled: Property<Boolean>
 
     @get:Input
-    abstract val platform: Property<String>
+    public abstract val platform: Property<String>
 
     @get:Input
-    abstract val credentialsFile: Property<String>
-
-    @get:Input
-    @get:Optional
-    abstract val title: Property<String>
+    public abstract val credentialsFile: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val publishDescription: Property<String>
+    public abstract val title: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val descriptionHeader: Property<String>
+    public abstract val publishDescription: Property<String>
 
     @get:Input
-    abstract val tags: ListProperty<String>
+    @get:Optional
+    public abstract val descriptionHeader: Property<String>
 
     @get:Input
-    abstract val hashtags: ListProperty<String>
+    public abstract val tags: ListProperty<String>
+
+    @get:Input
+    public abstract val hashtags: ListProperty<String>
 
     /** Identity links as `Label=url` entries. */
     @get:Input
-    abstract val links: ListProperty<String>
+    public abstract val links: ListProperty<String>
 
     @get:Input
     @get:Optional
-    abstract val nextVideo: Property<String>
+    public abstract val nextVideo: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val previousVideo: Property<String>
+    public abstract val previousVideo: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val thumbnailFile: Property<String>
+    public abstract val thumbnailFile: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val visibility: Property<String>
+    public abstract val visibility: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val categoryId: Property<String>
+    public abstract val categoryId: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val languageCode: Property<String>
+    public abstract val languageCode: Property<String>
 
     @get:Input
-    abstract val madeForKids: Property<Boolean>
+    public abstract val madeForKids: Property<Boolean>
 
     @get:Input
     @get:Optional
-    abstract val publishAt: Property<String>
+    public abstract val publishAt: Property<String>
 
     /** Chapter lines (`M:SS Title`) rendered into the description timeline. */
     @get:Input
-    abstract val chapters: ListProperty<String>
+    public abstract val chapters: ListProperty<String>
 
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     // ── HF-MUSIC-LIBRARY US-7 — music credits (licence compliance) ───────────
 
     /** `music-library.json`; an unset library means credits cannot be verified. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val musicLibraryFiles: ConfigurableFileCollection
+    public abstract val musicLibraryFiles: ConfigurableFileCollection
 
     /** The composition HTML: the `<audio data-track-id>` clips prove which tracks are used. */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val compositionHtml: ConfigurableFileCollection
+    public abstract val compositionHtml: ConfigurableFileCollection
 
     private val mapper = ObjectMapper()
 
     @TaskAction
-    fun publish() {
+    public fun publish() {
         val outDir = outputDir.asFile.get().apply { mkdirs() }
         val reportFile = File(outDir, "publication.json")
 

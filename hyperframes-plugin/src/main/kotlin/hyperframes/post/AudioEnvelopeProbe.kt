@@ -16,7 +16,7 @@ import java.io.File
  * Degrades to `null` on any failure (missing file, ffmpeg absent, empty output):
  * the silence check is then skipped, never read as clean.
  */
-class AudioEnvelopeProbe(
+public class AudioEnvelopeProbe(
     private val ffmpegPath: String = "ffmpeg",
     private val runner: CommandRunner = ProcessBuilderCommandRunner(),
     private val timeoutMillis: Long = 300_000L,
@@ -25,7 +25,7 @@ class AudioEnvelopeProbe(
      * @param audioFile the narration file (WAV/MP3/…) to analyse.
      * @return one normalised RMS amplitude per 20 ms frame, or `null`.
      */
-    fun probe(audioFile: File): DoubleArray? {
+    public fun probe(audioFile: File): DoubleArray? {
         if (!audioFile.isFile || audioFile.length() == 0L) return null
         val pcmFile = File.createTempFile("hyperframes-envelope", ".pcm")
         return try {
@@ -77,11 +77,11 @@ class AudioEnvelopeProbe(
             pcmFile.absolutePath,
         )
 
-    companion object {
+    public companion object {
         /** 16 kHz mono is the usual ASR/envelope working rate and keeps frames tiny. */
-        const val SAMPLE_RATE: Int = 16_000
+        public const val SAMPLE_RATE: Int = 16_000
 
         /** 20 ms frames — short enough to isolate a breath, long enough to be stable. */
-        const val FRAME_MILLIS: Int = 20
+        public const val FRAME_MILLIS: Int = 20
     }
 }

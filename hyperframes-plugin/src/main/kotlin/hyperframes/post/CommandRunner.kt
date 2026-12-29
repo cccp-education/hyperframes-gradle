@@ -11,8 +11,8 @@ import java.util.concurrent.TimeUnit
  * executable, timeout) yields a non-zero exit code so the caller degrades
  * instead of throwing (the shared N1 ports never throw).
  */
-fun interface CommandRunner {
-    fun run(
+public fun interface CommandRunner {
+    public fun run(
         argv: List<String>,
         workingDir: File,
         timeoutMillis: Long,
@@ -25,7 +25,7 @@ fun interface CommandRunner {
      * only abstract method remains [run]); [ProcessBuilderCommandRunner]
      * overrides it to actually pipe the text.
      */
-    fun runWithStdin(
+    public fun runWithStdin(
         argv: List<String>,
         workingDir: File,
         timeoutMillis: Long,
@@ -34,14 +34,14 @@ fun interface CommandRunner {
 }
 
 /** Outcome of an external command invocation. */
-data class CommandResult(
+public data class CommandResult(
     val exitCode: Int,
     val output: String = "",
     val timedOut: Boolean = false,
 )
 
 /** Default [CommandRunner] — spawns the process via [ProcessBuilder]. */
-class ProcessBuilderCommandRunner : CommandRunner {
+public class ProcessBuilderCommandRunner : CommandRunner {
     override fun run(
         argv: List<String>,
         workingDir: File,

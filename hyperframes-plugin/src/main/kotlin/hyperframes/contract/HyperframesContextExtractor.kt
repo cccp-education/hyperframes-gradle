@@ -14,7 +14,7 @@ package hyperframes.contract
  * @param pronunciationDomain optional configured pronunciation domain name (D-E, S-017);
  *        echoed into the N3 `pronunciation.domain` field. `null` when no domain is configured.
  */
-class HyperframesContextExtractor(
+public class HyperframesContextExtractor(
     private val pluginVersion: String,
     private val pronunciationDomain: String? = null,
 ) {
@@ -29,7 +29,7 @@ class HyperframesContextExtractor(
      * @param durationSeconds measured video duration in seconds (D-C, S-017).
      *        `0.0` when unknown (prober absent/failed).
      */
-    fun extract(
+    public fun extract(
         html: String,
         mp4: java.io.File,
         asciidocName: String,

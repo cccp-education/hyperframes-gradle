@@ -8,7 +8,7 @@ import video.kernel.music.MusicTrackSelector
  * Outcome of resolving a placed music cue against the library
  * (HF-MUSIC-LIBRARY US-3).
  */
-sealed interface SoundResolution {
+public sealed interface SoundResolution {
     /**
      * The cue points to a real audio asset (relative to the composition).
      *
@@ -16,18 +16,18 @@ sealed interface SoundResolution {
      * @property trackId library id when the asset comes from the library (blank
      *   for an author-supplied `file:`, which needs no copy).
      */
-    data class Resolved(
+    public data class Resolved(
         val src: String,
         val trackId: String = "",
     ) : SoundResolution
 
     /** The cue cannot be resolved; [reason] is actionable and secret-free. */
-    data class Unresolved(
+    public data class Unresolved(
         val reason: String,
     ) : SoundResolution
 
     /** The cue is an explicit stop marker: no audio element. */
-    data object Silence : SoundResolution
+    public data object Silence : SoundResolution
 }
 
 /**
@@ -43,13 +43,13 @@ sealed interface SoundResolution {
  * 2. the library, through [MusicTrackSelector] (explicit id, then mood);
  * 3. otherwise unresolved — an authored cue is never silently dropped.
  */
-object SoundCueResolver {
+public object SoundCueResolver {
     /** Composition-relative directory holding the resolved audio assets. */
-    const val AUDIO_ASSET_DIR: String = "assets/audio"
+    public const val AUDIO_ASSET_DIR: String = "assets/audio"
 
     private const val DEFAULT_EXTENSION = "mp3"
 
-    fun resolve(
+    public fun resolve(
         placement: SoundPlacement,
         library: MusicLibrary?,
     ): SoundResolution {
@@ -73,7 +73,7 @@ object SoundCueResolver {
     }
 
     /** `assets/audio/<id>.<ext>` — the path the resolve step must produce. */
-    fun assetPath(
+    public fun assetPath(
         trackId: String,
         trackFile: String,
     ): String {
@@ -88,7 +88,7 @@ object SoundCueResolver {
     }
 
     /** An sfx reference is used as declared (a file path or a resolved library id). */
-    fun resolveSfx(placement: SfxPlacement): String? {
+    public fun resolveSfx(placement: SfxPlacement): String? {
         val file = placement.declaration.file.trim()
         if (file.isEmpty()) return null
         return if (file.contains('/')) file else "$AUDIO_ASSET_DIR/$file"

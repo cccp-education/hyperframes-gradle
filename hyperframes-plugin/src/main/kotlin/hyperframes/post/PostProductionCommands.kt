@@ -13,7 +13,7 @@ import java.io.File
  * audio), capsule renders WebM (Vorbis), so the encoder flags legitimately
  * differ.
  */
-object HyperframesSubtitleCommand {
+public object HyperframesSubtitleCommand {
     /**
      * `ffmpeg -y -i <video> -vf subtitles=<subs> -c:a copy <out>`.
      *
@@ -21,7 +21,7 @@ object HyperframesSubtitleCommand {
      * FFmpeg auto-detects the format by extension. `-c:a copy` preserves the
      * audio stream unchanged.
      */
-    fun buildArgv(
+    public fun buildArgv(
         video: File,
         subtitles: File,
         output: File,
@@ -40,14 +40,14 @@ object HyperframesSubtitleCommand {
         )
 }
 
-object HyperframesAudioPostCommand {
+public object HyperframesAudioPostCommand {
     /**
      * Builds the FFmpeg filter graph: loudness normalization (EBU R128) always,
      * plus a background-music bed (`volume + amix`) when enabled, plus sidechain
      * ducking when enabled **and** a bed is present (ducking without a bed is
      * meaningless and ignored).
      */
-    fun buildFilterGraph(
+    public fun buildFilterGraph(
         settings: AudioPostSettings,
         hasBgmInput: Boolean,
     ): String {
@@ -69,7 +69,7 @@ object HyperframesAudioPostCommand {
     }
 
     /** Full argv; the background bed is a second `-i` when enabled. */
-    fun buildArgv(
+    public fun buildArgv(
         video: File,
         bgmFile: File?,
         output: File,
@@ -98,12 +98,12 @@ object HyperframesAudioPostCommand {
     }
 }
 
-object HyperframesTtsCommand {
+public object HyperframesTtsCommand {
     /**
      * `espeak -v <voice> -w <output.wav> <text>` (voice omitted when blank).
      * The produced file is a WAV container regardless of the file name.
      */
-    fun buildArgv(
+    public fun buildArgv(
         executable: String,
         voice: String,
         output: File,
@@ -119,7 +119,7 @@ object HyperframesTtsCommand {
      * `piper --model <model> --output_file <output.wav>` (HF-VOICE-PROVIDER A-5).
      * Piper reads the text on **stdin** (unlike espeak), so it is not an argv.
      */
-    fun buildPiperArgv(
+    public fun buildPiperArgv(
         executable: String,
         model: String,
         output: File,

@@ -15,10 +15,10 @@ package hyperframes.pronunciation
  * @property language optional language tag to disambiguate the same word
  *           across languages (e.g. "dos" = "do" in French, "doss" in Spanish)
  */
-class PronunciationHint private constructor(
-    val word: String,
-    val phonetic: String,
-    val language: String?,
+public class PronunciationHint private constructor(
+    public val word: String,
+    public val phonetic: String,
+    public val language: String?,
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -41,7 +41,7 @@ class PronunciationHint private constructor(
      * Without language: `{"word":"dos","phonetic":"do"}`
      * With language:    `{"word":"dos","phonetic":"do","language":"fr"}`
      */
-    fun render(): String =
+    public fun render(): String =
         buildString {
             append("{")
             append(""""word":"$word"""")
@@ -57,15 +57,15 @@ class PronunciationHint private constructor(
     /**
      * Deduplication key (word + language) used by [PronunciationDictionary].
      */
-    fun deduplicationKey(): String = "$word|${language ?: "_"}"
+    public fun deduplicationKey(): String = "$word|${language ?: "_"}"
 
-    companion object {
+    public companion object {
         /**
          * Creates a hint, normalizing the word (trim + lowercase) and the phonetic (trim).
          *
          * @throws IllegalArgumentException if the word or phonetic is empty/blank
          */
-        fun of(
+        public fun of(
             word: String,
             phonetic: String,
             language: String? = null,

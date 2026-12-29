@@ -15,19 +15,19 @@ import java.io.File
  * A `null` envelope (probe unavailable) is **not** flagged — "cannot check"
  * must never be read as "silent".
  */
-object NarrationSilenceCheck {
+public object NarrationSilenceCheck {
     /**
      * @param files the narration files to inspect.
      * @param probe per-file RMS envelope provider (`null` when unavailable).
      * @return the silent files, in input order.
      */
-    fun silentFiles(
+    public fun silentFiles(
         files: List<File>,
         probe: (File) -> DoubleArray?,
     ): List<File> = files.filter { file -> isSilent(file, probe) }
 
     /** `true` only when a usable envelope proves the file silent. */
-    fun isSilent(
+    public fun isSilent(
         file: File,
         probe: (File) -> DoubleArray?,
     ): Boolean = probe(file)?.let { frames -> AudioSilenceDetector.analyze(frames).isSilent } == true

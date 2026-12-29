@@ -20,7 +20,7 @@ import java.net.http.HttpResponse as JdkHttpResponse
  *
  * Never throws: an I/O failure yields status `-1` (the engine degrades).
  */
-class JdkTtsHttpTransport(
+public class JdkTtsHttpTransport(
     private val timeout: Duration = ofMinutes(2),
 ) : TtsHttpTransport {
     private val client: HttpClient =

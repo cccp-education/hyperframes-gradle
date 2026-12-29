@@ -14,14 +14,14 @@ import java.util.Locale
  * The selectors are scoped to the scene id, so two scenes never animate each
  * other's content. No I/O, no Gradle, no clock.
  */
-object SceneEntrancePlanner {
+public object SceneEntrancePlanner {
     /**
      * Content atoms animated independently. Structural wrappers
      * (`.sectionbody`, `.paragraph`, `ul`) are deliberately excluded: animating
      * both a wrapper and its children would double the motion and desynchronise
      * the reveal.
      */
-    val ATOM_SELECTORS: List<String> =
+    public val ATOM_SELECTORS: List<String> =
         listOf(
             "h1",
             "h2",
@@ -45,7 +45,7 @@ object SceneEntrancePlanner {
         )
 
     /** `gsap.set` statement establishing the hidden start state at load time. */
-    fun setupScript(
+    public fun setupScript(
         sceneId: String,
         config: EntranceConfig,
     ): String {
@@ -55,7 +55,7 @@ object SceneEntrancePlanner {
     }
 
     /** Staggered `t.to` statement revealing the atoms in document order. */
-    fun tweenScript(
+    public fun tweenScript(
         sceneId: String,
         config: EntranceConfig,
     ): String {
@@ -65,7 +65,7 @@ object SceneEntrancePlanner {
     }
 
     /** Scene-scoped selector list (one entry per atom kind). */
-    fun selector(sceneId: String): String = ATOM_SELECTORS.joinToString(", ") { "#$sceneId .scene-inner $it" }
+    public fun selector(sceneId: String): String = ATOM_SELECTORS.joinToString(", ") { "#$sceneId .scene-inner $it" }
 
     private fun number(value: Double): String =
         if (value == value.toLong().toDouble()) {

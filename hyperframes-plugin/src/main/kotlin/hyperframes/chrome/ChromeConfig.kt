@@ -16,7 +16,7 @@ package hyperframes.chrome
  * @property progressBar   render the global bottom progress bar
  * @property label         optional programme label shown before the scene counter
  */
-data class ChromeConfig(
+public data class ChromeConfig(
     val enabled: Boolean = false,
     val timecode: Boolean = true,
     val cornerMarks: Boolean = true,

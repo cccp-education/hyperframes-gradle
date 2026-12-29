@@ -39,35 +39,35 @@ private class HyperframesException(
  * puis depuis un cache Node géré par Gradle, puis depuis le `PATH` système.
  */
 @DisableCachingByDefault(because = "External process-bound: calls Node.js HyperFrames CLI")
-abstract class RenderHyperframesTask : DefaultTask() {
+public abstract class RenderHyperframesTask : DefaultTask() {
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     /** Timout du rendu en ms (défaut : 300s) */
     @get:Input
-    abstract val renderTimeoutMs: Property<Long>
+    public abstract val renderTimeoutMs: Property<Long>
 
     /** Chemin vers le script CLI HyperFrames (npm package) */
     @get:Input
     @get:Optional
-    abstract val cliScript: Property<String>
+    public abstract val cliScript: Property<String>
 
     /** Chemin vers l'exécutable Node.js (override pour tests) */
     @get:Input
     @get:Optional
-    abstract val nodeExecutable: Property<String>
+    public abstract val nodeExecutable: Property<String>
 
     /** Nom du fichier de sortie (sans extension) */
     @get:Input
-    abstract val outputName: Property<String>
+    public abstract val outputName: Property<String>
 
     /** Largeur de la vidéo en pixels (descripteur d'issue du noyau) */
     @get:Input
-    abstract val width: Property<Int>
+    public abstract val width: Property<Int>
 
     /** Hauteur de la vidéo en pixels (descripteur d'issue du noyau) */
     @get:Input
-    abstract val height: Property<Int>
+    public abstract val height: Property<Int>
 
     /**
      * US-4 (S-021) — optional `ffprobe` executable used to fill the neutral
@@ -76,10 +76,10 @@ abstract class RenderHyperframesTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val ffprobeExecutable: Property<String>
+    public abstract val ffprobeExecutable: Property<String>
 
     @TaskAction
-    fun render() {
+    public fun render() {
         val outputDirFile = outputDir.asFile.get()
         val htmlFile = outputDirFile.resolve("index.html")
         val outputMp4 = outputDirFile.resolve("${outputName.get()}.mp4")

@@ -22,11 +22,11 @@ import java.io.File
  * 5. credentials incomplete for upload      → [DisabledVideoPublisher]
  * 6. otherwise                              → [YouTubeDataApiPublisher]
  */
-object HyperframesPublisherResolver {
-    const val YOUTUBE_PLATFORM: String = "youtube"
-    const val MOCK_PLATFORM: String = "mock"
+public object HyperframesPublisherResolver {
+    public const val YOUTUBE_PLATFORM: String = "youtube"
+    public const val MOCK_PLATFORM: String = "mock"
 
-    fun resolve(
+    public fun resolve(
         enabled: Boolean,
         platform: String,
         credentialsFile: File,

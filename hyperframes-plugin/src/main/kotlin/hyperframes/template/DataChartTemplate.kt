@@ -15,7 +15,7 @@ package hyperframes.template
  * @property dataPoints the bars of the chart (label + value)
  * @property durationSeconds track duration in seconds (default: 4.0)
  */
-data class DataChartTemplate(
+public data class DataChartTemplate(
     val id: String,
     val title: String,
     val dataPoints: List<DataPoint>,
@@ -31,7 +31,7 @@ data class DataChartTemplate(
      * timeline that animates bars from `scaleY: 0` to `scaleY: 1` with a
      * stagger so they rise one after another.
      */
-    fun render(): String =
+    public fun render(): String =
         buildString {
             val durationInt = durationSeconds.toInt()
             val maxValue = dataPoints.maxOfOrNull { it.value } ?: 0.0
@@ -79,7 +79,7 @@ data class DataChartTemplate(
  * @property value the bar value (non-negative); bar height is proportional
  *                 to this value relative to the chart max
  */
-data class DataPoint(
+public data class DataPoint(
     val label: String,
     val value: Double,
 ) {

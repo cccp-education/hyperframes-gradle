@@ -18,7 +18,7 @@ import java.io.File
  */
 
 /** FFmpeg-backed [SubtitleBurnIn] (US-4c). */
-class FfmpegSubtitleBurnIn(
+public class FfmpegSubtitleBurnIn(
     private val ffmpegPath: String = "ffmpeg",
     private val runner: CommandRunner = ProcessBuilderCommandRunner(),
     private val timeoutMillis: Long = 300_000L,
@@ -41,7 +41,7 @@ class FfmpegSubtitleBurnIn(
 }
 
 /** FFmpeg-backed [AudioPostProduction] (US-4b). */
-class FfmpegAudioPostProduction(
+public class FfmpegAudioPostProduction(
     private val ffmpegPath: String = "ffmpeg",
     private val runner: CommandRunner = ProcessBuilderCommandRunner(),
     private val timeoutMillis: Long = 300_000L,
@@ -78,7 +78,7 @@ class FfmpegAudioPostProduction(
  * The voice is a property of the adapter (a language-bound espeak voice),
  * never of the neutral port. Writes a WAV container; `""` blank text degrades.
  */
-class EspeakTextToSpeech(
+public class EspeakTextToSpeech(
     private val executable: String = "espeak",
     private val voice: String = "",
     private val runner: CommandRunner = ProcessBuilderCommandRunner(),
@@ -109,7 +109,7 @@ class EspeakTextToSpeech(
  * [CommandRunner.runWithStdin]); a blank text or blank model degrades to
  * `false` (the port never throws). Writes a WAV container.
  */
-class PiperTextToSpeech(
+public class PiperTextToSpeech(
     private val executable: String = "piper",
     private val model: String = "",
     private val runner: CommandRunner = ProcessBuilderCommandRunner(),

@@ -9,7 +9,7 @@ package hyperframes.post
  * narration text is the paragraph content. Media-only tracks (no `<p>`) are
  * ignored, and inline tags are stripped.
  */
-object NarrationTrackExtractor {
+public object NarrationTrackExtractor {
     private val trackRegex =
         Regex(
             """<div[^>]*class="[^"]*hyperframes-track[^"]*"[^>]*>(.*?)</div>""",
@@ -24,7 +24,7 @@ object NarrationTrackExtractor {
     private val tagRegex = Regex("<[^>]+>")
 
     /** Narration texts in document order (blank tracks omitted). */
-    fun extract(html: String): List<String> = extractWith(trackRegex, html)
+    public fun extract(html: String): List<String> = extractWith(trackRegex, html)
 
     /**
      * HF-SPEAKER-NOTES US-4 — narration texts of the **speaker-note** markers
@@ -32,10 +32,10 @@ object NarrationTrackExtractor {
      * (`n` matches the scene order); a historical document (no note) keeps
      * narrating its `[hyperframes-track]` paragraphs.
      */
-    fun extractNarration(html: String): List<String> = extractSpeakerNotes(html).ifEmpty { extract(html) }
+    public fun extractNarration(html: String): List<String> = extractSpeakerNotes(html).ifEmpty { extract(html) }
 
     /** Narration texts of the speaker-note markers only, in scene order. */
-    fun extractSpeakerNotes(html: String): List<String> = extractWith(speakerNoteRegex, html)
+    public fun extractSpeakerNotes(html: String): List<String> = extractWith(speakerNoteRegex, html)
 
     private fun extractWith(
         regex: Regex,

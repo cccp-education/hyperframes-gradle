@@ -19,7 +19,7 @@ package hyperframes.template
  * @property lang syntax highlighting language (default: "kotlin")
  * @property durationSeconds track duration in seconds (default: 3.0)
  */
-data class CodeDiffTemplate(
+public data class CodeDiffTemplate(
     val id: String,
     val beforeCode: String,
     val afterCode: String,
@@ -36,7 +36,7 @@ data class CodeDiffTemplate(
      * 1. shows the before block (fade-in)
      * 2. after 40% of the duration, switches to after (fade-out before + fade-in after)
      */
-    fun render(): String =
+    public fun render(): String =
         buildString {
             val durationInt = durationSeconds.toInt()
             val switchAt = (durationInt * 0.4).toString()

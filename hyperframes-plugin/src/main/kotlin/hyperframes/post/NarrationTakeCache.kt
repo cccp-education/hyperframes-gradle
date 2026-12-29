@@ -23,7 +23,7 @@ import java.util.Locale
  * version). It is kept as-is, never overwritten — delete it to re-synthesize.
  * Set `force = true` for a one-shot migration that regenerates those takes too.
  */
-object NarrationTakeCache {
+public object NarrationTakeCache {
     private val TAKE_NAME = Regex("""narration-(\d+)\.wav""")
 
     /**
@@ -38,7 +38,7 @@ object NarrationTakeCache {
      *   leaves no take behind.
      * @return the number of takes available, and how many of them were reused.
      */
-    fun synthesizeAll(
+    public fun synthesizeAll(
         narrations: List<String>,
         outDir: File,
         engineSignature: String,
@@ -75,7 +75,7 @@ object NarrationTakeCache {
     }
 
     /** The cache key of [text] spoken by the engine described by [engineSignature]. */
-    fun keyFor(
+    public fun keyFor(
         engineSignature: String,
         text: String,
     ): String {
@@ -87,10 +87,10 @@ object NarrationTakeCache {
     }
 
     /** The sidecar file of [take]. */
-    fun sidecarOf(take: File): File = File(take.parentFile ?: File("."), take.name + ".key")
+    public fun sidecarOf(take: File): File = File(take.parentFile ?: File("."), take.name + ".key")
 
     /** `true` when [take] exists, is non-empty and was produced for [key]. */
-    fun isFresh(
+    public fun isFresh(
         take: File,
         key: String,
     ): Boolean {
@@ -100,16 +100,16 @@ object NarrationTakeCache {
     }
 
     /** `true` when [take] exists without a sidecar: a hand-made take, kept untouched. */
-    fun isHandMade(take: File): Boolean = take.isFile && take.length() > 0L && !sidecarOf(take).exists()
+    public fun isHandMade(take: File): Boolean = take.isFile && take.length() > 0L && !sidecarOf(take).exists()
 
     /** Removes a stale [take] and its sidecar before it is synthesized again. */
-    fun invalidate(take: File) {
+    public fun invalidate(take: File) {
         take.delete()
         sidecarOf(take).delete()
     }
 
     /** Records that [take] was produced for [key]; `false` when it cannot be persisted. Never throws. */
-    fun record(
+    public fun record(
         take: File,
         key: String,
     ): Boolean =

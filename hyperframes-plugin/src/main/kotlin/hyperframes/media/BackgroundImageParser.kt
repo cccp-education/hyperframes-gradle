@@ -23,9 +23,9 @@ package hyperframes.media
  *
  * Pure — no I/O, no Gradle.
  */
-object BackgroundImageParser {
+public object BackgroundImageParser {
     /** Parses [listing], or `null` when it does not declare a usable file. */
-    fun parse(listing: String): BackgroundImage? {
+    public fun parse(listing: String): BackgroundImage? {
         val values = LinkedHashMap<String, String>()
         for (line in listing.lineSequence()) {
             val trimmed = line.trim()

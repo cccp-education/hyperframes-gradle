@@ -15,7 +15,7 @@ import video.kernel.publish.VideoPublisher
  *
  * Never selected by default — `publish.platform` defaults to `youtube`.
  */
-class MockVideoPublisher(
+public class MockVideoPublisher(
     private val videoId: String = DEFAULT_VIDEO_ID,
 ) : VideoPublisher {
     override fun publish(publication: VideoPublication): VideoPublicationResult =
@@ -24,7 +24,7 @@ class MockVideoPublisher(
             url = "https://youtu.be/$videoId",
         )
 
-    companion object {
-        const val DEFAULT_VIDEO_ID: String = "mock-video"
+    public companion object {
+        public const val DEFAULT_VIDEO_ID: String = "mock-video"
     }
 }

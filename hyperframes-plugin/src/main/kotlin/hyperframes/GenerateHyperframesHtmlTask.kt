@@ -46,25 +46,25 @@ import java.io.File
  * `@DisableCachingByDefault`.
  */
 @CacheableTask
-abstract class GenerateHyperframesHtmlTask : DefaultTask() {
+public abstract class GenerateHyperframesHtmlTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val inputDir: DirectoryProperty
+    public abstract val inputDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val width: Property<Int>
+    public abstract val width: Property<Int>
 
     @get:Input
-    abstract val height: Property<Int>
+    public abstract val height: Property<Int>
 
     @get:Input
-    abstract val fps: Property<Int>
+    public abstract val fps: Property<Int>
 
     @get:Input
-    abstract val outputName: Property<String>
+    public abstract val outputName: Property<String>
 
     /**
      * HF-ASCIIDOC-KERNEL (HF-AK-1) — engine that reads the source (`asciidoctorj`
@@ -72,7 +72,7 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
      * renderer stays AsciidoctorJ.
      */
     @get:Input
-    abstract val asciidocEngine: Property<String>
+    public abstract val asciidocEngine: Property<String>
 
     /**
      * HF-7 evolution — optional pre-built pronunciation domain name
@@ -81,34 +81,34 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val pronunciationDomain: Property<String>
+    public abstract val pronunciationDomain: Property<String>
 
     // ── HF-DEMO-QUALITY US-4 — chrome + typography ───────────────────────────
 
     @get:Input
-    abstract val chromeEnabled: Property<Boolean>
+    public abstract val chromeEnabled: Property<Boolean>
 
     @get:Input
-    abstract val chromeTimecode: Property<Boolean>
+    public abstract val chromeTimecode: Property<Boolean>
 
     @get:Input
-    abstract val chromeCornerMarks: Property<Boolean>
+    public abstract val chromeCornerMarks: Property<Boolean>
 
     @get:Input
-    abstract val chromeProgressBar: Property<Boolean>
+    public abstract val chromeProgressBar: Property<Boolean>
 
     @get:Input
     @get:Optional
-    abstract val chromeLabel: Property<String>
+    public abstract val chromeLabel: Property<String>
 
     @get:Input
-    abstract val displayFont: Property<String>
+    public abstract val displayFont: Property<String>
 
     @get:Input
-    abstract val monoFont: Property<String>
+    public abstract val monoFont: Property<String>
 
     @get:Input
-    abstract val entrancesEnabled: Property<Boolean>
+    public abstract val entrancesEnabled: Property<Boolean>
 
     // ── HF-MUSIC-LIBRARY US-4 — music library + fallback ambience ────────────
 
@@ -118,22 +118,22 @@ abstract class GenerateHyperframesHtmlTask : DefaultTask() {
      */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val musicLibraryFiles: ConfigurableFileCollection
+    public abstract val musicLibraryFiles: ConfigurableFileCollection
 
     /** Explicit track id of the fallback bed (blank = select by mood). */
     @get:Input
-    abstract val musicTrack: Property<String>
+    public abstract val musicTrack: Property<String>
 
     /** Mood of the fallback bed (only used when the document declares no music). */
     @get:Input
-    abstract val musicMood: Property<String>
+    public abstract val musicMood: Property<String>
 
     /** Level of the fallback bed. */
     @get:Input
-    abstract val musicVolume: Property<Double>
+    public abstract val musicVolume: Property<Double>
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val inputFile = inputDir.asFile.get()
         val outputFile = outputDir.asFile.get()
         outputFile.mkdirs()

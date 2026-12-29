@@ -24,34 +24,34 @@ import org.gradle.api.provider.Property
  * }
  * ```
  */
-abstract class MusicExtension {
+public abstract class MusicExtension {
     /**
      * `music-library.json` produced by the `newpipe` project (versioned
      * manifest; the audio itself stays gitignored). Unset = no library, so a cue
      * must declare an explicit `file:`.
      */
-    abstract val libraryFile: RegularFileProperty
+    public abstract val libraryFile: RegularFileProperty
 
     /**
      * Directory holding the library audio (`MusicTrack.file` paths are relative
      * to it). Defaults to the manifest directory.
      */
-    abstract val audioDir: DirectoryProperty
+    public abstract val audioDir: DirectoryProperty
 
     /** Explicit track id used as the fallback bed (blank = select by [mood]). */
-    abstract val track: Property<String>
+    public abstract val track: Property<String>
 
     /** Aesthetic intent used as the fallback bed when the document is silent. */
-    abstract val mood: Property<String>
+    public abstract val mood: Property<String>
 
     /** Level of the fallback bed, in `0..1`. */
-    abstract val volume: Property<Double>
+    public abstract val volume: Property<Double>
 
     /**
      * Promote a missing/unresolved music asset to a build failure. Default
      * `false` (degraded: the composition is still produced, with a warning).
      */
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     init {
         track.convention("")

@@ -18,12 +18,12 @@ import java.io.File
  * * a source outside the input directory (path traversal) or a missing file is
  *   skipped — the build never fails because of an asset.
  */
-object ReferencedAssets {
+public object ReferencedAssets {
     private val SRC = Regex("""<(?:img|audio|video)\b[^>]*\bsrc="([^"]+)"""", RegexOption.IGNORE_CASE)
     private val POSTER = Regex("""\bposter="([^"]+)"""", RegexOption.IGNORE_CASE)
 
     /** Distinct relative asset paths referenced by the composition. */
-    fun extract(html: String): List<String> =
+    public fun extract(html: String): List<String> =
         (SRC.findAll(html).map { it.groupValues[1] } + POSTER.findAll(html).map { it.groupValues[1] })
             .map { it.trim() }
             .filter { it.isNotEmpty() && isRelative(it) }
@@ -31,7 +31,7 @@ object ReferencedAssets {
             .toList()
 
     /** Copies every referenced asset, preserving its relative path. */
-    fun copy(
+    public fun copy(
         html: String,
         inputDir: File,
         outputDir: File,

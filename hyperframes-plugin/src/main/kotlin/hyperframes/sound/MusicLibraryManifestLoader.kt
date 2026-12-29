@@ -16,7 +16,7 @@ import java.io.File
  * plugin: no code dependency, no network, no YouTube. Only metadata is versioned
  * — the audio stays in the gitignored library directory.
  */
-object MusicLibraryManifestLoader {
+public object MusicLibraryManifestLoader {
     private val mapper = jacksonObjectMapper()
 
     /**
@@ -24,7 +24,7 @@ object MusicLibraryManifestLoader {
      * either declares an explicit `file:` or gets an actionable unresolved-cue
      * error naming `music.libraryFile`).
      */
-    fun load(file: File): MusicLibrary {
+    public fun load(file: File): MusicLibrary {
         if (!file.isFile) return MusicLibrary()
         val dto =
             runCatching { mapper.readValue<ManifestDto>(file.readText()) }
@@ -35,7 +35,7 @@ object MusicLibraryManifestLoader {
     }
 
     /** Parses a manifest text ([load] without the file system). */
-    fun parse(text: String): MusicLibrary = toLibrary(mapper.readValue<ManifestDto>(text))
+    public fun parse(text: String): MusicLibrary = toLibrary(mapper.readValue<ManifestDto>(text))
 
     private fun toLibrary(dto: ManifestDto): MusicLibrary =
         MusicLibrary(

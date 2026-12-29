@@ -3,14 +3,14 @@ package hyperframes.sound
 import java.util.Locale
 
 /** A music cue resolved to a real asset, ready to be emitted. */
-data class ResolvedMusic(
+public data class ResolvedMusic(
     val placement: SoundPlacement,
     val src: String,
     val trackId: String = "",
 )
 
 /** A one-shot effect resolved to a real asset, ready to be emitted. */
-data class ResolvedSfx(
+public data class ResolvedSfx(
     val placement: SfxPlacement,
     val src: String,
 )
@@ -24,14 +24,14 @@ data class ResolvedSfx(
  * another (`140+`) so they never collide with the historical
  * `[.hyperframes-audio]` cues (`90+`), which stay byte-identical.
  */
-object SoundHtmlRenderer {
+public object SoundHtmlRenderer {
     /** First track index of the music cues (legacy audio cues use `90+`). */
-    const val MUSIC_TRACK_INDEX: Int = 120
+    public const val MUSIC_TRACK_INDEX: Int = 120
 
     /** First track index of the one-shot effects. */
-    const val SFX_TRACK_INDEX: Int = 140
+    public const val SFX_TRACK_INDEX: Int = 140
 
-    fun renderMusic(entries: List<ResolvedMusic>): String =
+    public fun renderMusic(entries: List<ResolvedMusic>): String =
         entries
             .mapIndexed { index, entry ->
                 val declaration = entry.placement.declaration
@@ -56,7 +56,7 @@ object SoundHtmlRenderer {
                 }
             }.joinToString("\n")
 
-    fun renderSfx(entries: List<ResolvedSfx>): String =
+    public fun renderSfx(entries: List<ResolvedSfx>): String =
         entries
             .mapIndexed { index, entry ->
                 val declaration = entry.placement.declaration

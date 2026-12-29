@@ -1,0 +1,59 @@
+= Cadrage CNV-21-4 — Adoption de la convention `quality` (conventions 0.0.57)
+:date: 2026-12-29
+:statut: EN COURS
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: hyperframes-gradle
+:plugin: hyperframes-plugin
+
+== Contexte
+
+La session 089 a migré `hyperframes-plugin/settings.gradle.kts` vers le settings
+plugin `education.cccp.build.workspace` (conventions 0.0.57, catalogue/BOM
+`0.0.268`). La convention gelée `education.cccp.build.quality` n'est pas encore
+appliquée : le build ne porte ni `allWarningsAsErrors`, ni API explicite stricte,
+ni validation ABI Kotlin, ni verrouillage des dépendances.
+
+Patrons pilotes : `document-gradle` (session 347) et `bureau-gradle`.
+
+== Objectif
+
+. Ajouter `id("education.cccp.build.quality")` dans le bloc `plugins {}` de
+  `hyperframes-plugin/build.gradle.kts` (changement minimal, aucun bouton par build).
+. Rendre la compilation `main` conforme à `-Xexplicit-api=strict` : visibilité
+  publique explicite et types de retour / propriétés explicites sur les
+  déclarations publiques de `src/main/kotlin` (comportement identique).
+. Corriger tous les warnings des compilations `main`, `test` et `functionalTest`
+  (`allWarningsAsErrors` s'applique à toutes les compilations Kotlin).
+. Générer l'ABI Kotlin (`./gradlew updateKotlinAbi`) et versionner `api/*.api`.
+. Générer et versionner les verrous de dépendances (`gradle.lockfile`,
+  `settings-gradle.lockfile`) via `./gradlew dependencies --write-locks`.
+. Vérifier localement (Local = Build, AUCUN test local) : `compileKotlin`,
+  `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi`.
+. Déclencher la CI manuelle (`gh workflow run test-hyperframes.yml --repo
+  cccp-education/hyperframes`) et consigner le run.
+. Clôture session (8 étapes) : rapport `.agents/sessions/090-*.adoc`,
+  `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/TEST_COVERAGE_ANALYSIS.adoc` (si tests modifiés), archive mensuelle,
+  `BACKLOG.adoc` synchronisé (CNV-21-4 ✅ TERMINÉ), ligne « surface consommateur
+  modifiée ? non ».
+
+== Pièges
+
+* `-Xexplicit-api=strict` ne s'applique qu'à `compileKotlin` (main) ; les
+  source sets `test`/`functionalTest` gardent leurs inférences mais subissent
+  `allWarningsAsErrors`.
+* Les types publics exposant des types internes doivent être ajustés sans
+  changer le comportement (visibilité, type explicite).
+* Aucun bump de version, aucune publication, aucun tag.
+* Aucun `./gradlew test`/`check`/`build`/`functionalTest`/`cucumberTest` local.
+* Zéro secret, zéro Python, English only dans le code.
+
+== Critères d'acceptation
+
+* Convention `quality` appliquée, compiles ×3 + ktlint + validatePlugins +
+  `checkKotlinAbi` VERTS.
+* `api/hyperframes-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile`
+  versionnés.
+* CI manuelle verte si workflow, clôture governance poussée, arbre propre,
+  surface consommateur modifiée ? **non**.

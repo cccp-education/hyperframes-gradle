@@ -8,6 +8,7 @@ plugins {
     id("education.cccp.build.publishing")
     id("education.cccp.build.functional-test")
     id("education.cccp.build.lint")
+    id("education.cccp.build.quality")
 }
 
 group = "education.cccp"

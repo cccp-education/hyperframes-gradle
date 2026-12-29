@@ -38,7 +38,7 @@ import java.util.Locale
  * @property retryBaseDelayMillis first backoff step; each retry doubles it (capped).
  * @property sleep       test seam used to wait between attempts (no-op in tests).
  */
-class FishAudioTextToSpeech(
+public class FishAudioTextToSpeech(
     private val apiKey: String,
     private val referenceId: String = "",
     private val model: String = DEFAULT_MODEL,
@@ -51,9 +51,9 @@ class FishAudioTextToSpeech(
     private val sleep: (Long) -> Unit = { Thread.sleep(it) },
 ) : video.kernel.TextToSpeech {
     /** `true` when a key is configured (the voice may fall back to the default one). */
-    fun isAvailable(): Boolean = apiKey.isNotBlank()
+    public fun isAvailable(): Boolean = apiKey.isNotBlank()
 
-    fun name(): String = "fish"
+    public fun name(): String = "fish"
 
     override fun synthesize(
         text: String,
@@ -128,9 +128,9 @@ class FishAudioTextToSpeech(
             }
         }
 
-    companion object {
+    public companion object {
         /** Fish Audio model used when none is configured. */
-        const val DEFAULT_MODEL: String = "speech-1.6"
+        public const val DEFAULT_MODEL: String = "speech-1.6"
 
         private val CLIENT_ERRORS = 400..499
         private const val TOO_MANY_REQUESTS = 429

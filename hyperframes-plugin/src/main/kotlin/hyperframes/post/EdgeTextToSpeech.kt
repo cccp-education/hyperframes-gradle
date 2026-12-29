@@ -27,7 +27,7 @@ import java.io.File
  * @property rate       optional speaking rate, e.g. `+5%` / `-10%` (blank → service default).
  * @property ffmpegPath the `ffmpeg` executable used for the MP3 → WAV conversion.
  */
-class EdgeTextToSpeech(
+public class EdgeTextToSpeech(
     private val executable: String = "edge-tts",
     private val voice: String = DEFAULT_VOICE,
     private val rate: String = "",
@@ -35,7 +35,7 @@ class EdgeTextToSpeech(
     private val runner: CommandRunner = ProcessBuilderCommandRunner(),
     private val timeoutMillis: Long = 120_000L,
 ) : TextToSpeech {
-    fun name(): String = "edge"
+    public fun name(): String = "edge"
 
     override fun synthesize(
         text: String,
@@ -100,9 +100,9 @@ class EdgeTextToSpeech(
             wav.absolutePath,
         )
 
-    companion object {
+    public companion object {
         /** Default French neural voice (also the unknown-language fallback). */
-        const val DEFAULT_VOICE: String = "fr-FR-DeniseNeural"
+        public const val DEFAULT_VOICE: String = "fr-FR-DeniseNeural"
 
         private val DEFAULT_VOICES =
             mapOf(
@@ -124,7 +124,7 @@ class EdgeTextToSpeech(
             )
 
         /** The default neural voice for a language code (`fr`, `fr-FR`, `fr_FR`), French fallback. */
-        fun defaultVoiceFor(language: String): String {
+        public fun defaultVoiceFor(language: String): String {
             val code =
                 language
                     .trim()

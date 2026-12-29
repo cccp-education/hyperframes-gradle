@@ -27,7 +27,7 @@ package hyperframes.media
  * @property muted   mute the [video] (default `true`; browsers require it for
  *                   autoplay).
  */
-data class BackgroundImage(
+public data class BackgroundImage(
     val file: String = "",
     val opacity: Double = DEFAULT_OPACITY,
     val scrim: Boolean = true,
@@ -56,12 +56,12 @@ data class BackgroundImage(
         }
     }
 
-    companion object {
-        const val DEFAULT_OPACITY: Double = 0.55
-        const val MIN_OPACITY: Double = 0.0
-        const val MAX_OPACITY: Double = 1.0
-        const val DEFAULT_PARALLAX: Double = 0.0
-        const val MIN_PARALLAX: Double = 0.0
-        const val MAX_PARALLAX: Double = 0.25
+    public companion object {
+        public const val DEFAULT_OPACITY: Double = 0.55
+        public const val MIN_OPACITY: Double = 0.0
+        public const val MAX_OPACITY: Double = 1.0
+        public const val DEFAULT_PARALLAX: Double = 0.0
+        public const val MIN_PARALLAX: Double = 0.0
+        public const val MAX_PARALLAX: Double = 0.25
     }
 }

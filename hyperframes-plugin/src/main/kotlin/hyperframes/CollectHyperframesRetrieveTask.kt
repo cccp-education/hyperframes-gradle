@@ -16,16 +16,16 @@ import java.io.File
 import java.time.Instant
 
 @DisableCachingByDefault(because = "Filesystem-bound: reads rendered MP4 + HTML and exports N3 contract")
-abstract class CollectHyperframesRetrieveTask : DefaultTask() {
+public abstract class CollectHyperframesRetrieveTask : DefaultTask() {
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @get:Input
     @get:Optional
-    abstract val asciidocName: Property<String>
+    public abstract val asciidocName: Property<String>
 
     @get:Input
-    abstract val pluginVersion: Property<String>
+    public abstract val pluginVersion: Property<String>
 
     /**
      * D-E (S-017) — configured pronunciation domain name echoed into the N3
@@ -33,7 +33,7 @@ abstract class CollectHyperframesRetrieveTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val pronunciationDomain: Property<String>
+    public abstract val pronunciationDomain: Property<String>
 
     /**
      * D-C (S-017) — optional `ffprobe` executable used to measure the MP4 duration.
@@ -41,17 +41,17 @@ abstract class CollectHyperframesRetrieveTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val ffprobeExecutable: Property<String>
+    public abstract val ffprobeExecutable: Property<String>
 
     /**
      * D-F (S-017) — when `true`, missing rendered artifacts fail the task instead
      * of being silently skipped (degraded default `false`).
      */
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val output = outputFile.asFile.get()
         output.parentFile.mkdirs()
 

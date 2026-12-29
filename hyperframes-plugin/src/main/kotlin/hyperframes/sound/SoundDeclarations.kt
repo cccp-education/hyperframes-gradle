@@ -24,7 +24,7 @@ package hyperframes.sound
  *   declaration opens a new cue (US-8, `0` = no overlap, backward compatible).
  *   The overlap is bounded by the composition end and uses linear fade windows.
  */
-data class MusicDeclaration(
+public data class MusicDeclaration(
     val trackId: String = "",
     val mood: String = "",
     val file: String = "",
@@ -59,21 +59,21 @@ data class MusicDeclaration(
      * file). Volume/fades are per-cue and never restart a running track, so
      * re-declaring the ambience on every scene keeps one continuous cue.
      */
-    fun sameMusicAs(other: MusicDeclaration): Boolean =
+    public fun sameMusicAs(other: MusicDeclaration): Boolean =
         trackId == other.trackId &&
             mood.equals(other.mood, ignoreCase = true) &&
             file == other.file
 
-    companion object {
+    public companion object {
         /** Default perceived level of a music cue (quiet bed under narration). */
-        const val DEFAULT_VOLUME: Double = 0.25
+        public const val DEFAULT_VOLUME: Double = 0.25
 
         /**
          * Composition-wide fallback ambience (HF-MUSIC-LIBRARY US-4), or `null`
          * when neither a track id nor a mood is declared. Used by the DSL and by
          * the HTML task so the two cannot drift.
          */
-        fun fallback(
+        public fun fallback(
             trackId: String = "",
             mood: String = "",
             volume: Double = DEFAULT_VOLUME,
@@ -97,7 +97,7 @@ data class MusicDeclaration(
  * @property offsetSeconds delay from the scene start (`>= 0`).
  * @property volume perceived level in `0..1`.
  */
-data class SfxDeclaration(
+public data class SfxDeclaration(
     val file: String,
     val offsetSeconds: Double = 0.0,
     val volume: Double = DEFAULT_VOLUME,
@@ -110,8 +110,8 @@ data class SfxDeclaration(
         require(volume.isFinite() && volume in 0.0..1.0) { "volume must be in 0..1, got $volume" }
     }
 
-    companion object {
+    public companion object {
         /** Default perceived level of a one-shot sound effect. */
-        const val DEFAULT_VOLUME: Double = 0.25
+        public const val DEFAULT_VOLUME: Double = 0.25
     }
 }

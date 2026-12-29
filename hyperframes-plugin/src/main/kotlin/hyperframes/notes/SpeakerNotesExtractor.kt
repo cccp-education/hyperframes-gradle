@@ -22,7 +22,7 @@ import video.kernel.notes.SpeakerNoteBlockParser
  *
  * Pure transform — no I/O, no Gradle, no renderer. Deterministic.
  */
-object SpeakerNotesExtractor {
+public object SpeakerNotesExtractor {
     /**
      * Extracts every speaker note of [source], in document order.
      *
@@ -31,7 +31,7 @@ object SpeakerNotesExtractor {
      * @param noteMarker   marker line that opens a note block.
      * @return the speaker-notes document (empty when nothing is authored).
      */
-    fun extract(
+    public fun extract(
         source: String,
         headingLevel: Int = SpeakerNoteBlockParser.DEFAULT_HEADING_LEVEL,
         noteMarker: String = SpeakerNoteBlockParser.DEFAULT_NOTE_MARKER,
@@ -54,7 +54,7 @@ object SpeakerNotesExtractor {
      * @param document the neutral document read by the selected engine.
      * @param source   the source that produced [document] (note bodies).
      */
-    fun extract(
+    public fun extract(
         document: AsciiDocDocument,
         source: String,
         headingLevel: Int = SpeakerNoteBlockParser.DEFAULT_HEADING_LEVEL,

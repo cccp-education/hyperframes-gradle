@@ -34,49 +34,49 @@ import java.io.File
  * [outputDir] (never fails the build because an optional tool is absent).
  */
 @DisableCachingByDefault(because = "External process-bound: calls FFmpeg for burn-in / audio post")
-abstract class PostProcessHyperframesTask : DefaultTask() {
+public abstract class PostProcessHyperframesTask : DefaultTask() {
     /** Render output directory (contains `<outputName>.mp4` and `index.html`). */
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val renderDir: DirectoryProperty
+    public abstract val renderDir: DirectoryProperty
 
     /** Post-production output directory (receives `<outputName>.mp4`). */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val outputName: Property<String>
+    public abstract val outputName: Property<String>
 
     /** Optional subtitle file (SRT/VTT) to burn into the MP4. */
     @get:Input
     @get:Optional
-    abstract val subtitleFile: Property<String>
+    public abstract val subtitleFile: Property<String>
 
     /** Enable audio post-production (loudness normalization, optional bed). */
     @get:Input
-    abstract val audioPostEnabled: Property<Boolean>
+    public abstract val audioPostEnabled: Property<Boolean>
 
     /** Optional background-music file for the audio bed. */
     @get:Input
     @get:Optional
-    abstract val bgmFile: Property<String>
+    public abstract val bgmFile: Property<String>
 
     @get:Input
-    abstract val bgmLevelDb: Property<Double>
+    public abstract val bgmLevelDb: Property<Double>
 
     @get:Input
-    abstract val loudnessTargetLufs: Property<Double>
+    public abstract val loudnessTargetLufs: Property<Double>
 
     @get:Input
-    abstract val duckingEnabled: Property<Boolean>
+    public abstract val duckingEnabled: Property<Boolean>
 
     /** Optional `ffmpeg` executable (defaults to `ffmpeg` on the `PATH`). */
     @get:Input
     @get:Optional
-    abstract val ffmpegExecutable: Property<String>
+    public abstract val ffmpegExecutable: Property<String>
 
     @TaskAction
-    fun postProcess() {
+    public fun postProcess() {
         val renderDirectory = renderDir.asFile.get()
         val outDir = outputDir.asFile.get().apply { mkdirs() }
         val name = outputName.get()

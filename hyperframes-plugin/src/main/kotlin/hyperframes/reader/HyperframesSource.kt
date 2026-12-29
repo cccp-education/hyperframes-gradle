@@ -25,7 +25,7 @@ import video.kernel.notes.SpeakerNoteBlockParser
  * it carries (`[NOTE.speaker]`, `[.hyperframes-music]`, `[.hyperframes-sfx]`,
  * `[.hyperframes-background]`).
  */
-data class SourceScene(
+public data class SourceScene(
     val title: String,
     val notes: List<SpeakerNote> = emptyList(),
     val music: MusicDeclaration? = null,
@@ -41,7 +41,7 @@ data class SourceScene(
  * so the same source yields the same [scenes] and [notes] — the guarantee that
  * the reader port is effective with either engine.
  */
-data class HyperframesSource(
+public data class HyperframesSource(
     val engineId: String,
     val scenes: List<SourceScene> = emptyList(),
     val notes: SpeakerNotesDocument = SpeakerNotesDocument(),
@@ -54,12 +54,12 @@ data class HyperframesSource(
  *
  * Pure — no I/O, no Gradle, no renderer.
  */
-object HyperframesSourceExtractor {
-    const val MUSIC_ROLE: String = "hyperframes-music"
-    const val SFX_ROLE: String = "hyperframes-sfx"
-    const val BACKGROUND_ROLE: String = "hyperframes-background"
+public object HyperframesSourceExtractor {
+    public const val MUSIC_ROLE: String = "hyperframes-music"
+    public const val SFX_ROLE: String = "hyperframes-sfx"
+    public const val BACKGROUND_ROLE: String = "hyperframes-background"
 
-    fun extract(
+    public fun extract(
         document: AsciiDocDocument,
         source: String,
         engineId: String = AsciiDocReaders.DEFAULT_ENGINE_ID,

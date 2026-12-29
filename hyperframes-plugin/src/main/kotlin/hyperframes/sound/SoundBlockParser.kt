@@ -8,14 +8,14 @@ package hyperframes.sound
  * yields an actionable [Invalid] the caller drops (the same posture as the
  * historical `[.hyperframes-audio]` block).
  */
-sealed interface SoundBlockParseResult<out T> {
+public sealed interface SoundBlockParseResult<out T> {
     /** The block declared a usable cue. */
-    data class Parsed<T>(
+    public data class Parsed<T>(
         val declaration: T,
     ) : SoundBlockParseResult<T>
 
     /** The block declared nothing usable; [reasons] are secret-free and actionable. */
-    data class Invalid(
+    public data class Invalid(
         val reasons: List<String>,
     ) : SoundBlockParseResult<Nothing>
 }
@@ -48,7 +48,7 @@ sealed interface SoundBlockParseResult<out T> {
  * paragraph, so the parser first splits on the known keys: the DSL works the
  * same whether the author used `----` (listing) or `--` (open block).
  */
-object SoundBlockParser {
+public object SoundBlockParser {
     private const val DEFAULT_MUSIC_VOLUME = MusicDeclaration.DEFAULT_VOLUME
     private const val DEFAULT_SFX_VOLUME = SfxDeclaration.DEFAULT_VOLUME
 
@@ -76,7 +76,7 @@ object SoundBlockParser {
         Regex("""\s+(?=(?:${KEYS.joinToString("|")})\s*:)""", RegexOption.IGNORE_CASE)
 
     /** Splits a block text into significant `key: value` lines. */
-    fun lines(text: String): List<String> =
+    public fun lines(text: String): List<String> =
         text
             .lineSequence()
             .flatMap { line -> line.split(KEY_BOUNDARY).asSequence() }
@@ -84,7 +84,7 @@ object SoundBlockParser {
             .filter { it.isNotEmpty() && !it.startsWith("#") }
             .toList()
 
-    fun parseMusic(text: String): SoundBlockParseResult<MusicDeclaration> {
+    public fun parseMusic(text: String): SoundBlockParseResult<MusicDeclaration> {
         var trackId = ""
         var mood = ""
         var file = ""
@@ -170,7 +170,7 @@ object SoundBlockParser {
         return SoundBlockParseResult.Invalid(reasons)
     }
 
-    fun parseSfx(text: String): SoundBlockParseResult<SfxDeclaration> {
+    public fun parseSfx(text: String): SoundBlockParseResult<SfxDeclaration> {
         var file = ""
         var offset = 0.0
         var volume = DEFAULT_SFX_VOLUME

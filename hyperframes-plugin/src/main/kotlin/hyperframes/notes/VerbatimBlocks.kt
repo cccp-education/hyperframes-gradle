@@ -21,10 +21,10 @@ package hyperframes.notes
  *
  * Pure.
  */
-object VerbatimBlocks {
+public object VerbatimBlocks {
     private val DELIMITER = Regex("""^(-{4,}|\.{4,}|\+{4,}|/{4,}|```.*)$""")
 
-    fun mask(source: String): String {
+    public fun mask(source: String): String {
         if (source.isEmpty()) return source
         var open: String? = null
         return source.lines().joinToString("\n") { line ->

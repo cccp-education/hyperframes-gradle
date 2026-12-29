@@ -10,7 +10,7 @@ import kotlin.math.roundToLong
  * configuration (scene start, fps, scene index, total scenes), so the generated
  * HTML is deterministic and seek-safe.
  */
-object ChromeRenderer {
+public object ChromeRenderer {
     /**
      * Renders the chrome of a single scene.
      *
@@ -21,7 +21,7 @@ object ChromeRenderer {
      *
      * @return an empty string when chrome is disabled.
      */
-    fun sceneChrome(
+    public fun sceneChrome(
         config: ChromeConfig,
         sceneStartSeconds: Double,
         fps: Int,
@@ -60,7 +60,7 @@ object ChromeRenderer {
      *
      * @return an empty string when chrome or the progress bar is disabled.
      */
-    fun progressBar(config: ChromeConfig): String {
+    public fun progressBar(config: ChromeConfig): String {
         if (!config.enabled || !config.progressBar) return ""
         return "<div class=\"hf-chrome-progress\" id=\"$PROGRESS_ID\" data-layout-allow-occlusion>" +
             "<span></span></div>"
@@ -72,7 +72,7 @@ object ChromeRenderer {
      *
      * @return an empty string when chrome or the progress bar is disabled.
      */
-    fun rootProgressTween(
+    public fun rootProgressTween(
         config: ChromeConfig,
         totalSeconds: Double,
     ): String {
@@ -87,7 +87,7 @@ object ChromeRenderer {
      *
      * Negative values clamp to zero; frame counts round to the nearest frame.
      */
-    fun formatTimecode(
+    public fun formatTimecode(
         seconds: Double,
         fps: Int,
     ): String {

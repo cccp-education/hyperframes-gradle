@@ -28,7 +28,7 @@ import java.nio.charset.StandardCharsets
  * @property transport   the HTTP seam (a fake in tests — never the network).
  * @property onLog       diagnostic sink (wired to the Gradle logger by the task).
  */
-class YouTubeDataApiPublisher(
+public class YouTubeDataApiPublisher(
     private val credentials: YouTubeCredentials,
     private val transport: HttpTransport = JdkHttpTransport(),
     private val onLog: (String) -> Unit = {},

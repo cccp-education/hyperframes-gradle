@@ -11,19 +11,19 @@ package hyperframes.pronunciation
  * credibility of training content — this dictionary gives the AsciiDoc author
  * the power to fix it without touching the engine.
  */
-class PronunciationDictionary {
+public class PronunciationDictionary {
     private val hints: MutableMap<String, PronunciationHint> = LinkedHashMap()
 
     /**
      * Adds a hint. Deduplicates on (normalized word + language):
      * an existing hint for the same key is replaced by the new one.
      */
-    fun add(hint: PronunciationHint) {
+    public fun add(hint: PronunciationHint) {
         hints[hint.deduplicationKey()] = hint
     }
 
     /** Number of hints currently collected. */
-    fun size(): Int = hints.size
+    public fun size(): Int = hints.size
 
     /**
      * Looks up a hint by word (case-insensitive).
@@ -32,7 +32,7 @@ class PronunciationDictionary {
      *                 otherwise falls back to the language-agnostic hint,
      *                 then to any hint for that word.
      */
-    fun find(
+    public fun find(
         word: String,
         language: String? = null,
     ): PronunciationHint? {
@@ -51,7 +51,7 @@ class PronunciationDictionary {
      * Hints from this receiver override [other] on key conflict (word + language).
      * Neither the receiver nor the argument is mutated.
      */
-    fun merge(other: PronunciationDictionary): PronunciationDictionary {
+    public fun merge(other: PronunciationDictionary): PronunciationDictionary {
         val merged = PronunciationDictionary()
         other.hints.values.forEach { merged.add(it) }
         this.hints.values.forEach { merged.add(it) }
@@ -64,7 +64,7 @@ class PronunciationDictionary {
      * Empty: `<script type="application/json" id="hf-pronunciation">[]</script>`
      * Non-empty: the array holds the JSON object of each hint.
      */
-    fun render(): String =
+    public fun render(): String =
         buildString {
             append("""<script type="application/json" id="hf-pronunciation">""")
             append("[")
@@ -74,5 +74,5 @@ class PronunciationDictionary {
         }
 
     /** Immutable snapshot of the hints (for N3 traceability / metadata.json). */
-    fun snapshot(): List<PronunciationHint> = hints.values.toList()
+    public fun snapshot(): List<PronunciationHint> = hints.values.toList()
 }

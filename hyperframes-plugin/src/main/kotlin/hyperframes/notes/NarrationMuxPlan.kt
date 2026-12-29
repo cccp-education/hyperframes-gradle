@@ -7,7 +7,7 @@ package hyperframes.notes
  * @property startSeconds scene start on the composition timeline (from the
  *   `data-narration-start` anchor emitted per scene).
  */
-data class NarrationTake(
+public data class NarrationTake(
     val file: String,
     val startSeconds: Double,
 )
@@ -18,10 +18,10 @@ data class NarrationTake(
  * An empty plan means the composition authors no speaker note (historical
  * document): the mux step must carry the rendered MP4 through untouched.
  */
-data class NarrationMuxPlan(
+public data class NarrationMuxPlan(
     val takes: List<NarrationTake> = emptyList(),
 ) {
-    fun isEmpty(): Boolean = takes.isEmpty()
+    public fun isEmpty(): Boolean = takes.isEmpty()
 
     val size: Int
         get() = takes.size
@@ -39,7 +39,7 @@ data class NarrationMuxPlan(
  *
  * Pure transform — no I/O, no FFmpeg.
  */
-object NarrationMuxPlanner {
+public object NarrationMuxPlanner {
     private val markerRegex =
         Regex("""<div[^>]*class="[^"]*hyperframes-narration[^"]*"[^>]*>""")
     private val startRegex = Regex("""data-narration-start="([0-9]+(?:\.[0-9]+)?)"""")
@@ -49,7 +49,7 @@ object NarrationMuxPlanner {
      * @param takeFiles the take files, in scene order.
      * @return the aligned plan (empty when nothing can be muxed).
      */
-    fun plan(
+    public fun plan(
         html: String,
         takeFiles: List<String>,
     ): NarrationMuxPlan {
@@ -80,7 +80,7 @@ object NarrationMuxPlanner {
  * last scene (`-shortest` on a padded track = the video duration). The video
  * stream is **copied** (no re-encode).
  */
-object NarrationMuxCommand {
+public object NarrationMuxCommand {
     /**
      * @param video the rendered MP4.
      * @param output the muxed MP4.
@@ -88,7 +88,7 @@ object NarrationMuxCommand {
      * @param ffmpegPath the `ffmpeg` executable.
      * @return the argv, ready for the process runner.
      */
-    fun buildArgv(
+    public fun buildArgv(
         video: String,
         output: String,
         plan: NarrationMuxPlan,
@@ -117,7 +117,7 @@ object NarrationMuxCommand {
     }
 
     /** `[1:a]adelay=…,apad[aout]` / `…amix=…,apad[aout]`. */
-    fun filterGraph(plan: NarrationMuxPlan): String {
+    public fun filterGraph(plan: NarrationMuxPlan): String {
         require(!plan.isEmpty()) { "NarrationMuxCommand requires at least one take" }
 
         fun delay(index: Int): String {

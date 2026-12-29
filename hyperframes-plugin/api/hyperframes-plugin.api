@@ -1,0 +1,1485 @@
+public abstract class hyperframes/CollectHyperframesRetrieveTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun execute ()V
+	public abstract fun getAsciidocName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFfprobeExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getPluginVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPronunciationDomain ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class hyperframes/GenerateHyperframesHtmlTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getAsciidocEngine ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeCornerMarks ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeLabel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeProgressBar ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeTimecode ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDisplayFont ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEntrancesEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFps ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHeight ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getMonoFont ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMusicLibraryFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getMusicMood ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMusicTrack ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMusicVolume ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPronunciationDomain ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWidth ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class hyperframes/GenerateHyperframesNarrationTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getEdgeTtsExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEdgeTtsRate ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEdgeTtsVoice ()Lorg/gradle/api/provider/Property;
+	public abstract fun getElevenLabsApiKey ()Lorg/gradle/api/provider/Property;
+	public abstract fun getElevenLabsModel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getElevenLabsOutputFormat ()Lorg/gradle/api/provider/Property;
+	public abstract fun getElevenLabsVoiceId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFfmpegExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioApiKey ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioModel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioTemperature ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioTopP ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioVoiceId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHtmlDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getNarrationForce ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenAiApiKey ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenAiModel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenAiVoice ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getPiperExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTtsExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTtsLanguage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTtsProvider ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTtsVoice ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVoiceQualityEnabled ()Lorg/gradle/api/provider/Property;
+	public final fun synthesizeNarration ()V
+}
+
+public abstract class hyperframes/HyperframesExtension {
+	public fun <init> ()V
+	public abstract fun getAsciidocEngine ()Lorg/gradle/api/provider/Property;
+	public abstract fun getAudioPostEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBgmFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBgmLevelDb ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeCornerMarks ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeLabel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeProgressBar ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChromeTimecode ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCliScript ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDisplayFont ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDuckingEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEdgeTtsExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEdgeTtsRate ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEdgeTtsVoice ()Lorg/gradle/api/provider/Property;
+	public abstract fun getElevenLabsApiKey ()Lorg/gradle/api/provider/Property;
+	public abstract fun getElevenLabsModel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getElevenLabsOutputFormat ()Lorg/gradle/api/provider/Property;
+	public abstract fun getElevenLabsVoiceId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEntrancesEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFfmpegExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFfprobeExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioApiKey ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioModel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioTemperature ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioTopP ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFishAudioVoiceId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFps ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHeight ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getLoudnessTargetLufs ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMonoFont ()Lorg/gradle/api/provider/Property;
+	public final fun getMusic ()Lhyperframes/MusicExtension;
+	public abstract fun getNarrationEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getNarrationForce ()Lorg/gradle/api/provider/Property;
+	public abstract fun getNodeExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenAiApiKey ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenAiModel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenAiVoice ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPiperExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPronunciationDomain ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishAt ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishCategoryId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishChapters ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getPublishCredentialsFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishDescription ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishDescriptionHeader ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishHashtags ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getPublishLanguageCode ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishLinks ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getPublishMadeForKids ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishNextVideo ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishPlatform ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishPreviousVideo ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishTags ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getPublishThumbnailFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishTitle ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishVisibility ()Lorg/gradle/api/provider/Property;
+	public abstract fun getRenderTimeoutMs ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSubtitleFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTtsExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTtsLanguage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTtsProvider ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTtsVoice ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVoiceQualityEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWidth ()Lorg/gradle/api/provider/Property;
+	public final fun music (Lorg/gradle/api/Action;)Lhyperframes/MusicExtension;
+}
+
+public final class hyperframes/HyperframesHtmlProcessor {
+	public fun <init> (IIILjava/lang/String;)V
+	public fun <init> (IIILjava/lang/String;Lhyperframes/pronunciation/PronunciationDictionary;)V
+	public final fun enhance (Ljava/lang/String;)Ljava/lang/String;
+	public final fun withChrome (Lhyperframes/chrome/ChromeConfig;)Lhyperframes/HyperframesHtmlProcessor;
+	public final fun withDefaultMusic (Lhyperframes/sound/MusicDeclaration;)Lhyperframes/HyperframesHtmlProcessor;
+	public final fun withDomainDictionary (Lhyperframes/pronunciation/PronunciationDictionary;)Lhyperframes/HyperframesHtmlProcessor;
+	public final fun withEntrances (Lhyperframes/entrance/EntranceConfig;)Lhyperframes/HyperframesHtmlProcessor;
+	public final fun withMusicLibrary (Lvideo/kernel/music/MusicLibrary;)Lhyperframes/HyperframesHtmlProcessor;
+	public final fun withSource (Lhyperframes/reader/HyperframesSource;)Lhyperframes/HyperframesHtmlProcessor;
+	public final fun withSpeakerNotes (Lhyperframes/notes/SpeakerNotesDocument;)Lhyperframes/HyperframesHtmlProcessor;
+	public final fun withTypography (Lhyperframes/chrome/TypographyConfig;)Lhyperframes/HyperframesHtmlProcessor;
+}
+
+public final class hyperframes/HyperframesPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public final class hyperframes/HyperframesVersion {
+	public static final field INSTANCE Lhyperframes/HyperframesVersion;
+	public final fun getValue ()Ljava/lang/String;
+}
+
+public final class hyperframes/Metadata {
+	public static final field Companion Lhyperframes/Metadata$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lhyperframes/Metadata;
+	public static synthetic fun copy$default (Lhyperframes/Metadata;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lhyperframes/Metadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDependencies ()Ljava/util/List;
+	public final fun getGeneratedAt ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getSessions ()I
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/Metadata$Companion {
+	public final fun forHyperframes (Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)Lhyperframes/Metadata;
+	public static synthetic fun forHyperframes$default (Lhyperframes/Metadata$Companion;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;ILjava/lang/Object;)Lhyperframes/Metadata;
+	public final fun writeTo (Ljava/io/File;Lhyperframes/Metadata;)Ljava/io/File;
+}
+
+public abstract class hyperframes/MusicExtension {
+	public fun <init> ()V
+	public abstract fun getAudioDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getLibraryFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getMood ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTrack ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVolume ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class hyperframes/MuxHyperframesNarrationTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun getCommandRunner ()Lhyperframes/post/CommandRunner;
+	public abstract fun getFfmpegExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHtmlDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getNarrationFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getRenderDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTimeoutMillis ()Lorg/gradle/api/provider/Property;
+	public final fun muxNarration ()V
+	public final fun setCommandRunner (Lhyperframes/post/CommandRunner;)V
+}
+
+public abstract class hyperframes/PostProcessHyperframesTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getAudioPostEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBgmFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBgmLevelDb ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDuckingEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFfmpegExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLoudnessTargetLufs ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getRenderDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getSubtitleFile ()Lorg/gradle/api/provider/Property;
+	public final fun postProcess ()V
+}
+
+public final class hyperframes/ReferencedAssets {
+	public static final field INSTANCE Lhyperframes/ReferencedAssets;
+	public final fun copy (Ljava/lang/String;Ljava/io/File;Ljava/io/File;)Ljava/util/List;
+	public final fun extract (Ljava/lang/String;)Ljava/util/List;
+}
+
+public abstract class hyperframes/RenderHyperframesTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getCliScript ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFfprobeExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHeight ()Lorg/gradle/api/provider/Property;
+	public abstract fun getNodeExecutable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getRenderTimeoutMs ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWidth ()Lorg/gradle/api/provider/Property;
+	public final fun render ()V
+}
+
+public abstract class hyperframes/ResolveHyperframesBgmTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getAssetsDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getAudioDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getCompositionHtml ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getMusicLibraryFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+	public final fun resolve ()V
+}
+
+public final class hyperframes/chrome/ChromeConfig {
+	public fun <init> ()V
+	public fun <init> (ZZZZLjava/lang/String;)V
+	public synthetic fun <init> (ZZZZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (ZZZZLjava/lang/String;)Lhyperframes/chrome/ChromeConfig;
+	public static synthetic fun copy$default (Lhyperframes/chrome/ChromeConfig;ZZZZLjava/lang/String;ILjava/lang/Object;)Lhyperframes/chrome/ChromeConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCornerMarks ()Z
+	public final fun getEnabled ()Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getProgressBar ()Z
+	public final fun getTimecode ()Z
+	public fun hashCode ()I
+	public final fun isRenderable ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/chrome/ChromeRenderer {
+	public static final field INSTANCE Lhyperframes/chrome/ChromeRenderer;
+	public final fun formatTimecode (DI)Ljava/lang/String;
+	public final fun progressBar (Lhyperframes/chrome/ChromeConfig;)Ljava/lang/String;
+	public final fun rootProgressTween (Lhyperframes/chrome/ChromeConfig;D)Ljava/lang/String;
+	public final fun sceneChrome (Lhyperframes/chrome/ChromeConfig;DIII)Ljava/lang/String;
+}
+
+public final class hyperframes/chrome/TypographyConfig {
+	public static final field Companion Lhyperframes/chrome/TypographyConfig$Companion;
+	public static final field DEFAULT_DISPLAY_FONT Ljava/lang/String;
+	public static final field DEFAULT_MONO_FONT Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lhyperframes/chrome/TypographyConfig;
+	public static synthetic fun copy$default (Lhyperframes/chrome/TypographyConfig;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/chrome/TypographyConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun fontFaceCss ()Ljava/lang/String;
+	public final fun getDisplayFont ()Ljava/lang/String;
+	public final fun getMonoFont ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/chrome/TypographyConfig$Companion {
+}
+
+public final class hyperframes/contract/FfprobeDurationProbe : video/kernel/VideoDurationProbe {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lhyperframes/contract/ProbeRunner;J)V
+	public synthetic fun <init> (Ljava/lang/String;Lhyperframes/contract/ProbeRunner;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun probeSeconds (Ljava/io/File;)D
+}
+
+public final class hyperframes/contract/HyperframesAsciidocSource {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;Ljava/util/List;I)Lhyperframes/contract/HyperframesAsciidocSource;
+	public static synthetic fun copy$default (Lhyperframes/contract/HyperframesAsciidocSource;Ljava/lang/String;Ljava/util/List;IILjava/lang/Object;)Lhyperframes/contract/HyperframesAsciidocSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAsciidoc ()Ljava/lang/String;
+	public final fun getCompositions ()Ljava/util/List;
+	public final fun getTracks ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/contract/HyperframesContextExtractor {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun extract (Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;JD)Lhyperframes/contract/HyperframesParseContext;
+	public static synthetic fun extract$default (Lhyperframes/contract/HyperframesContextExtractor;Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;JDILjava/lang/Object;)Lhyperframes/contract/HyperframesParseContext;
+}
+
+public final class hyperframes/contract/HyperframesParseContext {
+	public static final field Companion Lhyperframes/contract/HyperframesParseContext$Companion;
+	public static final field ENGINE Ljava/lang/String;
+	public static final field PLUGIN_ID Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lhyperframes/contract/HyperframesVideoOutput;Lhyperframes/contract/HyperframesAsciidocSource;Ljava/util/List;Lhyperframes/contract/HyperframesPronunciationContext;Ljava/util/List;Ljava/lang/String;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lhyperframes/contract/HyperframesVideoOutput;Lhyperframes/contract/HyperframesAsciidocSource;Ljava/util/List;Lhyperframes/contract/HyperframesPronunciationContext;Ljava/util/List;Ljava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lhyperframes/contract/HyperframesVideoOutput;
+	public final fun component5 ()Lhyperframes/contract/HyperframesAsciidocSource;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Lhyperframes/contract/HyperframesPronunciationContext;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lhyperframes/contract/HyperframesVideoOutput;Lhyperframes/contract/HyperframesAsciidocSource;Ljava/util/List;Lhyperframes/contract/HyperframesPronunciationContext;Ljava/util/List;Ljava/lang/String;J)Lhyperframes/contract/HyperframesParseContext;
+	public static synthetic fun copy$default (Lhyperframes/contract/HyperframesParseContext;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lhyperframes/contract/HyperframesVideoOutput;Lhyperframes/contract/HyperframesAsciidocSource;Ljava/util/List;Lhyperframes/contract/HyperframesPronunciationContext;Ljava/util/List;Ljava/lang/String;JILjava/lang/Object;)Lhyperframes/contract/HyperframesParseContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEngine ()Ljava/lang/String;
+	public final fun getOutput ()Lhyperframes/contract/HyperframesVideoOutput;
+	public final fun getPlugin ()Ljava/lang/String;
+	public final fun getPronunciation ()Lhyperframes/contract/HyperframesPronunciationContext;
+	public final fun getRenderDurationMs ()J
+	public final fun getRenderedAt ()Ljava/lang/String;
+	public final fun getSegments ()Ljava/util/List;
+	public final fun getSource ()Lhyperframes/contract/HyperframesAsciidocSource;
+	public final fun getSpeakerNotes ()Ljava/util/List;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/contract/HyperframesParseContext$Companion {
+}
+
+public final class hyperframes/contract/HyperframesPronunciationContext {
+	public fun <init> (Ljava/lang/String;ILjava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;ILjava/util/List;)Lhyperframes/contract/HyperframesPronunciationContext;
+	public static synthetic fun copy$default (Lhyperframes/contract/HyperframesPronunciationContext;Ljava/lang/String;ILjava/util/List;ILjava/lang/Object;)Lhyperframes/contract/HyperframesPronunciationContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDomain ()Ljava/lang/String;
+	public final fun getHints ()Ljava/util/List;
+	public final fun getHintsCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/contract/HyperframesPronunciationEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lhyperframes/contract/HyperframesPronunciationEntry;
+	public static synthetic fun copy$default (Lhyperframes/contract/HyperframesPronunciationEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/contract/HyperframesPronunciationEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getPhonetic ()Ljava/lang/String;
+	public final fun getWord ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/contract/HyperframesSegment {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lhyperframes/contract/HyperframesSegment;
+	public static synthetic fun copy$default (Lhyperframes/contract/HyperframesSegment;ILjava/lang/String;ILjava/lang/Object;)Lhyperframes/contract/HyperframesSegment;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/contract/HyperframesSpeakerNoteContext {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lhyperframes/contract/HyperframesSpeakerNoteContext;
+	public static synthetic fun copy$default (Lhyperframes/contract/HyperframesSpeakerNoteContext;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/contract/HyperframesSpeakerNoteContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSceneId ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/contract/HyperframesVideoOutput {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;JDIIILjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;JDIIILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun component4 ()D
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;JDIIILjava/lang/String;)Lhyperframes/contract/HyperframesVideoOutput;
+	public static synthetic fun copy$default (Lhyperframes/contract/HyperframesVideoOutput;Ljava/lang/String;Ljava/lang/String;JDIIILjava/lang/String;ILjava/lang/Object;)Lhyperframes/contract/HyperframesVideoOutput;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCodec ()Ljava/lang/String;
+	public final fun getDurationSeconds ()D
+	public final fun getFps ()I
+	public final fun getHeight ()I
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSizeBytes ()J
+	public final fun getVideo ()Ljava/lang/String;
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class hyperframes/contract/ProbeRunner {
+	public abstract fun run (Ljava/util/List;J)Ljava/lang/String;
+}
+
+public final class hyperframes/contract/ProcessBuilderProbeRunner : hyperframes/contract/ProbeRunner {
+	public fun <init> ()V
+	public fun run (Ljava/util/List;J)Ljava/lang/String;
+}
+
+public final class hyperframes/entrance/EntranceConfig {
+	public fun <init> ()V
+	public fun <init> (ZDDDD)V
+	public synthetic fun <init> (ZDDDDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun copy (ZDDDD)Lhyperframes/entrance/EntranceConfig;
+	public static synthetic fun copy$default (Lhyperframes/entrance/EntranceConfig;ZDDDDILjava/lang/Object;)Lhyperframes/entrance/EntranceConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDurationSeconds ()D
+	public final fun getEnabled ()Z
+	public final fun getOffsetSeconds ()D
+	public final fun getStaggerSeconds ()D
+	public final fun getYOffset ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/entrance/SceneEntrancePlanner {
+	public static final field INSTANCE Lhyperframes/entrance/SceneEntrancePlanner;
+	public final fun getATOM_SELECTORS ()Ljava/util/List;
+	public final fun selector (Ljava/lang/String;)Ljava/lang/String;
+	public final fun setupScript (Ljava/lang/String;Lhyperframes/entrance/EntranceConfig;)Ljava/lang/String;
+	public final fun tweenScript (Ljava/lang/String;Lhyperframes/entrance/EntranceConfig;)Ljava/lang/String;
+}
+
+public class hyperframes/kernel/HyperFramesEngine : video/kernel/VideoEngine {
+	public fun <init> (Lhyperframes/kernel/HyperFramesEngineConfig;Lhyperframes/kernel/HyperFramesRenderRunner;)V
+	public synthetic fun <init> (Lhyperframes/kernel/HyperFramesEngineConfig;Lhyperframes/kernel/HyperFramesRenderRunner;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public fun isAvailable ()Z
+	public fun name ()Ljava/lang/String;
+	public fun render (Lvideo/kernel/VideoRenderRequest;)Lvideo/kernel/VideoRenderResult;
+	public final fun renderDetailed (Lvideo/kernel/VideoRenderRequest;)Lhyperframes/kernel/HyperFramesRenderOutcome;
+}
+
+public final class hyperframes/kernel/HyperFramesEngineConfig {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;JIILjava/lang/String;Lvideo/kernel/VideoDurationProbe;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;JIILjava/lang/String;Lvideo/kernel/VideoDurationProbe;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lvideo/kernel/VideoDurationProbe;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;JIILjava/lang/String;Lvideo/kernel/VideoDurationProbe;)Lhyperframes/kernel/HyperFramesEngineConfig;
+	public static synthetic fun copy$default (Lhyperframes/kernel/HyperFramesEngineConfig;Ljava/lang/String;Ljava/lang/String;JIILjava/lang/String;Lvideo/kernel/VideoDurationProbe;ILjava/lang/Object;)Lhyperframes/kernel/HyperFramesEngineConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCliScript ()Ljava/lang/String;
+	public final fun getCodec ()Ljava/lang/String;
+	public final fun getDurationProbe ()Lvideo/kernel/VideoDurationProbe;
+	public final fun getHeight ()I
+	public final fun getNodeExecutable ()Ljava/lang/String;
+	public final fun getTimeoutMillis ()J
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/kernel/HyperFramesProcessResult {
+	public fun <init> (ILjava/lang/String;Z)V
+	public synthetic fun <init> (ILjava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (ILjava/lang/String;Z)Lhyperframes/kernel/HyperFramesProcessResult;
+	public static synthetic fun copy$default (Lhyperframes/kernel/HyperFramesProcessResult;ILjava/lang/String;ZILjava/lang/Object;)Lhyperframes/kernel/HyperFramesProcessResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExitCode ()I
+	public final fun getOutput ()Ljava/lang/String;
+	public final fun getTimedOut ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/kernel/HyperFramesRenderOutcome {
+	public fun <init> (Lvideo/kernel/VideoRenderResult;Lhyperframes/kernel/HyperFramesProcessResult;)V
+	public final fun component1 ()Lvideo/kernel/VideoRenderResult;
+	public final fun component2 ()Lhyperframes/kernel/HyperFramesProcessResult;
+	public final fun copy (Lvideo/kernel/VideoRenderResult;Lhyperframes/kernel/HyperFramesProcessResult;)Lhyperframes/kernel/HyperFramesRenderOutcome;
+	public static synthetic fun copy$default (Lhyperframes/kernel/HyperFramesRenderOutcome;Lvideo/kernel/VideoRenderResult;Lhyperframes/kernel/HyperFramesProcessResult;ILjava/lang/Object;)Lhyperframes/kernel/HyperFramesRenderOutcome;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProcess ()Lhyperframes/kernel/HyperFramesProcessResult;
+	public final fun getResult ()Lvideo/kernel/VideoRenderResult;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class hyperframes/kernel/HyperFramesRenderRunner {
+	public abstract fun run (Ljava/util/List;Ljava/io/File;J)Lhyperframes/kernel/HyperFramesProcessResult;
+}
+
+public final class hyperframes/kernel/ProcessBuilderHyperFramesRunner : hyperframes/kernel/HyperFramesRenderRunner {
+	public fun <init> ()V
+	public fun run (Ljava/util/List;Ljava/io/File;J)Lhyperframes/kernel/HyperFramesProcessResult;
+}
+
+public final class hyperframes/media/BackgroundImage {
+	public static final field Companion Lhyperframes/media/BackgroundImage$Companion;
+	public static final field DEFAULT_OPACITY D
+	public static final field DEFAULT_PARALLAX D
+	public static final field MAX_OPACITY D
+	public static final field MAX_PARALLAX D
+	public static final field MIN_OPACITY D
+	public static final field MIN_PARALLAX D
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;DZZZDLjava/lang/String;Ljava/lang/String;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;DZZZDLjava/lang/String;Ljava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component2 ()D
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()D
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Z
+	public final fun copy (Ljava/lang/String;DZZZDLjava/lang/String;Ljava/lang/String;ZZ)Lhyperframes/media/BackgroundImage;
+	public static synthetic fun copy$default (Lhyperframes/media/BackgroundImage;Ljava/lang/String;DZZZDLjava/lang/String;Ljava/lang/String;ZZILjava/lang/Object;)Lhyperframes/media/BackgroundImage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFile ()Ljava/lang/String;
+	public final fun getGrain ()Z
+	public final fun getGrid ()Z
+	public final fun getLoop ()Z
+	public final fun getMuted ()Z
+	public final fun getOpacity ()D
+	public final fun getParallax ()D
+	public final fun getPoster ()Ljava/lang/String;
+	public final fun getScrim ()Z
+	public final fun getVideo ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isVideo ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/media/BackgroundImage$Companion {
+}
+
+public final class hyperframes/media/BackgroundImageHtml {
+	public static final field INSTANCE Lhyperframes/media/BackgroundImageHtml;
+	public final fun render (Lhyperframes/media/BackgroundImage;)Ljava/lang/String;
+}
+
+public final class hyperframes/media/BackgroundImageParser {
+	public static final field INSTANCE Lhyperframes/media/BackgroundImageParser;
+	public final fun parse (Ljava/lang/String;)Lhyperframes/media/BackgroundImage;
+}
+
+public final class hyperframes/notes/NarrationMuxCommand {
+	public static final field INSTANCE Lhyperframes/notes/NarrationMuxCommand;
+	public final fun buildArgv (Ljava/lang/String;Ljava/lang/String;Lhyperframes/notes/NarrationMuxPlan;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun buildArgv$default (Lhyperframes/notes/NarrationMuxCommand;Ljava/lang/String;Ljava/lang/String;Lhyperframes/notes/NarrationMuxPlan;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun filterGraph (Lhyperframes/notes/NarrationMuxPlan;)Ljava/lang/String;
+}
+
+public final class hyperframes/notes/NarrationMuxPlan {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lhyperframes/notes/NarrationMuxPlan;
+	public static synthetic fun copy$default (Lhyperframes/notes/NarrationMuxPlan;Ljava/util/List;ILjava/lang/Object;)Lhyperframes/notes/NarrationMuxPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSize ()I
+	public final fun getTakes ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/notes/NarrationMuxPlanner {
+	public static final field INSTANCE Lhyperframes/notes/NarrationMuxPlanner;
+	public final fun plan (Ljava/lang/String;Ljava/util/List;)Lhyperframes/notes/NarrationMuxPlan;
+}
+
+public final class hyperframes/notes/NarrationTake {
+	public fun <init> (Ljava/lang/String;D)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun copy (Ljava/lang/String;D)Lhyperframes/notes/NarrationTake;
+	public static synthetic fun copy$default (Lhyperframes/notes/NarrationTake;Ljava/lang/String;DILjava/lang/Object;)Lhyperframes/notes/NarrationTake;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFile ()Ljava/lang/String;
+	public final fun getStartSeconds ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/notes/SpeakerNote {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;)Lhyperframes/notes/SpeakerNote;
+	public static synthetic fun copy$default (Lhyperframes/notes/SpeakerNote;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/notes/SpeakerNote;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSceneIndex ()I
+	public final fun getText ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/notes/SpeakerNotesDocument {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lhyperframes/notes/SpeakerNotesDocument;
+	public static synthetic fun copy$default (Lhyperframes/notes/SpeakerNotesDocument;Ljava/util/List;ILjava/lang/Object;)Lhyperframes/notes/SpeakerNotesDocument;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun forScene (I)Lhyperframes/notes/SpeakerNote;
+	public final fun getNotes ()Ljava/util/List;
+	public final fun getSize ()I
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/notes/SpeakerNotesExtractor {
+	public static final field INSTANCE Lhyperframes/notes/SpeakerNotesExtractor;
+	public final fun extract (Lasciidoc/kernel/AsciiDocDocument;Ljava/lang/String;ILjava/lang/String;)Lhyperframes/notes/SpeakerNotesDocument;
+	public final fun extract (Ljava/lang/String;ILjava/lang/String;)Lhyperframes/notes/SpeakerNotesDocument;
+	public static synthetic fun extract$default (Lhyperframes/notes/SpeakerNotesExtractor;Lasciidoc/kernel/AsciiDocDocument;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Lhyperframes/notes/SpeakerNotesDocument;
+	public static synthetic fun extract$default (Lhyperframes/notes/SpeakerNotesExtractor;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Lhyperframes/notes/SpeakerNotesDocument;
+}
+
+public final class hyperframes/notes/VerbatimBlocks {
+	public static final field INSTANCE Lhyperframes/notes/VerbatimBlocks;
+	public final fun mask (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class hyperframes/post/AudioEnvelopeProbe {
+	public static final field Companion Lhyperframes/post/AudioEnvelopeProbe$Companion;
+	public static final field FRAME_MILLIS I
+	public static final field SAMPLE_RATE I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lhyperframes/post/CommandRunner;J)V
+	public synthetic fun <init> (Ljava/lang/String;Lhyperframes/post/CommandRunner;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun probe (Ljava/io/File;)[D
+}
+
+public final class hyperframes/post/AudioEnvelopeProbe$Companion {
+}
+
+public final class hyperframes/post/CommandResult {
+	public fun <init> (ILjava/lang/String;Z)V
+	public synthetic fun <init> (ILjava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (ILjava/lang/String;Z)Lhyperframes/post/CommandResult;
+	public static synthetic fun copy$default (Lhyperframes/post/CommandResult;ILjava/lang/String;ZILjava/lang/Object;)Lhyperframes/post/CommandResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExitCode ()I
+	public final fun getOutput ()Ljava/lang/String;
+	public final fun getTimedOut ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class hyperframes/post/CommandRunner {
+	public abstract fun run (Ljava/util/List;Ljava/io/File;J)Lhyperframes/post/CommandResult;
+	public fun runWithStdin (Ljava/util/List;Ljava/io/File;JLjava/lang/String;)Lhyperframes/post/CommandResult;
+}
+
+public final class hyperframes/post/CommandRunner$DefaultImpls {
+	public static fun runWithStdin (Lhyperframes/post/CommandRunner;Ljava/util/List;Ljava/io/File;JLjava/lang/String;)Lhyperframes/post/CommandResult;
+}
+
+public final class hyperframes/post/EdgeTextToSpeech : video/kernel/TextToSpeech {
+	public static final field Companion Lhyperframes/post/EdgeTextToSpeech$Companion;
+	public static final field DEFAULT_VOICE Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lhyperframes/post/CommandRunner;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lhyperframes/post/CommandRunner;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun name ()Ljava/lang/String;
+	public fun synthesize (Ljava/lang/String;Ljava/io/File;)Z
+}
+
+public final class hyperframes/post/EdgeTextToSpeech$Companion {
+	public final fun defaultVoiceFor (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class hyperframes/post/ElevenLabsTextToSpeech : video/kernel/TextToSpeech {
+	public static final field Companion Lhyperframes/post/ElevenLabsTextToSpeech$Companion;
+	public static final field DEFAULT_OUTPUT_FORMAT Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lvideo/kernel/voice/TtsHttpTransport;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lvideo/kernel/voice/TtsHttpTransport;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun isAvailable ()Z
+	public final fun name ()Ljava/lang/String;
+	public fun synthesize (Ljava/lang/String;Ljava/io/File;)Z
+}
+
+public final class hyperframes/post/ElevenLabsTextToSpeech$Companion {
+}
+
+public final class hyperframes/post/EspeakTextToSpeech : video/kernel/TextToSpeech {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lhyperframes/post/CommandRunner;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lhyperframes/post/CommandRunner;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun synthesize (Ljava/lang/String;Ljava/io/File;)Z
+}
+
+public final class hyperframes/post/FfmpegAudioPostProduction : video/kernel/AudioPostProduction {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lhyperframes/post/CommandRunner;J)V
+	public synthetic fun <init> (Ljava/lang/String;Lhyperframes/post/CommandRunner;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun process (Ljava/io/File;Ljava/io/File;Lvideo/kernel/AudioPostSettings;)Z
+}
+
+public final class hyperframes/post/FfmpegSubtitleBurnIn : video/kernel/SubtitleBurnIn {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lhyperframes/post/CommandRunner;J)V
+	public synthetic fun <init> (Ljava/lang/String;Lhyperframes/post/CommandRunner;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun burnIn (Ljava/io/File;Ljava/io/File;Ljava/io/File;)Z
+}
+
+public final class hyperframes/post/FishAudioTextToSpeech : video/kernel/TextToSpeech {
+	public static final field Companion Lhyperframes/post/FishAudioTextToSpeech$Companion;
+	public static final field DEFAULT_MODEL Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lvideo/kernel/voice/TtsHttpTransport;IJLkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/String;Lvideo/kernel/voice/TtsHttpTransport;IJLkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun isAvailable ()Z
+	public final fun name ()Ljava/lang/String;
+	public fun synthesize (Ljava/lang/String;Ljava/io/File;)Z
+}
+
+public final class hyperframes/post/FishAudioTextToSpeech$Companion {
+}
+
+public final class hyperframes/post/HyperframesAudioPostCommand {
+	public static final field INSTANCE Lhyperframes/post/HyperframesAudioPostCommand;
+	public final fun buildArgv (Ljava/io/File;Ljava/io/File;Ljava/io/File;Lvideo/kernel/AudioPostSettings;Ljava/lang/String;)Ljava/util/List;
+	public final fun buildFilterGraph (Lvideo/kernel/AudioPostSettings;Z)Ljava/lang/String;
+}
+
+public final class hyperframes/post/HyperframesSubtitleCommand {
+	public static final field INSTANCE Lhyperframes/post/HyperframesSubtitleCommand;
+	public final fun buildArgv (Ljava/io/File;Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class hyperframes/post/HyperframesTtsCommand {
+	public static final field INSTANCE Lhyperframes/post/HyperframesTtsCommand;
+	public final fun buildArgv (Ljava/lang/String;Ljava/lang/String;Ljava/io/File;Ljava/lang/String;)Ljava/util/List;
+	public final fun buildPiperArgv (Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/util/List;
+}
+
+public final class hyperframes/post/JdkTtsHttpTransport : video/kernel/voice/TtsHttpTransport {
+	public fun <init> ()V
+	public fun <init> (Ljava/time/Duration;)V
+	public synthetic fun <init> (Ljava/time/Duration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun post (Ljava/lang/String;Ljava/util/Map;[B)Lvideo/kernel/voice/TtsHttpResponse;
+}
+
+public final class hyperframes/post/NarrationSilenceCheck {
+	public static final field INSTANCE Lhyperframes/post/NarrationSilenceCheck;
+	public final fun isSilent (Ljava/io/File;Lkotlin/jvm/functions/Function1;)Z
+	public final fun silentFiles (Ljava/util/List;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+}
+
+public final class hyperframes/post/NarrationTakeCache {
+	public static final field INSTANCE Lhyperframes/post/NarrationTakeCache;
+	public final fun invalidate (Ljava/io/File;)V
+	public final fun isFresh (Ljava/io/File;Ljava/lang/String;)Z
+	public final fun isHandMade (Ljava/io/File;)Z
+	public final fun keyFor (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun record (Ljava/io/File;Ljava/lang/String;)Z
+	public final fun sidecarOf (Ljava/io/File;)Ljava/io/File;
+	public final fun synthesizeAll (Ljava/util/List;Ljava/io/File;Ljava/lang/String;Lvideo/kernel/TextToSpeech;Z)Lkotlin/Pair;
+	public static synthetic fun synthesizeAll$default (Lhyperframes/post/NarrationTakeCache;Ljava/util/List;Ljava/io/File;Ljava/lang/String;Lvideo/kernel/TextToSpeech;ZILjava/lang/Object;)Lkotlin/Pair;
+}
+
+public final class hyperframes/post/NarrationTrackExtractor {
+	public static final field INSTANCE Lhyperframes/post/NarrationTrackExtractor;
+	public final fun extract (Ljava/lang/String;)Ljava/util/List;
+	public final fun extractNarration (Ljava/lang/String;)Ljava/util/List;
+	public final fun extractSpeakerNotes (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class hyperframes/post/OpenAiTextToSpeech : video/kernel/TextToSpeech {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lvideo/kernel/voice/TtsHttpTransport;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lvideo/kernel/voice/TtsHttpTransport;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun isAvailable ()Z
+	public final fun name ()Ljava/lang/String;
+	public fun synthesize (Ljava/lang/String;Ljava/io/File;)Z
+}
+
+public final class hyperframes/post/PiperTextToSpeech : video/kernel/TextToSpeech {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lhyperframes/post/CommandRunner;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lhyperframes/post/CommandRunner;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun synthesize (Ljava/lang/String;Ljava/io/File;)Z
+}
+
+public final class hyperframes/post/ProcessBuilderCommandRunner : hyperframes/post/CommandRunner {
+	public fun <init> ()V
+	public fun run (Ljava/util/List;Ljava/io/File;J)Lhyperframes/post/CommandResult;
+	public fun runWithStdin (Ljava/util/List;Ljava/io/File;JLjava/lang/String;)Lhyperframes/post/CommandResult;
+}
+
+public final class hyperframes/pronunciation/PronunciationDictionary {
+	public fun <init> ()V
+	public final fun add (Lhyperframes/pronunciation/PronunciationHint;)V
+	public final fun find (Ljava/lang/String;Ljava/lang/String;)Lhyperframes/pronunciation/PronunciationHint;
+	public static synthetic fun find$default (Lhyperframes/pronunciation/PronunciationDictionary;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/pronunciation/PronunciationHint;
+	public final fun merge (Lhyperframes/pronunciation/PronunciationDictionary;)Lhyperframes/pronunciation/PronunciationDictionary;
+	public final fun render ()Ljava/lang/String;
+	public final fun size ()I
+	public final fun snapshot ()Ljava/util/List;
+}
+
+public final class hyperframes/pronunciation/PronunciationDomainLoader {
+	public static final field INSTANCE Lhyperframes/pronunciation/PronunciationDomainLoader;
+	public final fun load (Ljava/lang/String;)Lhyperframes/pronunciation/PronunciationDictionary;
+}
+
+public final class hyperframes/pronunciation/PronunciationHint {
+	public static final field Companion Lhyperframes/pronunciation/PronunciationHint$Companion;
+	public final fun deduplicationKey ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getPhonetic ()Ljava/lang/String;
+	public final fun getWord ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/pronunciation/PronunciationHint$Companion {
+	public final fun of (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lhyperframes/pronunciation/PronunciationHint;
+	public static synthetic fun of$default (Lhyperframes/pronunciation/PronunciationHint$Companion;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/pronunciation/PronunciationHint;
+}
+
+public final class hyperframes/publish/HyperframesPublisherResolver {
+	public static final field INSTANCE Lhyperframes/publish/HyperframesPublisherResolver;
+	public static final field MOCK_PLATFORM Ljava/lang/String;
+	public static final field YOUTUBE_PLATFORM Ljava/lang/String;
+	public final fun resolve (ZLjava/lang/String;Ljava/io/File;Lvideo/kernel/publish/HttpTransport;Lkotlin/jvm/functions/Function1;)Lvideo/kernel/publish/VideoPublisher;
+	public static synthetic fun resolve$default (Lhyperframes/publish/HyperframesPublisherResolver;ZLjava/lang/String;Ljava/io/File;Lvideo/kernel/publish/HttpTransport;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lvideo/kernel/publish/VideoPublisher;
+}
+
+public final class hyperframes/publish/JdkHttpTransport : video/kernel/publish/HttpTransport {
+	public fun <init> ()V
+	public fun <init> (Ljava/time/Duration;)V
+	public synthetic fun <init> (Ljava/time/Duration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun send (Lvideo/kernel/publish/PublishHttpRequest;)Lvideo/kernel/publish/PublishHttpResponse;
+}
+
+public final class hyperframes/publish/MockVideoPublisher : video/kernel/publish/VideoPublisher {
+	public static final field Companion Lhyperframes/publish/MockVideoPublisher$Companion;
+	public static final field DEFAULT_VIDEO_ID Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun publish (Lvideo/kernel/publish/VideoPublication;)Lvideo/kernel/publish/VideoPublicationResult;
+}
+
+public final class hyperframes/publish/MockVideoPublisher$Companion {
+}
+
+public abstract class hyperframes/publish/PublishHyperframesToYouTubeTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getCategoryId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChapters ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getCompositionHtml ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getCredentialsFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDescriptionHeader ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHashtags ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getLanguageCode ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLinks ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getMadeForKids ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMusicLibraryFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getNextVideo ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getPlatform ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPreviousVideo ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishAt ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishDescription ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPublishEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTags ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getThumbnailFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTitle ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVideoFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getVisibility ()Lorg/gradle/api/provider/Property;
+	public final fun publish ()V
+}
+
+public final class hyperframes/publish/YouTubeDataApiPublisher : video/kernel/publish/VideoPublisher {
+	public fun <init> (Lvideo/kernel/publish/YouTubeCredentials;Lvideo/kernel/publish/HttpTransport;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lvideo/kernel/publish/YouTubeCredentials;Lvideo/kernel/publish/HttpTransport;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun publish (Lvideo/kernel/publish/VideoPublication;)Lvideo/kernel/publish/VideoPublicationResult;
+}
+
+public abstract interface class hyperframes/reader/AsciiDocReader {
+	public abstract fun read (Lasciidoc/kernel/AsciiDocSource;Lasciidoc/kernel/AsciiDocReadOptions;)Lasciidoc/kernel/AsciiDocResult;
+}
+
+public final class hyperframes/reader/AsciiDocReaderKt {
+	public static final fun read (Lhyperframes/reader/AsciiDocReader;Lasciidoc/kernel/AsciiDocSource;)Lasciidoc/kernel/AsciiDocResult;
+}
+
+public final class hyperframes/reader/AsciiDocReaders {
+	public static final field DEFAULT_ENGINE_ID Ljava/lang/String;
+	public static final field INSTANCE Lhyperframes/reader/AsciiDocReaders;
+	public static final field KMP_ENGINE_ID Ljava/lang/String;
+	public final fun availableEngineIds ()Ljava/util/Set;
+	public final fun canonical (Ljava/lang/String;)Ljava/lang/String;
+	public final fun create (Ljava/lang/String;Lorg/asciidoctor/Asciidoctor;)Lhyperframes/reader/AsciiDocReader;
+	public static synthetic fun create$default (Lhyperframes/reader/AsciiDocReaders;Ljava/lang/String;Lorg/asciidoctor/Asciidoctor;ILjava/lang/Object;)Lhyperframes/reader/AsciiDocReader;
+	public final fun resolver (Ljava/lang/String;)Lasciidoc/kernel/AsciiDocEngineResolver;
+	public static synthetic fun resolver$default (Lhyperframes/reader/AsciiDocReaders;Ljava/lang/String;ILjava/lang/Object;)Lasciidoc/kernel/AsciiDocEngineResolver;
+	public final fun select (Ljava/lang/String;)Lhyperframes/reader/AsciiDocReaders$EngineSelection;
+}
+
+public final class hyperframes/reader/AsciiDocReaders$EngineSelection {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lhyperframes/reader/AsciiDocReaders$EngineSelection;
+	public static synthetic fun copy$default (Lhyperframes/reader/AsciiDocReaders$EngineSelection;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/reader/AsciiDocReaders$EngineSelection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEngineId ()Ljava/lang/String;
+	public final fun getRequestedId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/reader/HyperframesSource {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Lhyperframes/notes/SpeakerNotesDocument;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lhyperframes/notes/SpeakerNotesDocument;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lhyperframes/notes/SpeakerNotesDocument;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Lhyperframes/notes/SpeakerNotesDocument;)Lhyperframes/reader/HyperframesSource;
+	public static synthetic fun copy$default (Lhyperframes/reader/HyperframesSource;Ljava/lang/String;Ljava/util/List;Lhyperframes/notes/SpeakerNotesDocument;ILjava/lang/Object;)Lhyperframes/reader/HyperframesSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEngineId ()Ljava/lang/String;
+	public final fun getNotes ()Lhyperframes/notes/SpeakerNotesDocument;
+	public final fun getScenes ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/reader/HyperframesSourceExtractor {
+	public static final field BACKGROUND_ROLE Ljava/lang/String;
+	public static final field INSTANCE Lhyperframes/reader/HyperframesSourceExtractor;
+	public static final field MUSIC_ROLE Ljava/lang/String;
+	public static final field SFX_ROLE Ljava/lang/String;
+	public final fun extract (Lasciidoc/kernel/AsciiDocDocument;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)Lhyperframes/reader/HyperframesSource;
+	public static synthetic fun extract$default (Lhyperframes/reader/HyperframesSourceExtractor;Lasciidoc/kernel/AsciiDocDocument;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Lhyperframes/reader/HyperframesSource;
+}
+
+public final class hyperframes/reader/KernelAsciiDocReader : hyperframes/reader/AsciiDocReader {
+	public fun <init> (Lasciidoc/kernel/AsciiDocEngine;)V
+	public final fun getEngineId ()Ljava/lang/String;
+	public fun read (Lasciidoc/kernel/AsciiDocSource;Lasciidoc/kernel/AsciiDocReadOptions;)Lasciidoc/kernel/AsciiDocResult;
+}
+
+public final class hyperframes/reader/SourceScene {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Lhyperframes/sound/MusicDeclaration;Ljava/util/List;Lhyperframes/media/BackgroundImage;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lhyperframes/sound/MusicDeclaration;Ljava/util/List;Lhyperframes/media/BackgroundImage;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lhyperframes/sound/MusicDeclaration;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Lhyperframes/media/BackgroundImage;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Lhyperframes/sound/MusicDeclaration;Ljava/util/List;Lhyperframes/media/BackgroundImage;)Lhyperframes/reader/SourceScene;
+	public static synthetic fun copy$default (Lhyperframes/reader/SourceScene;Ljava/lang/String;Ljava/util/List;Lhyperframes/sound/MusicDeclaration;Ljava/util/List;Lhyperframes/media/BackgroundImage;ILjava/lang/Object;)Lhyperframes/reader/SourceScene;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackground ()Lhyperframes/media/BackgroundImage;
+	public final fun getMusic ()Lhyperframes/sound/MusicDeclaration;
+	public final fun getNotes ()Ljava/util/List;
+	public final fun getSfx ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/MusicAssetCopy {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lhyperframes/sound/MusicAssetCopy;
+	public static synthetic fun copy$default (Lhyperframes/sound/MusicAssetCopy;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/sound/MusicAssetCopy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getSrc ()Ljava/lang/String;
+	public final fun getTrackId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/MusicAssetPlan {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lhyperframes/sound/MusicAssetPlan;
+	public static synthetic fun copy$default (Lhyperframes/sound/MusicAssetPlan;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lhyperframes/sound/MusicAssetPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCopies ()Ljava/util/List;
+	public final fun getMissing ()Ljava/util/List;
+	public final fun getUpToDate ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/MusicAssetPlanner {
+	public static final field INSTANCE Lhyperframes/sound/MusicAssetPlanner;
+	public final fun plan (Ljava/util/List;Lvideo/kernel/music/MusicLibrary;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lhyperframes/sound/MusicAssetPlan;
+	public final fun requests (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class hyperframes/sound/MusicAssetRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lhyperframes/sound/MusicAssetRequest;
+	public static synthetic fun copy$default (Lhyperframes/sound/MusicAssetRequest;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/sound/MusicAssetRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSrc ()Ljava/lang/String;
+	public final fun getTrackId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/MusicAttribution {
+	public static final field INSTANCE Lhyperframes/sound/MusicAttribution;
+	public final fun append (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+	public final fun lines (Ljava/lang/String;Lvideo/kernel/music/MusicLibrary;)Ljava/util/List;
+	public final fun lines (Ljava/util/List;Lvideo/kernel/music/MusicLibrary;)Ljava/util/List;
+}
+
+public final class hyperframes/sound/MusicDeclaration {
+	public static final field Companion Lhyperframes/sound/MusicDeclaration$Companion;
+	public static final field DEFAULT_VOLUME D
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZZD)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZZDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()Z
+	public final fun component8 ()Z
+	public final fun component9 ()D
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZZD)Lhyperframes/sound/MusicDeclaration;
+	public static synthetic fun copy$default (Lhyperframes/sound/MusicDeclaration;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDZZDILjava/lang/Object;)Lhyperframes/sound/MusicDeclaration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCrossfadeSeconds ()D
+	public final fun getFadeInSeconds ()D
+	public final fun getFadeOutSeconds ()D
+	public final fun getFile ()Ljava/lang/String;
+	public final fun getLoop ()Z
+	public final fun getMood ()Ljava/lang/String;
+	public final fun getStop ()Z
+	public final fun getTrackId ()Ljava/lang/String;
+	public final fun getVolume ()D
+	public fun hashCode ()I
+	public final fun sameMusicAs (Lhyperframes/sound/MusicDeclaration;)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/MusicDeclaration$Companion {
+	public final fun fallback (Ljava/lang/String;Ljava/lang/String;D)Lhyperframes/sound/MusicDeclaration;
+	public static synthetic fun fallback$default (Lhyperframes/sound/MusicDeclaration$Companion;Ljava/lang/String;Ljava/lang/String;DILjava/lang/Object;)Lhyperframes/sound/MusicDeclaration;
+}
+
+public final class hyperframes/sound/MusicLibraryManifestLoader {
+	public static final field INSTANCE Lhyperframes/sound/MusicLibraryManifestLoader;
+	public final fun load (Ljava/io/File;)Lvideo/kernel/music/MusicLibrary;
+	public final fun parse (Ljava/lang/String;)Lvideo/kernel/music/MusicLibrary;
+}
+
+public final class hyperframes/sound/ResolvedMusic {
+	public fun <init> (Lhyperframes/sound/SoundPlacement;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lhyperframes/sound/SoundPlacement;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lhyperframes/sound/SoundPlacement;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lhyperframes/sound/SoundPlacement;Ljava/lang/String;Ljava/lang/String;)Lhyperframes/sound/ResolvedMusic;
+	public static synthetic fun copy$default (Lhyperframes/sound/ResolvedMusic;Lhyperframes/sound/SoundPlacement;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/sound/ResolvedMusic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPlacement ()Lhyperframes/sound/SoundPlacement;
+	public final fun getSrc ()Ljava/lang/String;
+	public final fun getTrackId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/ResolvedSfx {
+	public fun <init> (Lhyperframes/sound/SfxPlacement;Ljava/lang/String;)V
+	public final fun component1 ()Lhyperframes/sound/SfxPlacement;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lhyperframes/sound/SfxPlacement;Ljava/lang/String;)Lhyperframes/sound/ResolvedSfx;
+	public static synthetic fun copy$default (Lhyperframes/sound/ResolvedSfx;Lhyperframes/sound/SfxPlacement;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/sound/ResolvedSfx;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPlacement ()Lhyperframes/sound/SfxPlacement;
+	public final fun getSrc ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SceneSoundInput {
+	public fun <init> (Ljava/lang/String;DLhyperframes/sound/MusicDeclaration;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;DLhyperframes/sound/MusicDeclaration;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun component3 ()Lhyperframes/sound/MusicDeclaration;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;DLhyperframes/sound/MusicDeclaration;Ljava/util/List;)Lhyperframes/sound/SceneSoundInput;
+	public static synthetic fun copy$default (Lhyperframes/sound/SceneSoundInput;Ljava/lang/String;DLhyperframes/sound/MusicDeclaration;Ljava/util/List;ILjava/lang/Object;)Lhyperframes/sound/SceneSoundInput;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMusic ()Lhyperframes/sound/MusicDeclaration;
+	public final fun getSceneId ()Ljava/lang/String;
+	public final fun getSfx ()Ljava/util/List;
+	public final fun getStartSeconds ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SfxDeclaration {
+	public static final field Companion Lhyperframes/sound/SfxDeclaration$Companion;
+	public static final field DEFAULT_VOLUME D
+	public fun <init> (Ljava/lang/String;DD)V
+	public synthetic fun <init> (Ljava/lang/String;DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun copy (Ljava/lang/String;DD)Lhyperframes/sound/SfxDeclaration;
+	public static synthetic fun copy$default (Lhyperframes/sound/SfxDeclaration;Ljava/lang/String;DDILjava/lang/Object;)Lhyperframes/sound/SfxDeclaration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFile ()Ljava/lang/String;
+	public final fun getOffsetSeconds ()D
+	public final fun getVolume ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SfxDeclaration$Companion {
+}
+
+public final class hyperframes/sound/SfxPlacement {
+	public fun <init> (Ljava/lang/String;DLhyperframes/sound/SfxDeclaration;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun component3 ()Lhyperframes/sound/SfxDeclaration;
+	public final fun copy (Ljava/lang/String;DLhyperframes/sound/SfxDeclaration;)Lhyperframes/sound/SfxPlacement;
+	public static synthetic fun copy$default (Lhyperframes/sound/SfxPlacement;Ljava/lang/String;DLhyperframes/sound/SfxDeclaration;ILjava/lang/Object;)Lhyperframes/sound/SfxPlacement;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeclaration ()Lhyperframes/sound/SfxDeclaration;
+	public final fun getSceneId ()Ljava/lang/String;
+	public final fun getStartSeconds ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class hyperframes/sound/SoundBlockParseResult {
+}
+
+public final class hyperframes/sound/SoundBlockParseResult$Invalid : hyperframes/sound/SoundBlockParseResult {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lhyperframes/sound/SoundBlockParseResult$Invalid;
+	public static synthetic fun copy$default (Lhyperframes/sound/SoundBlockParseResult$Invalid;Ljava/util/List;ILjava/lang/Object;)Lhyperframes/sound/SoundBlockParseResult$Invalid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReasons ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SoundBlockParseResult$Parsed : hyperframes/sound/SoundBlockParseResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Lhyperframes/sound/SoundBlockParseResult$Parsed;
+	public static synthetic fun copy$default (Lhyperframes/sound/SoundBlockParseResult$Parsed;Ljava/lang/Object;ILjava/lang/Object;)Lhyperframes/sound/SoundBlockParseResult$Parsed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeclaration ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SoundBlockParser {
+	public static final field INSTANCE Lhyperframes/sound/SoundBlockParser;
+	public final fun lines (Ljava/lang/String;)Ljava/util/List;
+	public final fun parseMusic (Ljava/lang/String;)Lhyperframes/sound/SoundBlockParseResult;
+	public final fun parseSfx (Ljava/lang/String;)Lhyperframes/sound/SoundBlockParseResult;
+}
+
+public final class hyperframes/sound/SoundCueResolver {
+	public static final field AUDIO_ASSET_DIR Ljava/lang/String;
+	public static final field INSTANCE Lhyperframes/sound/SoundCueResolver;
+	public final fun assetPath (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun resolve (Lhyperframes/sound/SoundPlacement;Lvideo/kernel/music/MusicLibrary;)Lhyperframes/sound/SoundResolution;
+	public final fun resolveSfx (Lhyperframes/sound/SfxPlacement;)Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SoundHtmlRenderer {
+	public static final field INSTANCE Lhyperframes/sound/SoundHtmlRenderer;
+	public static final field MUSIC_TRACK_INDEX I
+	public static final field SFX_TRACK_INDEX I
+	public final fun renderMusic (Ljava/util/List;)Ljava/lang/String;
+	public final fun renderSfx (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SoundPlacement {
+	public fun <init> (Ljava/lang/String;DDLhyperframes/sound/MusicDeclaration;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()Lhyperframes/sound/MusicDeclaration;
+	public final fun copy (Ljava/lang/String;DDLhyperframes/sound/MusicDeclaration;)Lhyperframes/sound/SoundPlacement;
+	public static synthetic fun copy$default (Lhyperframes/sound/SoundPlacement;Ljava/lang/String;DDLhyperframes/sound/MusicDeclaration;ILjava/lang/Object;)Lhyperframes/sound/SoundPlacement;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeclaration ()Lhyperframes/sound/MusicDeclaration;
+	public final fun getDurationSeconds ()D
+	public final fun getSceneId ()Ljava/lang/String;
+	public final fun getStartSeconds ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SoundPlan {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lhyperframes/sound/SoundPlan;
+	public static synthetic fun copy$default (Lhyperframes/sound/SoundPlan;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lhyperframes/sound/SoundPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMusic ()Ljava/util/List;
+	public final fun getSfx ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class hyperframes/sound/SoundResolution {
+}
+
+public final class hyperframes/sound/SoundResolution$Resolved : hyperframes/sound/SoundResolution {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lhyperframes/sound/SoundResolution$Resolved;
+	public static synthetic fun copy$default (Lhyperframes/sound/SoundResolution$Resolved;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/sound/SoundResolution$Resolved;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSrc ()Ljava/lang/String;
+	public final fun getTrackId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SoundResolution$Silence : hyperframes/sound/SoundResolution {
+	public static final field INSTANCE Lhyperframes/sound/SoundResolution$Silence;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SoundResolution$Unresolved : hyperframes/sound/SoundResolution {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lhyperframes/sound/SoundResolution$Unresolved;
+	public static synthetic fun copy$default (Lhyperframes/sound/SoundResolution$Unresolved;Ljava/lang/String;ILjava/lang/Object;)Lhyperframes/sound/SoundResolution$Unresolved;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/sound/SoundSequencePlanner {
+	public static final field INSTANCE Lhyperframes/sound/SoundSequencePlanner;
+	public final fun plan (Ljava/util/List;D)Lhyperframes/sound/SoundPlan;
+}
+
+public final class hyperframes/template/Caption {
+	public fun <init> (DDLjava/lang/String;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (DDLjava/lang/String;)Lhyperframes/template/Caption;
+	public static synthetic fun copy$default (Lhyperframes/template/Caption;DDLjava/lang/String;ILjava/lang/Object;)Lhyperframes/template/Caption;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnd ()D
+	public final fun getStart ()D
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/template/CodeDiffTemplate {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;D)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()D
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;D)Lhyperframes/template/CodeDiffTemplate;
+	public static synthetic fun copy$default (Lhyperframes/template/CodeDiffTemplate;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DILjava/lang/Object;)Lhyperframes/template/CodeDiffTemplate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfterCode ()Ljava/lang/String;
+	public final fun getBeforeCode ()Ljava/lang/String;
+	public final fun getDurationSeconds ()D
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLang ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/template/DataChartTemplate {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;D)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()D
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;D)Lhyperframes/template/DataChartTemplate;
+	public static synthetic fun copy$default (Lhyperframes/template/DataChartTemplate;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;DILjava/lang/Object;)Lhyperframes/template/DataChartTemplate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDataPoints ()Ljava/util/List;
+	public final fun getDurationSeconds ()D
+	public final fun getId ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/template/DataPoint {
+	public fun <init> (Ljava/lang/String;D)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun copy (Ljava/lang/String;D)Lhyperframes/template/DataPoint;
+	public static synthetic fun copy$default (Lhyperframes/template/DataPoint;Ljava/lang/String;DILjava/lang/Object;)Lhyperframes/template/DataPoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/template/KineticCaptionsTemplate {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;D)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()D
+	public final fun copy (Ljava/lang/String;Ljava/util/List;D)Lhyperframes/template/KineticCaptionsTemplate;
+	public static synthetic fun copy$default (Lhyperframes/template/KineticCaptionsTemplate;Ljava/lang/String;Ljava/util/List;DILjava/lang/Object;)Lhyperframes/template/KineticCaptionsTemplate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCaptions ()Ljava/util/List;
+	public final fun getDurationSeconds ()D
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/template/TitleCardTemplate {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;D)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()D
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;D)Lhyperframes/template/TitleCardTemplate;
+	public static synthetic fun copy$default (Lhyperframes/template/TitleCardTemplate;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DILjava/lang/Object;)Lhyperframes/template/TitleCardTemplate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDurationSeconds ()D
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLogoPath ()Ljava/lang/String;
+	public final fun getSubtitle ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class hyperframes/vendor/GsapLibrary {
+	public static final field FILE_NAME Ljava/lang/String;
+	public static final field INSTANCE Lhyperframes/vendor/GsapLibrary;
+	public static final field VERSION Ljava/lang/String;
+	public final fun externalScript ()Ljava/lang/String;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun inlineScript ()Ljava/lang/String;
+}
+

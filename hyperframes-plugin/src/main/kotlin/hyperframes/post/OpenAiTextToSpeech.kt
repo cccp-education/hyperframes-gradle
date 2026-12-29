@@ -25,7 +25,7 @@ import java.io.File
  * @property transport  the binary HTTP seam (a fake in tests).
  * @property maxAttempts total attempts, the first call included.
  */
-class OpenAiTextToSpeech(
+public class OpenAiTextToSpeech(
     private val apiKey: String,
     private val voice: String = "alloy",
     private val model: String = "gpt-4o-mini-tts",
@@ -35,9 +35,9 @@ class OpenAiTextToSpeech(
     private val maxAttempts: Int = 3,
 ) : video.kernel.TextToSpeech {
     /** `true` when a key and a voice are configured. */
-    fun isAvailable(): Boolean = apiKey.isNotBlank() && voice.isNotBlank()
+    public fun isAvailable(): Boolean = apiKey.isNotBlank() && voice.isNotBlank()
 
-    fun name(): String = "openai"
+    public fun name(): String = "openai"
 
     override fun synthesize(
         text: String,

@@ -20,7 +20,7 @@ package hyperframes.contract
  * @property renderedAt ISO-8601 render timestamp
  * @property renderDurationMs render duration in milliseconds
  */
-data class HyperframesParseContext(
+public data class HyperframesParseContext(
     val plugin: String = "hyperframes-gradle",
     val version: String,
     val engine: String = ENGINE,
@@ -32,11 +32,11 @@ data class HyperframesParseContext(
     val renderedAt: String,
     val renderDurationMs: Long,
 ) {
-    companion object {
-        const val PLUGIN_ID = "hyperframes-gradle"
+    public companion object {
+        public const val PLUGIN_ID: String = "hyperframes-gradle"
 
         /** US-2 (S-019) — neutral engine identity (matches `VideoEngine.name()`). */
-        const val ENGINE = "hyperframes"
+        public const val ENGINE: String = "hyperframes"
     }
 }
 
@@ -48,7 +48,7 @@ data class HyperframesParseContext(
  * @property index zero-based ordered index
  * @property id the composition id (from `data-composition-id`)
  */
-data class HyperframesSegment(
+public data class HyperframesSegment(
     val index: Int,
     val id: String,
 )
@@ -65,7 +65,7 @@ data class HyperframesSegment(
  * @property fps frames per second
  * @property codec video codec (default "h264")
  */
-data class HyperframesVideoOutput(
+public data class HyperframesVideoOutput(
     val video: String,
     val path: String,
     val sizeBytes: Long,
@@ -83,7 +83,7 @@ data class HyperframesVideoOutput(
  * @property compositions list of detected composition ids
  * @property tracks number of detected tracks
  */
-data class HyperframesAsciidocSource(
+public data class HyperframesAsciidocSource(
     val asciidoc: String,
     val compositions: List<String>,
     val tracks: Int,
@@ -97,7 +97,7 @@ data class HyperframesAsciidocSource(
  * @property hintsCount number of hints in the dictionary
  * @property hints list of pronunciation hints
  */
-data class HyperframesPronunciationContext(
+public data class HyperframesPronunciationContext(
     val domain: String? = null,
     val hintsCount: Int,
     val hints: List<HyperframesPronunciationEntry>,
@@ -110,7 +110,7 @@ data class HyperframesPronunciationContext(
  * @property phonetic the phonetic approximation the TTS should speak
  * @property language optional language tag for disambiguation
  */
-data class HyperframesPronunciationEntry(
+public data class HyperframesPronunciationEntry(
     val word: String,
     val phonetic: String,
     val language: String? = null,
@@ -123,7 +123,7 @@ data class HyperframesPronunciationEntry(
  * @property sceneId the composition id of the speaking scene
  * @property title the title of the enclosing section
  */
-data class HyperframesSpeakerNoteContext(
+public data class HyperframesSpeakerNoteContext(
     val sceneId: String,
     val title: String,
 )

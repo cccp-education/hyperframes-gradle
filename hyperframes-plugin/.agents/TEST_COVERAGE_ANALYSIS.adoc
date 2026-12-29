@@ -1,6 +1,18 @@
 = Test Coverage Analysis — hyperframes-gradle
 
-_Dernière mise à jour_ : 2026-12-13 (Session 082 — intégration PR #4/#5 + release 0.0.25)
+_Dernière mise à jour_ : 2026-12-29 (Session 090 — CNV-21-4 convention `quality`)
+
+== Couverture — 29 décembre 2026 (après session 090)
+
+.Aucun test ajouté — adoption convention `quality`
+|===
+| Élément | Nature | Tests
+
+| `build.gradle.kts` | `id("education.cccp.build.quality")` (warnings-as-errors, API explicite, ABI, lockfiles) | aucun test métier modifié
+| `src/main/kotlin` (66 fichiers) | 465 visibilités `public` + 6 types de retour explicites ; 2 warnings main corrigés (`getOrNull`, `runCatching`) | comportement identique, couvert par la CI existante
+| `FfmpegAudioPostProductionIntegrationTest` | drain explicite `while (readLine() != null)` (warning `readText` inutilisé) | 1 test existant (sémantique inchangée)
+| `api/hyperframes-plugin.api` | ABI Kotlin générée (`updateKotlinAbi`) | `checkKotlinAbi` VERT
+|===
 
 == Couverture — 13 décembre 2026 (après session 082)
 

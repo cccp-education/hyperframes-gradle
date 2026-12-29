@@ -11,7 +11,7 @@ package hyperframes.notes
  * @property title title of the enclosing section.
  * @property text note body, trimmed.
  */
-data class SpeakerNote(
+public data class SpeakerNote(
     val sceneIndex: Int,
     val title: String,
     val text: String,
@@ -29,11 +29,11 @@ data class SpeakerNote(
  * An empty document (no `[NOTE.speaker]` block) is the historical case: the
  * composition stays unchanged and no narration marker is emitted.
  */
-data class SpeakerNotesDocument(
+public data class SpeakerNotesDocument(
     val notes: List<SpeakerNote> = emptyList(),
 ) {
     /** `true` when the document authors no speaker note at all. */
-    fun isEmpty(): Boolean = notes.isEmpty()
+    public fun isEmpty(): Boolean = notes.isEmpty()
 
     /** Number of authored notes. */
     val size: Int
@@ -43,5 +43,5 @@ data class SpeakerNotesDocument(
      * The note attached to the scene at the 1-based [sceneIndex] ordinal, or
      * `null` when that scene authors no note (backward-compatible silence).
      */
-    fun forScene(sceneIndex: Int): SpeakerNote? = notes.firstOrNull { it.sceneIndex == sceneIndex }
+    public fun forScene(sceneIndex: Int): SpeakerNote? = notes.firstOrNull { it.sceneIndex == sceneIndex }
 }

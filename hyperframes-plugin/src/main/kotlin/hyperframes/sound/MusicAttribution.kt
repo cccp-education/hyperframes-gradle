@@ -14,17 +14,17 @@ import video.kernel.music.MusicTrack
  * Only the tracks **actually referenced by the composition** are credited: the
  * `<audio data-track-id>` clips are the proof of use.
  */
-object MusicAttribution {
+public object MusicAttribution {
     private const val PLACEHOLDER_LICENCE = "CC BY"
 
     /** Credits of the tracks referenced by [html], in document order, deduplicated. */
-    fun lines(
+    public fun lines(
         html: String,
         library: MusicLibrary,
     ): List<String> = lines(MusicAssetPlanner.requests(html), library)
 
     /** Credits of the tracks referenced by [requests] (composition order, dedup). */
-    fun lines(
+    public fun lines(
         requests: List<MusicAssetRequest>,
         library: MusicLibrary,
     ): List<String> =
@@ -40,7 +40,7 @@ object MusicAttribution {
      * No credit → the description is returned **unchanged** (byte-identical);
      * the caller can therefore append unconditionally.
      */
-    fun append(
+    public fun append(
         description: String,
         lines: List<String>,
     ): String {

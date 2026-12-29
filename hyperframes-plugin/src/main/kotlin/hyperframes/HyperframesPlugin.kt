@@ -22,7 +22,7 @@ import org.gradle.api.Project
  * }
  * ```
  */
-class HyperframesPlugin : Plugin<Project> {
+public class HyperframesPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         val extension = target.extensions.create("hyperframes", HyperframesExtension::class.java)
         // HF-MUSIC-LIBRARY US-4 — nested `music { }` DSL.

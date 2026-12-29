@@ -38,7 +38,11 @@ class FfmpegAudioPostProductionIntegrationTest {
 
     private fun run(vararg argv: String): Int =
         ProcessBuilder(*argv).redirectErrorStream(true).start().let { p ->
-            p.inputStream.bufferedReader().readText()
+            p.inputStream.bufferedReader().use { reader ->
+                while (reader.readLine() != null) {
+                    // drain process output to avoid blocking on a full pipe
+                }
+            }
             p.waitFor()
         }
 

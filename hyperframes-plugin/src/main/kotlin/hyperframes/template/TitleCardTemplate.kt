@@ -13,7 +13,7 @@ package hyperframes.template
  * @property logoPath optional logo path (rendered as `<img src=...>`)
  * @property durationSeconds track duration in seconds (default: 2.0)
  */
-data class TitleCardTemplate(
+public data class TitleCardTemplate(
     val id: String,
     val title: String,
     val subtitle: String? = null,
@@ -28,7 +28,7 @@ data class TitleCardTemplate(
      * for `data-duration`), an optional visual, the title, the subtitle,
      * and a GSAP fade-in timeline injected via `window.__timelines`.
      */
-    fun render(): String =
+    public fun render(): String =
         buildString {
             appendLine("<div class=\"sect1 hyperframes-composition\" data-composition-id=\"$id\">")
             appendLine("  <div class=\"sectionbody\">")

@@ -11,7 +11,7 @@ package hyperframes.chrome
  * @property displayFont CSS font stack used for titles and display headings
  * @property monoFont    CSS font stack used for code, captions and chrome
  */
-data class TypographyConfig(
+public data class TypographyConfig(
     val displayFont: String = DEFAULT_DISPLAY_FONT,
     val monoFont: String = DEFAULT_MONO_FONT,
 ) {
@@ -37,7 +37,7 @@ data class TypographyConfig(
      *
      * Generic families (`sans-serif`, `monospace`, `system-ui`, …) are skipped.
      */
-    fun fontFaceCss(): String =
+    public fun fontFaceCss(): String =
         (familiesOf(displayFont) + familiesOf(monoFont))
             .distinctBy { it.lowercase() }
             .filterNot { it.lowercase() in GENERIC_FAMILIES }
@@ -52,9 +52,9 @@ data class TypographyConfig(
             .map { it.trim().trim('"', '\'').trim() }
             .filter { it.isNotBlank() }
 
-    companion object {
-        const val DEFAULT_DISPLAY_FONT = """"League Gothic", "Arial Narrow", Impact, sans-serif"""
-        const val DEFAULT_MONO_FONT = """"IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace"""
+    public companion object {
+        public const val DEFAULT_DISPLAY_FONT: String = """"League Gothic", "Arial Narrow", Impact, sans-serif"""
+        public const val DEFAULT_MONO_FONT: String = """"IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace"""
 
         /**
          * Font-family names, quotes, commas, spaces and harmless separators only.

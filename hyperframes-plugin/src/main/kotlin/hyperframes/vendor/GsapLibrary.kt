@@ -17,12 +17,12 @@ package hyperframes.vendor
  * no Gradle coupling. Missing resource is a packaging bug and fails loudly rather
  * than silently degrading the render.
  */
-object GsapLibrary {
+public object GsapLibrary {
     /** The vendored GSAP version. */
-    const val VERSION = "3.12.5"
+    public const val VERSION: String = "3.12.5"
 
     /** File name the runtime is written to inside the composition directory. */
-    const val FILE_NAME = "gsap-3.12.5.min.js"
+    public const val FILE_NAME: String = "gsap-3.12.5.min.js"
 
     /** Classpath location of the vendored minified build. */
     private const val RESOURCE_PATH = "/vendor/gsap-3.12.5.min.js"
@@ -31,7 +31,7 @@ object GsapLibrary {
      * The vendored minified GSAP source, loaded once from the plugin classpath.
      * Includes the original GreenSock license banner.
      */
-    val source: String by lazy { loadSource() }
+    public val source: String by lazy { loadSource() }
 
     /**
      * Returns the vendored GSAP runtime as an inline `<script>` element, ready
@@ -41,7 +41,7 @@ object GsapLibrary {
      * must not embed an unescaped closing script tag); this is asserted defensively
      * so a corrupted vendor file fails loudly instead of breaking the page.
      */
-    fun inlineScript(): String {
+    public fun inlineScript(): String {
         val js = source
         check(!js.contains("</script>")) {
             "Vendored GSAP resource contains an unescaped </script> sequence: $RESOURCE_PATH"
@@ -60,7 +60,7 @@ object GsapLibrary {
      * remaining fully offline (no CDN): the producer task writes [source] next
      * to the generated HTML.
      */
-    fun externalScript(): String = "<script src=\"$FILE_NAME\"></script>"
+    public fun externalScript(): String = "<script src=\"$FILE_NAME\"></script>"
 
     private fun loadSource(): String =
         GsapLibrary::class.java

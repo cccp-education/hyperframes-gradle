@@ -10,7 +10,7 @@ import video.kernel.music.MusicLibrary
  * @property src composition-relative path the runtime loads
  *   (`assets/audio/<track-id>.<ext>`).
  */
-data class MusicAssetRequest(
+public data class MusicAssetRequest(
     val trackId: String,
     val src: String,
 )
@@ -23,7 +23,7 @@ data class MusicAssetRequest(
  * @property source library-relative source path (audio root + manifest file).
  * @property sha256 expected content hash from the manifest (blank = unknown).
  */
-data class MusicAssetCopy(
+public data class MusicAssetCopy(
     val trackId: String,
     val src: String,
     val source: String,
@@ -37,12 +37,12 @@ data class MusicAssetCopy(
  * @property upToDate assets already byte-identical (economy of ink).
  * @property missing actionable reasons (asset or track absent).
  */
-data class MusicAssetPlan(
+public data class MusicAssetPlan(
     val copies: List<MusicAssetCopy> = emptyList(),
     val upToDate: List<MusicAssetCopy> = emptyList(),
     val missing: List<String> = emptyList(),
 ) {
-    fun isEmpty(): Boolean = copies.isEmpty() && upToDate.isEmpty() && missing.isEmpty()
+    public fun isEmpty(): Boolean = copies.isEmpty() && upToDate.isEmpty() && missing.isEmpty()
 }
 
 /**
@@ -56,13 +56,13 @@ data class MusicAssetPlan(
  * Pure: the file system is injected ([existsSha256]), so the skip rule
  * (`sha256` identical → no copy) is unit-tested without touching a disk.
  */
-object MusicAssetPlanner {
+public object MusicAssetPlanner {
     private val AUDIO_TAG = Regex("""<audio\b[^>]*>""", RegexOption.IGNORE_CASE)
     private val TRACK_ID_ATTR = Regex("""\bdata-track-id="([^"]*)"""")
     private val SRC_ATTR = Regex("""\bsrc="([^"]*)"""")
 
     /** Music assets referenced by [html], in document order, deduplicated. */
-    fun requests(html: String): List<MusicAssetRequest> =
+    public fun requests(html: String): List<MusicAssetRequest> =
         AUDIO_TAG
             .findAll(html)
             .mapNotNull { tag ->
@@ -83,7 +83,7 @@ object MusicAssetPlanner {
      * @param existsSha256 hash of the **existing target** for a `src`, or `null`
      *   when the target is absent.
      */
-    fun plan(
+    public fun plan(
         requests: List<MusicAssetRequest>,
         library: MusicLibrary,
         audioRoot: String,

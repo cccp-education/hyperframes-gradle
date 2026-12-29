@@ -72,7 +72,7 @@ import java.util.Locale
  *   document sound cues (HF-MUSIC-LIBRARY US-3); `null` keeps the historical
  *   behaviour for compositions without a sound declaration
  */
-class HyperframesHtmlProcessor internal constructor(
+public class HyperframesHtmlProcessor internal constructor(
     private val width: Int,
     private val height: Int,
     private val fps: Int,
@@ -88,11 +88,11 @@ class HyperframesHtmlProcessor internal constructor(
     private val source: HyperframesSource? = null,
 ) {
     /** Backward-compatible constructor — no domain dictionary, 5s scenes. */
-    constructor(width: Int, height: Int, fps: Int, outputName: String) :
+    public constructor(width: Int, height: Int, fps: Int, outputName: String) :
         this(width, height, fps, outputName, null, DEFAULT_SCENE_SECONDS)
 
     /** Backward-compatible constructor — domain dictionary, 5s scenes. */
-    constructor(width: Int, height: Int, fps: Int, outputName: String, domainDictionary: PronunciationDictionary?) :
+    public constructor(width: Int, height: Int, fps: Int, outputName: String, domainDictionary: PronunciationDictionary?) :
         this(width, height, fps, outputName, domainDictionary, DEFAULT_SCENE_SECONDS)
 
     /**
@@ -102,7 +102,7 @@ class HyperframesHtmlProcessor internal constructor(
      * dictionary (block + inline) during [enhance], with author hints
      * overriding domain hints on conflict (word + language).
      */
-    fun withDomainDictionary(domain: PronunciationDictionary?): HyperframesHtmlProcessor =
+    public fun withDomainDictionary(domain: PronunciationDictionary?): HyperframesHtmlProcessor =
         HyperframesHtmlProcessor(
             width,
             height,
@@ -124,7 +124,7 @@ class HyperframesHtmlProcessor internal constructor(
      * studio [chrome] (disabled by default, so the historical composition is
      * preserved unless a consumer opts in).
      */
-    fun withChrome(chrome: ChromeConfig): HyperframesHtmlProcessor =
+    public fun withChrome(chrome: ChromeConfig): HyperframesHtmlProcessor =
         HyperframesHtmlProcessor(
             width,
             height,
@@ -145,7 +145,7 @@ class HyperframesHtmlProcessor internal constructor(
      * HF-DEMO-QUALITY US-4 — returns a copy of this processor wired with
      * configurable [typography] (display + monospace font stacks).
      */
-    fun withTypography(typography: TypographyConfig): HyperframesHtmlProcessor =
+    public fun withTypography(typography: TypographyConfig): HyperframesHtmlProcessor =
         HyperframesHtmlProcessor(
             width,
             height,
@@ -167,7 +167,7 @@ class HyperframesHtmlProcessor internal constructor(
      * choreographed per-scene [entrances] (opt-in; the historical grouped
      * entrance is preserved by default).
      */
-    fun withEntrances(entrances: EntranceConfig): HyperframesHtmlProcessor =
+    public fun withEntrances(entrances: EntranceConfig): HyperframesHtmlProcessor =
         HyperframesHtmlProcessor(
             width,
             height,
@@ -189,7 +189,7 @@ class HyperframesHtmlProcessor internal constructor(
      * [library] used to resolve the `[.hyperframes-music]` cues. Without a
      * library, a cue must declare an explicit `file:` (the author's own asset).
      */
-    fun withMusicLibrary(library: MusicLibrary?): HyperframesHtmlProcessor =
+    public fun withMusicLibrary(library: MusicLibrary?): HyperframesHtmlProcessor =
         HyperframesHtmlProcessor(
             width,
             height,
@@ -214,7 +214,7 @@ class HyperframesHtmlProcessor internal constructor(
      * an explicit `[.hyperframes-music]` always wins (the document is the source
      * of truth, the DSL is a fallback).
      */
-    fun withDefaultMusic(defaultMusic: MusicDeclaration?): HyperframesHtmlProcessor =
+    public fun withDefaultMusic(defaultMusic: MusicDeclaration?): HyperframesHtmlProcessor =
         HyperframesHtmlProcessor(
             width,
             height,
@@ -240,7 +240,7 @@ class HyperframesHtmlProcessor internal constructor(
      * `hyperframes-narration`) carrying the note text. Without notes the
      * composition is byte-identical to the historical render (D9).
      */
-    fun withSpeakerNotes(notes: SpeakerNotesDocument): HyperframesHtmlProcessor =
+    public fun withSpeakerNotes(notes: SpeakerNotesDocument): HyperframesHtmlProcessor =
         HyperframesHtmlProcessor(
             width,
             height,
@@ -266,7 +266,7 @@ class HyperframesHtmlProcessor internal constructor(
      * stays the renderer's contract and the DSL blocks are still removed from
      * the visible composition. The speaker notes come from the same source.
      */
-    fun withSource(source: HyperframesSource): HyperframesHtmlProcessor =
+    public fun withSource(source: HyperframesSource): HyperframesHtmlProcessor =
         HyperframesHtmlProcessor(
             width,
             height,
@@ -287,7 +287,7 @@ class HyperframesHtmlProcessor internal constructor(
      * Single entry point: transforms AsciiDoc HTML into a conformant
      * HyperFrames composition document.
      */
-    fun enhance(html: String): String {
+    public fun enhance(html: String): String {
         // HF-SPEAKER-NOTES US-3 — the authored notes become narration markers
         // *before* the inline pronunciation hints are harvested, so a hint in a
         // note follows the same path as a hint in a track (D8).
@@ -497,7 +497,7 @@ class HyperframesHtmlProcessor internal constructor(
             scenes.mapIndexedNotNull { index, scene ->
                 val transition = scene.transition ?: return@mapIndexedNotNull null
                 if (transition.isOverlap) return@mapIndexedNotNull null
-                scenes.getOrNull(index + 1) ?: return@mapIndexedNotNull null
+                if (index + 1 >= scenes.size) return@mapIndexedNotNull null
                 Boundary(
                     overlayId = "hf-transition-$index",
                     outgoingId = scene.id,

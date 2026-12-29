@@ -9,8 +9,8 @@ import java.util.concurrent.TimeUnit
  * Seam (D-C, S-017) over the `ffprobe` process — test-injectable.
  * Returns the captured standard output, or an empty string on failure.
  */
-fun interface ProbeRunner {
-    fun run(
+public fun interface ProbeRunner {
+    public fun run(
         argv: List<String>,
         timeoutMillis: Long,
     ): String
@@ -22,7 +22,7 @@ fun interface ProbeRunner {
  * Any failure (missing executable, non-zero exit, timeout) yields an empty
  * string so the caller degrades to `0.0` (D-C, S-017).
  */
-class ProcessBuilderProbeRunner : ProbeRunner {
+public class ProcessBuilderProbeRunner : ProbeRunner {
     override fun run(
         argv: List<String>,
         timeoutMillis: Long,
@@ -58,7 +58,7 @@ class ProcessBuilderProbeRunner : ProbeRunner {
  *
  * @param ffprobeExecutable resolved `ffprobe` binary (default: `PATH` lookup).
  */
-class FfprobeDurationProbe(
+public class FfprobeDurationProbe(
     private val ffprobeExecutable: String = "ffprobe",
     private val runner: ProbeRunner = ProcessBuilderProbeRunner(),
     private val timeoutMillis: Long = 15_000L,

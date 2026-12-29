@@ -49,25 +49,25 @@ import java.io.File
  * is logged, never fatal — this task is opt-in and never blocks the pipeline.
  */
 @DisableCachingByDefault(because = "External process/network-bound: calls TTS engines (espeak/piper/cloud/edge)")
-abstract class GenerateHyperframesNarrationTask : DefaultTask() {
+public abstract class GenerateHyperframesNarrationTask : DefaultTask() {
     /** Generated HyperFrames HTML directory (contains `index.html`). */
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val htmlDir: DirectoryProperty
+    public abstract val htmlDir: DirectoryProperty
 
     /** Narration output directory (receives `narration-<n>.wav`). */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     /** Optional espeak executable (defaults to `espeak`), resolved on the `PATH`. */
     @get:Input
     @get:Optional
-    abstract val ttsExecutable: Property<String>
+    public abstract val ttsExecutable: Property<String>
 
     /** Optional espeak voice (e.g. `fr`, `en`); blank = the engine's default. */
     @get:Input
     @get:Optional
-    abstract val ttsVoice: Property<String>
+    public abstract val ttsVoice: Property<String>
 
     /**
      * A-5 — narration provider: `espeak` (default, backward compatible), `piper`
@@ -78,105 +78,105 @@ abstract class GenerateHyperframesNarrationTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val ttsProvider: Property<String>
+    public abstract val ttsProvider: Property<String>
 
     /** A-5 — language code used to pick the voice from the catalog (default `fr`). */
     @get:Input
     @get:Optional
-    abstract val ttsLanguage: Property<String>
+    public abstract val ttsLanguage: Property<String>
 
     /** A-5 — optional Piper executable (defaults to `piper`), resolved on the `PATH`. */
     @get:Input
     @get:Optional
-    abstract val piperExecutable: Property<String>
+    public abstract val piperExecutable: Property<String>
 
     /** B — ElevenLabs API key (secret: `@Internal`, never cached or logged). */
     @get:Internal
-    abstract val elevenLabsApiKey: Property<String>
+    public abstract val elevenLabsApiKey: Property<String>
 
     /** B — ElevenLabs voice id (used by the `elevenlabs` narration provider). */
     @get:Input
     @get:Optional
-    abstract val elevenLabsVoiceId: Property<String>
+    public abstract val elevenLabsVoiceId: Property<String>
 
     /** B — ElevenLabs model id (default `eleven_multilingual_v2`). */
     @get:Input
     @get:Optional
-    abstract val elevenLabsModel: Property<String>
+    public abstract val elevenLabsModel: Property<String>
 
     /** B — ElevenLabs `output_format` (default `wav_44100`, a real WAV; WAV 44.1 kHz needs the Pro tier). */
     @get:Input
     @get:Optional
-    abstract val elevenLabsOutputFormat: Property<String>
+    public abstract val elevenLabsOutputFormat: Property<String>
 
     /** B-3 — OpenAI API key (secret: `@Internal`, never cached or logged). */
     @get:Internal
-    abstract val openAiApiKey: Property<String>
+    public abstract val openAiApiKey: Property<String>
 
     /** B-3 — OpenAI TTS voice (used by the `openai` narration provider, default `alloy`). */
     @get:Input
     @get:Optional
-    abstract val openAiVoice: Property<String>
+    public abstract val openAiVoice: Property<String>
 
     /** B-3 — OpenAI TTS model id (default `gpt-4o-mini-tts`). */
     @get:Input
     @get:Optional
-    abstract val openAiModel: Property<String>
+    public abstract val openAiModel: Property<String>
 
     /** Fish Audio API key (secret: `@Internal`, never cached or logged). */
     @get:Internal
-    abstract val fishAudioApiKey: Property<String>
+    public abstract val fishAudioApiKey: Property<String>
 
     /** Fish Audio voice model id (`reference_id`, e.g. a cloned voice); blank = default voice. */
     @get:Input
     @get:Optional
-    abstract val fishAudioVoiceId: Property<String>
+    public abstract val fishAudioVoiceId: Property<String>
 
     /** Fish Audio model (sent in the `model` header, default `speech-1.6`). */
     @get:Input
     @get:Optional
-    abstract val fishAudioModel: Property<String>
+    public abstract val fishAudioModel: Property<String>
 
     /** Fish Audio sampling temperature (optional, service default when absent). */
     @get:Input
     @get:Optional
-    abstract val fishAudioTemperature: Property<Double>
+    public abstract val fishAudioTemperature: Property<Double>
 
     /** Fish Audio nucleus sampling `top_p` (optional, service default when absent). */
     @get:Input
     @get:Optional
-    abstract val fishAudioTopP: Property<Double>
+    public abstract val fishAudioTopP: Property<Double>
 
     /** `edge-tts` executable (default `edge-tts`, resolved on the `PATH`). */
     @get:Input
     @get:Optional
-    abstract val edgeTtsExecutable: Property<String>
+    public abstract val edgeTtsExecutable: Property<String>
 
     /** `edge-tts` voice (default `fr-FR-DeniseNeural`). */
     @get:Input
     @get:Optional
-    abstract val edgeTtsVoice: Property<String>
+    public abstract val edgeTtsVoice: Property<String>
 
     /** `edge-tts` speaking rate, e.g. `+5%` (optional). */
     @get:Input
     @get:Optional
-    abstract val edgeTtsRate: Property<String>
+    public abstract val edgeTtsRate: Property<String>
 
     /** Optional `ffmpeg` executable used to probe the narration envelope (default: PATH). */
     @get:Input
     @get:Optional
-    abstract val ffmpegExecutable: Property<String>
+    public abstract val ffmpegExecutable: Property<String>
 
     /** C-3 — run the SNR quality gate on the produced takes (opt-in, default false). */
     @get:Input
-    abstract val voiceQualityEnabled: Property<Boolean>
+    public abstract val voiceQualityEnabled: Property<Boolean>
 
     /** Regenerate every take, including sidecar-less takes from an older plugin version (one-shot migration). */
     @get:Input
-    abstract val narrationForce: Property<Boolean>
+    public abstract val narrationForce: Property<Boolean>
 
     @TaskAction
-    fun synthesizeNarration() {
+    public fun synthesizeNarration() {
         val htmlFile = File(htmlDir.asFile.get(), "index.html")
         require(htmlFile.exists()) {
             "No enriched HTML found at ${htmlFile.absolutePath}. Run generateHyperframesHtml first."

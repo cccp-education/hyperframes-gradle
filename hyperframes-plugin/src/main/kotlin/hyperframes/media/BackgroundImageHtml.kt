@@ -13,9 +13,9 @@ import java.util.Locale
  *
  * Pure — no I/O, no Gradle.
  */
-object BackgroundImageHtml {
+public object BackgroundImageHtml {
     /** The `hf-bg` fragment, without a trailing newline. */
-    fun render(background: BackgroundImage): String =
+    public fun render(background: BackgroundImage): String =
         buildString {
             appendLine("""<div class="hf-bg" aria-hidden="true">""")
             if (background.isVideo) {
