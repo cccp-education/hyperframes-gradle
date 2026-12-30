@@ -73,3 +73,9 @@ aucune release, aucun tag, aucune publication.
 * `TODO.adoc` absent (aucun fichier à synchroniser).
 * `TEST_COVERAGE_ANALYSIS.adoc` non modifié (aucun test modifié).
 * Zéro secret, zéro Python.
+
+== CI manuelle
+
+* `gh workflow run test-hyperframes.yml --repo cccp-education/hyperframes-gradle -f note="S-095 nmcp centralized rollout"`
+  → run **`52759166928`** **success** (commit `0c4efce`, job `Build & Test
+  (unit + functional + Cucumber)` VERT).
