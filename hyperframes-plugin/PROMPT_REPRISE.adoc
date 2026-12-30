@@ -1,9 +1,19 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 095 TERMINÉE → 096)
-:session: 096
+= PROMPT_REPRISE — HyperFrames Gradle (Session 096 TERMINÉE → 097)
+:session: 097
 :date: 2026-12-30
-:status: ✅ S-095 — rollout nmcp Central Portal centralisé (CNV-25 vague B) : `education.cccp.build.workspace` `0.0.57` → `0.0.61`, suppression locale `com.gradleup.nmcp.settings` + `globalProps` + `nmcpSettings { centralPortal { ... } }`, `gradle.lockfile` réaligné (workspace-bom `0.0.278`).
+:status: ✅ S-096 — GBL-021-4 CI scopée : entrée `scope` (`all` défaut / `fast`) sur `test-hyperframes.yml` (`28cbfef`), CI `52740067972` success (`scope=fast`) ; workflow only, aucun bump/publication/tag.
 
-== Dernière session (095) — Rollout nmcp centralisé vague B ✅
+== Dernière session (096) — GBL-021-4 entrées `scope` ✅
+
+* Commit `28cbfef` (`ci: add scope input to manual workflows (GBL-021-4)`).
+* `.github/workflows/test-hyperframes.yml` : `workflow_dispatch.inputs.scope`
+  (`all|fast`, requis, défaut `all`) ; `fast` → `ci/run.sh fast`
+  (`compileKotlin verifyChannel`), sinon `ci/run.sh test` (`check`).
+* CI run `52740067972` **success** (`scope=fast`).
+* Limite : workflow only, `all` reste le défaut. Rapport
+  `.agents/sessions/096-gbl-021-4-scope-workflow.adoc`.
+
+== Session 095 — Rollout nmcp centralisé vague B ✅
 
 * `hyperframes-plugin/settings.gradle.kts` : `id("education.cccp.build.workspace")`
   `0.0.57 → 0.0.61` ; suppression de `com.gradleup.nmcp.settings` (1.5.0), du bloc
@@ -25,6 +35,8 @@
 
 == Sessions récentes (acquis)
 
+* **S-095** — rollout nmcp vague B : conventions settings `0.0.61`, nmcp local
+  retiré, lockfile réaligné `workspace-bom 0.0.278` ; CI `52759166928` success.
 * **S-094** — nettoyage publication vague A : bloc local
   `publishing { repositories { mavenCentral() } }` supprimé, `jitpack.yml` racine
   supprimé ; CI `52729697025` success (commit `2e46be2`).
@@ -39,11 +51,11 @@
   `education.cccp.build.workspace` centralise nmcp) ; `catalogVersion` `0.0.275`
   (inchangé) ; `gradle.lockfile` realigné `workspace-bom 0.0.278` (test/functional).
 * **Noyaux N1** : `asciidoc-kernel 0.1.7` (test runtime résolu), `video-kernel 0.11.2`.
-* **Backlog** : rollout nmcp vague B hyperframes ✅ S-095 ; reste preuve CI,
-  alignement catalogue/BOM `0.0.278` ; `HF-YOUTUBE-PUBLISH` gelé
-  (`publish.platform="mock"`).
+* **Backlog** : GBL-021-4 CI scopée ✅ S-096 (workflow only) ; rollout nmcp
+  vague B hyperframes ✅ S-095 ; alignement catalogue/BOM `0.0.278` ;
+  `HF-YOUTUBE-PUBLISH` gelé (`publish.platform="mock"`).
 
-== Mission Session 096
+== Mission Session 097
 
 Au choix du pilote :
 

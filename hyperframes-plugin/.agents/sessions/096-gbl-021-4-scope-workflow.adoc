@@ -1,0 +1,37 @@
+= Session 096 — GBL-021-4 : entrées `scope` des workflows manuels (hyperframes)
+:session: 096
+:date: 2026-12-30
+:borough: Watts — hyperframes-gradle (N2)
+:type: CI governance (GBL-021-4, CI scopée)
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Clôture documentaire de **GBL-021-4** côté `hyperframes-gradle` : le workflow
+manuel accepte une entrée `scope` pour lancer soit le `check` complet (`all`,
+défaut), soit la boucle rapide compile + garde de canal (`fast`).
+
+== Livré (commit)
+
+* `28cbfef` — `ci: add scope input to manual workflows (GBL-021-4)`.
+* `.github/workflows/test-hyperframes.yml` : entrée
+  `workflow_dispatch.inputs.scope` (`choice`, requis, défaut `all`, options
+  `all` / `fast`).
+* Étape `Build and test` (`bash`, `set -euo pipefail`) : `scope=fast` exécute
+  `ci/run.sh fast` (`compileKotlin verifyChannel`), sinon `ci/run.sh test`
+  (`check` = unit + functional + Cucumber + validatePlugins).
+* Aucun code produit, aucun test local, aucun bump/publication/tag.
+
+== Preuve CI
+
+* Run **`52740067972`** — **success**, dispatch `scope=fast`.
+
+== Limites
+
+* **Workflow only** : la garde de budget de CI reste hors périmètre de ce lot.
+* `all` reste le **défaut** : un dispatch manuel sans choix conserve le `check`
+  complet.
+* `fast` couvre compile + `verifyChannel` uniquement (aucun test, aucun
+  functional/Cucumber) ; la preuve de test reste le run `all`.
+* Sessions postérieures `S-094`/`S-095` (nmcp) non concernées ; aucun statut de
+  publication modifié.

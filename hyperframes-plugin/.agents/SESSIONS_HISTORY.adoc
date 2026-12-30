@@ -1,5 +1,10 @@
 = SESSIONS_HISTORY — hyperframes-gradle
 
+== Session 096 — 2026-12-30
+
+Titre:: GBL-021-4 entrées `scope` des workflows manuels (CI scopée)
+Commit `28cbfef` ; `test-hyperframes.yml` accepte `scope` (`all` défaut / `fast`) ; `fast` → `ci/run.sh fast` (`compileKotlin verifyChannel`), `all` → `ci/run.sh test` (`check`) ; CI `52740067972` **success** (`scope=fast`) ; workflow only, aucun bump/publication/tag. Rapport `.agents/sessions/096-gbl-021-4-scope-workflow.adoc`.
+
 == Session 095 — 2026-12-30
 
 Titre:: Rollout nmcp Central Portal centralisé (CNV-25 vague B)

@@ -1,5 +1,14 @@
 
 
+== Session 096 — 2026-12-30 — GBL-021-4 entrées `scope` des workflows manuels
+
+* Commit `28cbfef` (`ci: add scope input to manual workflows (GBL-021-4)`).
+* `test-hyperframes.yml` : `scope` `all` défaut / `fast` ; `fast` →
+  `ci/run.sh fast` (`compileKotlin verifyChannel`), `all` → `ci/run.sh test`.
+* CI `52740067972` **success** (`scope=fast`) ; workflow only, aucun
+  bump/publication/tag.
+* Rapport `.agents/sessions/096-gbl-021-4-scope-workflow.adoc`.
+
 == Session 095 — 2026-12-30 — Rollout nmcp Central Portal centralisé (CNV-25 vague B)
 
 * `hyperframes-plugin/settings.gradle.kts` : `education.cccp.build.workspace`
