@@ -17,9 +17,14 @@ case "$job" in
   test)
     ./gradlew check -Pchannel="$channel" --no-daemon --console=plain
     ;;
+  smoke)
+    # GBL-019 US-6 — deliverable smoke (real Node + HyperFrames CLI + ffmpeg/ffprobe
+    # must be installed by the caller; missing binaries fail actionably).
+    ./gradlew smokeTest -Pchannel="$channel" --no-daemon --console=plain
+    ;;
   *)
     printf 'unsupported job for hyperframes-gradle: %s\n' "${job:-<none>}" >&2
-    printf 'supported: fast | test\n' >&2
+    printf 'supported: fast | test | smoke\n' >&2
     exit 2
     ;;
 esac

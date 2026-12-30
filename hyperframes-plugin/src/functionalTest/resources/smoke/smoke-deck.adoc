@@ -1,0 +1,44 @@
+// GBL-019 US-6 — reduced, versioned deliverable-smoke fixture for hyperframes.
+//
+// Domain defect carried by the fixture: a verbatim listing shows fake AsciiDoc
+// (`== Fake Heading Inside Listing` + `[NOTE.speaker]`) that a line-based scan
+// would mis-read as a fourth scene and a third note. VerbatimBlocks must mask
+// it; the composition must have exactly 3 scenes and 2 real narration notes.
+
+:hyperframes-width: 1920
+:hyperframes-height: 1080
+:hyperframes-fps: 30
+
+[.hyperframes-composition#intro]
+== Opening scene
+
+The opening scene proves the deliverable renders real text.
+
+[NOTE.speaker]
+--
+First real speaker note is spoken, never displayed.
+--
+
+[.hyperframes-composition#body]
+== Body scene
+
+The listing below is a verbatim domain defect and must never create a scene:
+
+----
+== Fake Heading Inside Listing
+
+[NOTE.speaker]
+--
+This fake note must never be spoken.
+--
+----
+
+[NOTE.speaker]
+--
+Second real note after the verbatim defect.
+--
+
+[.hyperframes-composition#outro]
+== Closing scene
+
+The closing scene has no narration and ends the smoke deck.

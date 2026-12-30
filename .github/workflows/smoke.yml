@@ -1,0 +1,95 @@
+name: Deliverable Smoke (GBL-019)
+
+# GBL-019 US-6 — deliverable smoke for hyperframes: the reduced three-scene
+# fixture goes through the production tasks (HTML -> real HyperFrames CLI MP4
+# -> narration mux) and the artefact is asserted USABLE (composition contract,
+# duration, 1920x1080, audio track, rendered frame not blank, verbatim defect
+# masked). Deliberately kept out of `check`; manual + nightly per GBL-019 D6.
+#
+#   gh workflow run smoke.yml --repo cccp-education/hyperframes-gradle
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this smoke run (visible in the run)"
+        required: false
+        default: "manual deliverable smoke"
+  schedule:
+    - cron: '0 3 * * *'
+
+jobs:
+  smoke:
+    name: Smoke (deliverable MP4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Set up Node.js 26
+        uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+
+      # Cache the npm download cache + Puppeteer's Chromium (same key as the
+      # real-render workflow: keyed to the pinned CLI version).
+      - name: Cache npm and Puppeteer (HyperFrames CLI)
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/puppeteer
+          key: hyperframes-cli-${{ runner.os }}-0.8.157
+
+      - name: Install HyperFrames CLI
+        working-directory: hyperframes-plugin
+        run: npm install hyperframes@0.8.157
+
+      - name: Install ffmpeg (provides ffprobe)
+        run: |
+          # MEM-CI-GATE-2.4 — errexit on the install pair, bounded retry on mirrors.
+          set -euo pipefail
+          ok=0
+          for attempt in 1 2 3 4; do
+            if sudo apt-get update && sudo apt-get install -y ffmpeg; then ok=1; break; fi
+            echo "apt install attempt $attempt failed (transient mirror); retrying in $((attempt*10))s" >&2
+            sleep $((attempt*10))
+          done
+          [ "$ok" = 1 ] || { echo "apt install failed after retries" >&2; exit 1; }
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Deliverable smoke (smokeTest)
+        working-directory: hyperframes-plugin
+        env:
+          CI: "true"
+          HF_HYPERFRAMES_CLI: ${{ github.workspace }}/hyperframes-plugin/node_modules/.bin/hyperframes
+        run: ./gradlew smokeTest --console=plain
+
+      - name: Upload smoke report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: smoke-report
+          path: hyperframes-plugin/build/smoke/
+          if-no-files-found: warn
+
+      - name: Upload smoke test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-smoke
+          path: |
+            hyperframes-plugin/build/test-results/smokeTest/
+            hyperframes-plugin/build/reports/tests/smokeTest/
+          if-no-files-found: ignore

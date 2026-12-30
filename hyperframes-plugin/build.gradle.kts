@@ -9,6 +9,8 @@ plugins {
     id("education.cccp.build.functional-test")
     id("education.cccp.build.lint")
     id("education.cccp.build.quality")
+    // GBL-019 US-6 — deliverable smoke (usable MP4, @Tag("smoke"), never in check).
+    id("education.cccp.build.smoke")
 }
 
 group = "education.cccp"
@@ -197,6 +199,15 @@ publishingConventions {
     publicationType = "PLUGIN"
     pomName = "HyperFrames Gradle Plugin"
     pomDescription = "Gradle N2 plugin transforming an annotated AsciiDoc document into an MP4 video through the HyperFrames engine (HeyGen, Apache 2.0)."
+}
+
+// GBL-019 US-6 — the deliverable is a *usable* MP4 whose composition proves the
+// fixture defect was masked (verbatim listing ignored) and whose rendered frame
+// is never blank, proven by the @Tag("smoke") HyperframesSmokeTest. Declaring
+// the deliverable enables `verifySmokeCoverage` on `check`; `smokeTest` stays
+// out of `check` (the smoke needs real Node + HyperFrames CLI + ffmpeg/ffprobe).
+smoke {
+    deliverable = "mp4"
 }
 
 // RELOCATION : garde comme echappatoire future.
