@@ -1,9 +1,20 @@
-= PROMPT_REPRISE — HyperFrames Gradle (Session 090 TERMINÉE → 091)
-:session: 090
-:date: 2026-12-29
+= PROMPT_REPRISE — HyperFrames Gradle (Session 093 TERMINÉE → 094)
+:session: 093
+:date: 2026-12-30
 :projet: hyperframes
-:session_precedente: 090 — CNV-21-4 adoption convention `quality` ✅
-:etat: ✅ S-090 — `education.cccp.build.quality` 0.0.57 appliquée (allWarningsAsErrors, API explicite stricte, ABI, lockfiles) ; 465 visibilités + 6 types + 3 warnings ; compiles ×3 + ktlint + validatePlugins + checkKotlinAbi VERTS ; surface consommateur modifiée ? non.
+:session_precedente: 093 — GBL-019-6 rollout smoke hyperframes ✅
+:etat: ✅ S-093 — GBL-019-6 : smoke `hyperframes` livré (`e53f9ba` + `97930ca`) ; CI `52711007485` success, `report.json` PASS 15/15 ; aucun bump/publication/tag.
+
+== Session 093 (TERMINÉE) — GBL-019-6 rollout smoke `hyperframes`
+
+* Commits `e53f9ba` (`feat(smoke): add HyperFrames deliverable smoke
+  (GBL-019-6)`) + `97930ca` (`ci(smoke): raise smoke job timeout to 45m`).
+* Convention `education.cccp.build.smoke`, `smoke { deliverable = "mp4" }`,
+  `HyperframesSmokeTest` `@Tag("smoke")`, job CI `smoke.yml`.
+* CI run `52711007485` **success** ; `report.json` **PASS 15/15** : MP4 15 s
+  1920×1080 avec piste audio, 3 scènes, piège verbatim.
+* Aucun bump, aucune publication, aucun tag. Rapport
+  `.agents/sessions/093-gbl-019-6-smoke-hyperframes.adoc`.
 :epic_suivant: backlog `HF-VOICE-PROVIDER` restant — B-3 HeyGen/Azure, B-5 BDD stub, C-2 ASR (whisper), C-4/C-5 (fidélité prononciation + dogfooding pilote). `HF-YOUTUBE-PUBLISH` **gelé**.
 
 == Session 090 (TERMINÉE) — CNV-21-4 convention `quality`

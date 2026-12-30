@@ -1,0 +1,40 @@
+= Session 093 — GBL-019-6 : smoke de livrable `hyperframes`
+:session: 093
+:date: 2026-12-30
+:borough: Watts — hyperframes-gradle (N2)
+:type: rollout smoke GBL-019 (US-6)
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Rollout **GBL-019 US-6** pour `hyperframes` : smoke de livrable conforme à la
+convention N0 `education.cccp.build.smoke`, exclu de `check`, prouvant qu'un
+MP4 final est **utilisable** (durée, résolution, piste audio, scènes, piège
+verbatim).
+
+== Livré (commits)
+
+* `e53f9ba` — `feat(smoke): add HyperFrames deliverable smoke (GBL-019-6)` :
+  convention `education.cccp.build.smoke`, `smoke { deliverable = "mp4" }`,
+  `HyperframesSmokeTest` `@Tag("smoke")` (fixture réduite 3 scènes avec défaut
+  du domaine / piège verbatim), job CI `smoke.yml` (workflow manuel), rapport
+  `build/smoke/report.json` uploadé même en échec.
+* `97930ca` — `ci(smoke): raise smoke job timeout to 45m (ffmpeg apt install
+  headroom)` : marge pour l'installation `ffmpeg` en CI.
+
+== Propriétés d'usage vérifiées
+
+* MP4 réel **15 s**, **1920×1080**, **piste audio** présente (ffprobe).
+* 3 scènes rendues, piège verbatim respecté.
+* `report.json` PASS **15/15**.
+
+== Preuves CI
+
+* CI run **`52711007485`** : **success**.
+* `report.json` : verdict PASS, 15/15 checks.
+
+== Limites / suite
+
+* `GBL-019-7` (promotion de `smoke.yml` en requis sur `main` après 2 semaines
+  vertes) reste 🟡.
+* Aucun bump, aucune publication, aucun tag, aucun test local, zéro secret.

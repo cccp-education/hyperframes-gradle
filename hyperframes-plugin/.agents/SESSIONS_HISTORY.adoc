@@ -1,5 +1,10 @@
 = SESSIONS_HISTORY — hyperframes-gradle
 
+== Session 093 — 2026-12-30
+
+Titre:: GBL-019-6 rollout smoke hyperframes
+Commits `e53f9ba` + `97930ca` ; CI `52711007485` **success** ; `report.json` PASS 15/15 (MP4 15 s 1920×1080 audio, 3 scènes, piège verbatim) ; aucun bump/publication/tag. Rapport `.agents/sessions/093-gbl-019-6-smoke-hyperframes.adoc`.
+
 == Session 087 — 2026-12-18
 
 Titre:: Release 0.0.26 (train 0.0.250)
