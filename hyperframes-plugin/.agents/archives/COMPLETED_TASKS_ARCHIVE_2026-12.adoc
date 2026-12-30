@@ -106,3 +106,9 @@
 * `hyperframes-plugin 0.0.27` : tag `v0.0.27` (`c2213dc`), Central `e090b4bb` + Portal, propagation 200.
 * Train MEMPHIS `0.0.275` (BOM/catalogue `3f88c675`, lock `2d465c7`).
 * Rapport `.agents/sessions/092-release-0.0.27-train-0.0.275.adoc`.
+
+
+== Session 097 (2026-12-30) — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware + exclusion `workspace-bom` du transitif `asciidoc-kernel`.
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.

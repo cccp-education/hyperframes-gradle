@@ -1,4 +1,6 @@
 
+import build.workspace.WorkspaceCatalogCoordinates
+
 plugins {
     `java-library`
     id("org.jetbrains.kotlin.jvm")
@@ -22,7 +24,12 @@ version =
 // GBL-014 — the Central BOM is a real platform; the JitPack BOM POM loses
 // `dependencyManagement` (not a valid platform) so the platform coordinate is
 // channel-projected (same pattern as bakery-gradle).
-val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
 
 // CNV-16 — the BOM is **not** deployable as a *platform* on JitPack: the POM
 // rewrite drops `dependencyManagement` (it lists the constraints as plain
@@ -34,13 +41,8 @@ val centralChannel = providers.gradleProperty("channel").getOrElse("central") ==
 dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
-    if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.275"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.275"))
-    } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.275"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.275"))
-    }
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
 
     // Issue #5 — the stdlib is provided by the Gradle runtime; never publish it.
     compileOnly(kotlin("stdlib-jdk8"))
@@ -61,6 +63,8 @@ dependencies {
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+        // PINS-BOM-5 — the kernel's api platform must not drag our BOM back to its build-time version.
+        exclude(group = "education.cccp", module = "workspace-bom")
     }
     implementation(libs.asciidoctorj)
     implementation(libs.jackson.databind)
