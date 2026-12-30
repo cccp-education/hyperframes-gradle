@@ -2,11 +2,34 @@
 :toc:
 
 _Date création_ : 2026-05-31
-_Dernière mise à jour_ : 2026-12-30 (S-094 — nettoyage publication vague A)
+_Dernière mise à jour_ : 2026-12-30 (S-095 — rollout nmcp Central Portal centralisé vague B)
 _Version_ : **0.0.27** (Maven Central + Gradle Plugin Portal, tag `v0.0.27`) ;
 catalogue ws `workspace-catalog:0.0.275` (Central) ; plateforme BOM
 `education.cccp:workspace-bom:0.0.275`. Canal `jitpack` conservé mais désactivé
 (`-Pchannel=jitpack` explicite : catalogue/BOM `0.0.136`).
+
+'''
+== ✅ Rollout nmcp Central Portal centralisé — vague B (CNV-25, S-095)
+
+* **Statut** : ✅ **TERMINÉ (S-095)** — `hyperframes-plugin/settings.gradle.kts`
+  passe `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; le settings plugin
+  partagé applique `com.gradleup.nmcp.settings` et configure
+  `nmcpSettings.centralPortal`.
+* **Retiré du settings** : déclaration locale `com.gradleup.nmcp.settings`
+  (1.5.0), bloc `globalProps`, bloc `nmcpSettings { centralPortal { ... } }`.
+* **Conservé** : `workspaceConventions` (`catalogVersion = "0.0.275"`,
+  `jitpackCatalogVersion = "0.0.136"`, `jitpackConventionsVersion = "0.0.19"`,
+  `projectName = "hyperframes-plugin"`) et logique canal/JitPack.
+* **Lockfile** : `gradle.lockfile` réaligné — `workspace-bom:0.0.278` sur
+  test/functional (apporté par conventions `0.0.61`), `0.0.275` sur compile.
+* **Gates** : compile ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
+  VERTS ; garde `verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true`
+  VERTE (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
+* **Surface consommateur** : non modifiée (version `0.0.27` inchangée) ; aucun
+  bump/publication/tag/commit/test local.
+* **Reliquats** : preuve CI manuelle après push ; alignement catalogue/BOM
+  `0.0.278` (`workspaceConventions.catalogVersion` + plateforme) sur demande.
+* Rapport `.agents/sessions/095-nmcp-centralized-rollout.adoc`.
 
 '''
 == ✅ Release `hyperframes-plugin 0.0.25` — intégration PR #4/#5 (S-082)

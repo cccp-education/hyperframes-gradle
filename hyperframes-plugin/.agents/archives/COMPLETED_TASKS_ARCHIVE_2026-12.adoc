@@ -1,5 +1,20 @@
 
 
+== Session 095 — 2026-12-30 — Rollout nmcp Central Portal centralisé (CNV-25 vague B)
+
+* `hyperframes-plugin/settings.gradle.kts` : `education.cccp.build.workspace`
+  `0.0.57 → 0.0.61` ; suppression locale `com.gradleup.nmcp.settings`, `globalProps`
+  et `nmcpSettings { centralPortal { ... } }` ; `workspaceConventions` conservé
+  (`catalogVersion 0.0.275`, JitPack `0.0.136`, conventions `0.0.19`).
+* `hyperframes-plugin/gradle.lockfile` réaligné (`workspace-bom 0.0.278` sur
+  test/functional, `0.0.275` sur compile).
+* Gates locales compile ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
+  VERTS ; garde `verifyCentralPortalCentralized` VERTE
+  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
+* Surface consommateur modifiée ? non (version `0.0.27` inchangée) ; aucun
+  bump/publication/tag/commit/test local.
+* Rapport `.agents/sessions/095-nmcp-centralized-rollout.adoc`.
+
 == Session 094 — 2026-12-30 — Nettoyage publication vague A (adhérence Sonatype + JitPack)
 
 * `hyperframes-plugin/build.gradle.kts` : suppression du bloc local redondant

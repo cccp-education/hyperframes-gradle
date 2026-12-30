@@ -1,0 +1,75 @@
+= Session 095 — Rollout nmcp centralisé vague B (CNV-25)
+:session: 095
+:date: 2026-12-30
+:borough: Watts — hyperframes-gradle (N2)
+:type: build hygiene + settings (rollout nmcp Central Portal centralisé)
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Vague B du rollout Central Portal/nmcp centralisé (CNV-25) après le pilote
+`dashboard-flow` validé. `conventions-plugin 0.0.61` applique désormais
+`com.gradleup.nmcp.settings` et configure `nmcpSettings.centralPortal` depuis la
+convention settings `education.cccp.build.workspace` ; garde opt-in
+`verifyCentralPortalCentralized` (`-PverifyCentralPortalCentralized.enabled=true`).
+
+Périmètre : `hyperframes-gradle` uniquement, sans commit/push/tag/publication,
+sans test local.
+
+== Livré
+
+* `hyperframes-plugin/settings.gradle.kts` :
+  - pin `education.cccp.build.workspace` `0.0.57` → `0.0.61` ;
+  - suppression de la déclaration locale `com.gradleup.nmcp.settings` (1.5.0),
+    du bloc `globalProps` et du bloc `nmcpSettings { centralPortal { ... } }` ;
+  - `workspaceConventions` inchangé (`catalogVersion = "0.0.275"`,
+    `jitpackCatalogVersion = "0.0.136"`, `jitpackConventionsVersion = "0.0.19"`,
+    `projectName = "hyperframes-plugin"`) ; logique canal/JitPack conservée.
+* `hyperframes-plugin/gradle.lockfile` : réaligné via
+  `./gradlew dependencies --write-locks` — `workspace-bom:0.0.278` (apporté par
+  conventions `0.0.61`) sur `functionalTestCompileClasspath`,
+  `functionalTestRuntimeClasspath`, `testCompileClasspath`,
+  `testRuntimeClasspath` ; `0.0.275` reste sur `compileClasspath`.
+* Grep de vérification : plus aucun `nmcpSettings|globalProps|com.gradleup.nmcp.settings|ossrhUsername|ossrhPassword` dans le settings.
+
+== Gates locales (Local = Build, Tests = CI)
+
+Commande (dans `hyperframes-plugin/`) :
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain
+----
+
+Résultat : **BUILD SUCCESSFUL in 3m 11s** — 18 actionable tasks (15 executed,
+3 up-to-date). Toutes les tâches demandées vertes.
+
+Garde de centralisation :
+
+----
+./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true --no-daemon --console=plain
+----
+
+Résultat : **BUILD SUCCESSFUL in 35s** —
+`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+
+Avertissements de configuration non bloquants (antérieurs au lot) :
+`Build was configured to prefer settings repositories ...` émis par
+`education.cccp.build.gradle-plugin` ; note Gradle sur dépréciations Gradle 10.
+
+Aucun `test`/`check`/`functionalTest`/`cucumberTest`/`build`/`publish*` local.
+
+== Surface consommateur modifiée ?
+
+**non** (settings/build hygiene, version `0.0.27` inchangée) — aucun bump,
+aucune release, aucun tag, aucune publication.
+
+== Reliquats
+
+* `verification` : preuve CI par run manuel du commit poussé (session suivante,
+  hors périmètre — pas de commit/push ici).
+* `workspaceConventions.catalogVersion` / plateforme BOM `0.0.275` : inchangés
+  dans cette vague (alignement catalogue 0.0.278 différé).
+* Mise à jour des `build.gradle.kts` pins plateforme vers `0.0.278` : hors vague B.
+* `TODO.adoc` absent (aucun fichier à synchroniser).
+* `TEST_COVERAGE_ANALYSIS.adoc` non modifié (aucun test modifié).
+* Zéro secret, zéro Python.
