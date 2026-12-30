@@ -1,5 +1,10 @@
 = SESSIONS_HISTORY — hyperframes-gradle
 
+== Session 094 — 2026-12-30
+
+Titre:: Nettoyage publication vague A (adhérence Sonatype + JitPack)
+Bloc local `publishing { repositories { mavenCentral() } }` supprimé (`hyperframes-plugin/build.gradle.kts`) ; `jitpack.yml` racine supprimé (`git rm`). `-Pchannel`/`workspaceConventions`/`nmcpSettings` intacts (reliquat différé). Gates locales compile ×3 + ktlint + validatePlugins + checkKotlinAbi VERTS. Surface consommateur modifiée ? non — aucun bump/publication/tag/commit/test local. Rapport `.agents/sessions/094-cleanup-publication-sonatype.adoc`.
+
 == Session 093 — 2026-12-30
 
 Titre:: GBL-019-6 rollout smoke hyperframes

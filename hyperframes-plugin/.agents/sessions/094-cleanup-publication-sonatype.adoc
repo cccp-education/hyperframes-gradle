@@ -1,0 +1,54 @@
+= Session 094 — Nettoyage publication vague A (adhérence Sonatype + JitPack)
+:session: 094
+:date: 2026-12-30
+:borough: Watts — hyperframes-gradle (N2)
+:type: nettoyage publication (EPIC transverse refactor pins BOM + adhérences Sonatype)
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Lot nettoyage publication, **vague A** : cleanup SOURCE ciblé, sans release,
+bump, tag, publication, commit ni push. Laisser l'arbre modifié.
+
+== Livré
+
+* `hyperframes-plugin/build.gradle.kts` : suppression du bloc local redondant
+  `publishing { repositories { mavenCentral() } }` (publication Central via
+  nmcp ; adhérence Sonatype redondante). Aucun autre bloc
+  `publishing { repositories ... }` local ne subsiste dans le build du plugin
+  (seul `mavenCentral()` restant = repository de `pluginManagement` dans
+  `settings.gradle.kts` + `demo-gradle/settings.gradle.kts`, hors publication).
+* `jitpack.yml` racine **supprimé** (`git rm jitpack.yml`) — politique
+  2026-11-30 : JitPack abandonné.
+* **Non touché** : logique `-Pchannel` / `workspaceConventions`, bloc
+  `nmcpSettings` (reliquat jusqu'à release conventions), `settings.gradle.kts`.
+
+== Gates locales (Local = Build, Tests = CI)
+
+Commande (dans `hyperframes-plugin/`) :
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain
+----
+
+Résultat : **BUILD SUCCESSFUL in 1m** — 18 actionable tasks (2 executed,
+16 up-to-date). Toutes les tâches demandées existent et sont vertes :
+`compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+`ktlintCheck`, `validatePlugins`, `checkKotlinAbi`.
+
+Avertissements de configuration (non bloquants, antérieurs au lot) :
+`Build was configured to prefer settings repositories ...` émis par
+`education.cccp.build.gradle-plugin` (dépôts déclarés par la convention) ;
+note Gradle sur les dépréciations Gradle 10.
+
+== Surface consommateur modifiée ?
+
+**non** — aucun bump, aucune release, aucun tag, aucune publication.
+
+== Reliquats
+
+* `nmcpSettings` dans `hyperframes-plugin/settings.gradle.kts` — différé
+  jusqu'à release conventions (hors périmètre vague A).
+* Logique `-Pchannel` / canal JitPack (catalogue/BOM `0.0.136`) conservée
+  mais désactivée par défaut (`central`).
+* Aucun test local, zéro secret, zéro Python, aucun commit/push.

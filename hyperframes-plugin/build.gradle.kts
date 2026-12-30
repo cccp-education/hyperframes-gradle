@@ -212,9 +212,3 @@ smoke {
 
 // RELOCATION : garde comme echappatoire future.
 // Activable avec -Prem relocationGroup="<futur-namespace>"
-
-publishing {
-    repositories {
-        mavenCentral()
-    }
-}

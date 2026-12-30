@@ -1,5 +1,15 @@
 
 
+== Session 094 — 2026-12-30 — Nettoyage publication vague A (adhérence Sonatype + JitPack)
+
+* `hyperframes-plugin/build.gradle.kts` : suppression du bloc local redondant
+  `publishing { repositories { mavenCentral() } }` (Central via nmcp).
+* `jitpack.yml` racine supprimé (`git rm`, JitPack abandonné — politique 2026-11-30).
+* `-Pchannel` / `workspaceConventions` / `nmcpSettings` intacts (reliquat différé).
+* Gates locales compile ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS.
+* Surface consommateur modifiée ? non ; aucun bump/publication/tag/commit.
+* Rapport `.agents/sessions/094-cleanup-publication-sonatype.adoc`.
+
 == Session 088 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
 
 === Fait
