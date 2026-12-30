@@ -2,10 +2,10 @@
 :toc:
 
 _Date création_ : 2026-05-31
-_Dernière mise à jour_ : 2026-12-29 (S-091 — GBL-030 bump Jackson `2.21.2` → `2.21.10`)
-_Version_ : **0.0.25** (Maven Central + Gradle Plugin Portal, tag `v0.0.25`) ;
-catalogue ws `workspace-catalog:0.0.207` (Central) ; plateforme BOM
-`education.cccp:workspace-bom:0.0.207`. Canal `jitpack` conservé mais désactivé
+_Dernière mise à jour_ : 2026-12-30 (S-094 — nettoyage publication vague A)
+_Version_ : **0.0.27** (Maven Central + Gradle Plugin Portal, tag `v0.0.27`) ;
+catalogue ws `workspace-catalog:0.0.275` (Central) ; plateforme BOM
+`education.cccp:workspace-bom:0.0.275`. Canal `jitpack` conservé mais désactivé
 (`-Pchannel=jitpack` explicite : catalogue/BOM `0.0.136`).
 
 '''
@@ -1177,3 +1177,25 @@ Version du plugin depuis la source unique de vérité (`ws.versions.*`)
   aucun bump/publication/tag. Surface consommateur modifiée ? **oui (POM
   jackson) → candidat release + train MEMPHIS**. Rapport
   `.agents/sessions/091-gbl-030-cve-bump-jackson.adoc`.
+
+== ✅ EPIC transverse — refactor pins BOM + adhérences Sonatype (lot nettoyage publication, vague A)
+
+* Périmètre : `hyperframes-plugin` — cleanup source ciblé, sans release,
+  bump, tag, publication, commit ni push.
+* ✅ **Vague A — TERMINÉE (S-094)** :
+  - suppression du bloc local redondant
+    `publishing { repositories { mavenCentral() } }`
+    (`hyperframes-plugin/build.gradle.kts`) : publication Central via nmcp ;
+    aucun autre bloc `publishing { repositories ... }` local ;
+  - suppression du fichier legacy racine `jitpack.yml` (`git rm`, JitPack
+    abandonné — politique 2026-11-30) ;
+  - `-Pchannel` / `workspaceConventions` et bloc `nmcpSettings` **non
+    modifiés** (reliquat conservé).
+* Gates locales (Local = Build) : `compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi` VERTS.
+* Surface consommateur modifiée ? **non** — aucun bump/publication/tag.
+* ⏳ **Différé** : `nmcpSettings` dans `settings.gradle.kts` (reliquat
+  jusqu'à release conventions) et logique `-Pchannel` canal JitPack
+  (catalogue/BOM `0.0.136`, désactivé par défaut `central`).
+* Rapport `.agents/sessions/094-cleanup-publication-sonatype.adoc`.
