@@ -51,4 +51,6 @@ note Gradle sur les dépréciations Gradle 10.
   jusqu'à release conventions (hors périmètre vague A).
 * Logique `-Pchannel` / canal JitPack (catalogue/BOM `0.0.136`) conservée
   mais désactivée par défaut (`central`).
-* Aucun test local, zéro secret, zéro Python, aucun commit/push.
+* CI manuelle `test-hyperframes.yml` run **`52729697025`** **success**
+  (commit `2e46be2`, job `Build & Test (unit + functional + Cucumber)` VERT).
+* Aucun test local, zéro secret, zéro Python.
