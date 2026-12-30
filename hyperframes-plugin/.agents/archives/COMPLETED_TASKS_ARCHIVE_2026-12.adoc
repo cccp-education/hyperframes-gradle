@@ -66,3 +66,9 @@
 * Compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS (ABI inchangée) ; Local = Build, aucun test local.
 * Surface consommateur modifiée ? oui (POM jackson) → candidat release + train MEMPHIS.
 * Rapport `.agents/sessions/091-gbl-030-cve-bump-jackson.adoc`.
+
+== Session 092 (2026-12-30) — Release 0.0.27 + train 0.0.275
+
+* `hyperframes-plugin 0.0.27` : tag `v0.0.27` (`c2213dc`), Central `e090b4bb` + Portal, propagation 200.
+* Train MEMPHIS `0.0.275` (BOM/catalogue `3f88c675`, lock `2d465c7`).
+* Rapport `.agents/sessions/092-release-0.0.27-train-0.0.275.adoc`.

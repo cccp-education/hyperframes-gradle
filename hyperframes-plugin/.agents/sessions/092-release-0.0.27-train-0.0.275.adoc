@@ -1,0 +1,29 @@
+= Session 092 — Release `hyperframes-plugin 0.0.27` (GBL-030 Jackson) + train MEMPHIS `0.0.275`
+:session: 092
+:date: 2026-12-30
+:borough: WATTS — hyperframes-gradle (N2)
+:type: release / train / alignement consommateur
+
+== Release `hyperframes-plugin 0.0.27`
+
+* Re-pin catalogue `0.0.268 → 0.0.275` (`settings.gradle.kts`, platform pins BOM, `gradle.lockfile`, `settings-gradle.lockfile`), commit `f52e96d`.
+* CI run `52674615809` **rouge** : `HyperframesPluginPublicationTest` — le toml local déclarait encore `hyperframes = "0.0.26"` face au catalogue `0.0.27` → correction `c2213dc` (toml local `0.0.27`).
+* CI pré-publication **verte** : `Test` run `52675203671` sur `c2213dc`.
+* Tag annoté **`v0.0.27`** sur `c2213dc` poussé.
+* **Maven Central** (nmcp AUTOMATIC) : bundle `e090b4bb-5cc3-4717-acdd-c663fe06bf9d` (`education.cccp:hyperframes-plugin:0.0.27` + marker) ; propagation repo1 **200**.
+* **Gradle Plugin Portal** : `publishPlugins` **BUILD SUCCESSFUL**.
+
+== Train MEMPHIS `0.0.275` (session 469)
+
+* `workspaceBump` (`capsule-plugin 0.0.28→0.0.29`, `hyperframes-plugin 0.0.26→0.0.27`, `workspace-bom 0.0.274→0.0.275`) : commit `1959533`, tag `v0.0.275` ; Central BOM+catalogue `0.0.275` (bundle `3f88c675-44c7-46ac-b8b8-01f3e7bf9e8c`), propagation repo1 **200**.
+* Train lock `0.0.275` (commit `2d465c7`) : 29 artefacts, `hyperframes-plugin` `v0.0.27` / ref `c2213dc` ; gardes vertes.
+
+== Bilan
+
+* Surface consommateur modifiée : **oui (POM jackson)** → publiée `0.0.27` et train `0.275` exécuté.
+* Conventions/plateforme alignées sur catalogue/BOM `0.0.275` ; gates locales VERTS (`compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`).
+* Zéro secret, zéro Python, aucun test local.
+
+== Rapport
+
+* `.agents/sessions/092-release-0.0.27-train-0.0.275.adoc`.

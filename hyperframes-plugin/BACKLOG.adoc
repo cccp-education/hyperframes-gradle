@@ -1163,7 +1163,7 @@ Version du plugin depuis la source unique de vérité (`ws.versions.*`)
   `settings-gradle.lockfile`). Comportement identique, zéro bump/publication/tag.
 * ✅ **TERMINÉ (S-090)** : convention `education.cccp.build.quality` appliquée (`allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`, `abiValidation()`, `dependencyLocking`) ; 465 visibilités `public` + 6 types de retour explicites + 3 warnings corrigés (2 main, 1 test) ; `api/hyperframes-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile` versionnés ; compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` + gardes VERTS ; CI manuelle `52470549980` verte (4m12s) ; surface consommateur modifiée ? non. Rapport `.agents/sessions/090-cnv-21-4-quality-adoption.adoc`.
 
-== ✅ GBL-030 — remédiation CVE transverse : bump Jackson (TERMINÉ S-091)
+== ✅ GBL-030 — remédiation CVE transverse : bump Jackson (TERMINÉ S-091, release 0.0.27 + train 0.275 ✅ S-092)
 
 * Périmètre : `hyperframes-plugin` — `jackson = "2.21.2"` → `"2.21.10"`
   (`gradle/libs.versions.toml`), `gradle.lockfile` régénéré
