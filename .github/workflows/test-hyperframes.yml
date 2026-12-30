@@ -10,6 +10,16 @@ on:
         description: "Why this validation run (visible in the run)"
         required: false
         default: "manual validation"
+      # GBL-021-4 — scoped dispatch: `fast` runs compile + channel guard only;
+      # `all` keeps the full `check` gate (unit + functional + Cucumber).
+      scope:
+        description: "all = full check gate; fast = compile + verifyChannel only"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - fast
 
 jobs:
   test:
@@ -29,5 +39,13 @@ jobs:
 
       # GBL-013 US-5 — the runtime image provides JDK 25; `ci/run.sh test` runs
       # compile, unit, functional, Cucumber and plugin validation via `check`.
+      # GBL-021-4 — `scope=fast` swaps to `ci/run.sh fast` (compile + verifyChannel).
       - name: Build and test
-        run: ci/run.sh test
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.scope }}" = "fast" ]; then
+            ci/run.sh fast
+          else
+            ci/run.sh test
+          fi
