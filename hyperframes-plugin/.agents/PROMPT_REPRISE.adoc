@@ -1,4 +1,15 @@
-/home/cheroliv/workspace/foundry/public/hyperframes-gradle/hyperframes-plugin/PROMPT_REPRISE.adoc
+= PROMPT_REPRISE — hyperframes (Session 098 TERMINÉE → 099)
+:session: 099
+:date: 2026-12-31
+:projet: hyperframes
+:session_precedente: 098 — rollout catalogue 0.0.281 + settings plugin 0.0.62 ✅
+:etat: ✅ S-098 — rollout catalogue workspace `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
+
+== Session 098 — rollout catalogue 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `settings.gradle.kts` : catalogue workspace `0.0.281`, settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`).
+* Gardes vertes : `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS ; `CHANGELOG.md` mis à jour.
+* CI verte. Aucun bump/publication/tag, aucun test local. Rapport `.agents/sessions/098-rollout-bom-0.0.281.adoc`.
 
 == Session 097 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
 

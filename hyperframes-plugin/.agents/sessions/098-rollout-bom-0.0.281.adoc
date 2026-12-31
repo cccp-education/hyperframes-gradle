@@ -1,0 +1,12 @@
+= Session 098 — Rollout catalogue workspace 0.0.281 et settings plugin 0.0.62 (2026-12-31)
+
+* `hyperframes-plugin/settings.gradle.kts` : catalogue workspace `0.0.281`,
+  settings plugin `education.cccp.build.workspace` `0.0.62`.
+* Locks rafraîchis (`gradle.lockfile`, `settings-gradle.lockfile`) :
+  `workspace-bom` `0.279 → 0.281`.
+* Gardes statiques vertes : `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK:
+  expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication`.
+* Compiles verts : `compileKotlin`, `compileTestKotlin`. `CHANGELOG.md` mis à jour.
+* CI : verte.
+* Aucun bump/publication/tag. Zéro secret, zéro Python. Surface consommateur : **non**.
+* Rapport `.agents/sessions/098-rollout-bom-0.0.281.adoc`.
