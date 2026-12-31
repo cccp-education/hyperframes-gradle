@@ -50,7 +50,8 @@ version =
 val workspaceBomPlatform: String =
     WorkspaceCatalogCoordinates.workspaceBomNotation(
         providers.gradleProperty("channel").getOrElse("central"),
-        ws.versions.workspace.bom.get(),
+        ws.versions.workspace.bom
+            .get(),
     )
 
 // CNV-16 — the BOM is **not** deployable as a *platform* on JitPack: the POM
