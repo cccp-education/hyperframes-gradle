@@ -223,6 +223,13 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    // CNV-20.7 — published-pin guard from conventions; the expected version is
+    // injected from the published workspace catalogue.
+    publishedPinArtifact = "hyperframes-plugin"
+    publishedPinExpectedVersion =
+        ws.versions.hyperframes.plugin
+            .get()
+    publishedPinPluginId = "education.cccp.hyperframes"
     pomName = "HyperFrames Gradle Plugin"
     pomDescription = "Gradle N2 plugin transforming an annotated AsciiDoc document into an MP4 video through the HyperFrames engine (HeyGen, Apache 2.0)."
 }
