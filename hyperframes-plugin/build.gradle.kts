@@ -1,18 +1,40 @@
 
 import build.workspace.WorkspaceCatalogCoordinates
+import java.io.File
 
 plugins {
     `java-library`
     id("org.jetbrains.kotlin.jvm")
     alias(libs.plugins.plugin.publish)
     alias(libs.plugins.youtube.auth)
-    id("education.cccp.build.gradle-plugin")
-    id("education.cccp.build.publishing")
+    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // lint, kover and hygiene composed from the conventions source tree.
+    id("education.cccp.build.borough.plugin")
     id("education.cccp.build.functional-test")
-    id("education.cccp.build.lint")
-    id("education.cccp.build.quality")
     // GBL-019 US-6 — deliverable smoke (usable MP4, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke")
+}
+
+// CNV-HYG-3 — the plugin is built autonomously (root = hyperframes-plugin) while
+// the git repository root holds `.github/` and `CHANGELOG.md`.
+val repositoryRoot: File =
+    if (rootProject.projectDir.name == "hyperframes-plugin") {
+        rootProject.projectDir.parentFile
+    } else {
+        rootProject.projectDir
+    }
+hygieneConventions {
+    actionsPinned {
+        enabled = true
+        rootDir = repositoryRoot
+    }
+    changelog {
+        enabled = true
+        file = repositoryRoot.resolve("CHANGELOG.md").absolutePath
+    }
+    evals {
+        enabled = true
+    }
 }
 
 group = "education.cccp"
